@@ -1,6 +1,6 @@
 # 盯盘币安永续
 
-盯盘页新增独立“币安永续”区域，展示现有 `WATCH_CODES` 与商品基准中有已核实映射的合约。映射维护在 `app/config/binance_config.py`，不通过拼接股票代码猜测合约，不自动以同公司的另一上市地股票或相关 ETF 替代原标的。
+盯盘页新增独立“币安永续”区域，展示现有 `WATCH_CODES` 与商品基准中有已核实映射的合约。另通过 `PERPETUAL_ONLY_CODES` 独立跟踪 OpenAI 盘前永续（`OPENAIUSDT`），不查询股票行情。映射维护在 `app/config/binance_config.py`，不通过拼接股票代码猜测合约，不自动以同公司的另一上市地股票或相关 ETF 替代原标的。
 
 当前映射包括 NVDA、AMD、LITE、Anthropic、SOXX、SK 海力士、长鑫存储、MiniMax、智谱、腾讯、小米、泡泡玛特，以及 WTI、布伦特、黄金、白银。新增盯盘标的后，须核实合约标的并补充映射才会纳入。移出盯盘池或商品基准的条目不再展示、监控或推送。
 

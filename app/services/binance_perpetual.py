@@ -8,7 +8,7 @@ from threading import RLock
 
 import httpx
 
-from app.config.binance_config import BINANCE_FUTURES_BASE_URL, PERPETUAL_MAPPINGS
+from app.config.binance_config import BINANCE_FUTURES_BASE_URL, PERPETUAL_MAPPINGS, PERPETUAL_ONLY_CODES
 
 logger = logging.getLogger(__name__)
 
@@ -39,14 +39,17 @@ class BinancePerpetualService:
         from app.config.stock_codes import WATCH_CODES, BENCHMARK_CODES
 
         targets = []
-        for item in WATCH_CODES + BENCHMARK_CODES:
+        for item in WATCH_CODES + BENCHMARK_CODES + PERPETUAL_ONLY_CODES:
             mapping = PERPETUAL_MAPPINGS.get(item['code'])
             if mapping:
                 symbol, underlying_type = mapping
                 targets.append({
                     'source_code': item['code'], 'name': item['name'],
                     'symbol': symbol, 'underlying_type': underlying_type,
-                    'kind': '商品永续' if underlying_type == 'COMMODITY' else '股票/ETF永续',
+                    'kind': {
+                        'COMMODITY': '商品永续',
+                        'PREMARKET': '盘前永续',
+                    }.get(underlying_type, '股票/ETF永续'),
                     'price_unit': 'HKD（quanto）' if symbol.startswith('HK') else 'USDT',
                 })
         return targets

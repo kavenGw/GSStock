@@ -15,7 +15,7 @@ const WatchPerpetuals = {
                 Date.now() / 1000 - row.updated_at <= 180;
             const tr = document.createElement('tr');
             const cells = [
-                `${row.name} (${row.source_code}) / ${row.symbol}`,
+                `${row.name} (${row.source_code}) / `,
                 `${row.kind} / ${row.price_unit}`,
                 available ? row.price.toLocaleString('zh-CN', { maximumFractionDigits: 8 }) : '—',
                 available ? `${row.change_pct >= 0 ? '+' : ''}${row.change_pct.toFixed(2)}%` : '—',
@@ -27,6 +27,14 @@ const WatchPerpetuals = {
             cells.forEach((value, index) => {
                 const td = document.createElement('td');
                 td.textContent = value;
+                if (index === 0) {
+                    const link = document.createElement('a');
+                    link.href = `https://www.binance.com/futures/${encodeURIComponent(row.symbol)}`;
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                    link.textContent = row.symbol;
+                    td.appendChild(link);
+                }
                 if (index >= 2 && index <= 5) td.classList.add('text-end');
                 if (index === 3 && available) {
                     td.classList.add(row.change_pct > 0 ? 'price-up' : row.change_pct < 0 ? 'price-down' : 'price-flat');

@@ -105,6 +105,9 @@ def test_only_explicit_current_pool_mappings(monkeypatch):
         {'code': '^NDX', 'name': '纳指'}, {'code': 'CL=F', 'name': 'WTI原油期货'},
     ])
     rows = module.BinancePerpetualService.targets()
-    assert {r['symbol'] for r in rows} == {'NVDAUSDT', 'HK1810USDT', 'CLUSDT'}
+    assert {r['symbol'] for r in rows} == {'NVDAUSDT', 'HK1810USDT', 'CLUSDT', 'OPENAIUSDT'}
     assert rows[1]['price_unit'] == 'HKD（quanto）'
     assert rows[2]['kind'] == '商品永续'
+    openai = next(row for row in rows if row['symbol'] == 'OPENAIUSDT')
+    assert openai['underlying_type'] == 'PREMARKET'
+    assert openai['kind'] == '盘前永续'

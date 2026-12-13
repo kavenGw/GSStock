@@ -1,4 +1,4 @@
-"""已核实标的的币安永续映射；只启用当前盯盘池及商品基准中的条目。"""
+"""已核实标的的币安永续映射；包含独立盘前合约。"""
 import os
 
 BINANCE_FUTURES_BASE_URL = os.environ.get(
@@ -6,11 +6,15 @@ BINANCE_FUTURES_BASE_URL = os.environ.get(
 BINANCE_ALERT_THRESHOLD_PCT = float(os.environ.get('BINANCE_ALERT_THRESHOLD_PCT', '3'))
 BINANCE_ALERT_COOLDOWN_MINUTES = float(os.environ.get('BINANCE_ALERT_COOLDOWN_MINUTES', '30'))
 
+# 仅跟踪币安合约，不向股票行情源请求报价
+PERPETUAL_ONLY_CODES = [{'code': 'OPENAI', 'name': 'OpenAI'}]
+
 # source_code: (contract_symbol, underlying_type)
 PERPETUAL_MAPPINGS = {
     'NVDA': ('NVDAUSDT', 'EQUITY'),
     'AMD': ('AMDUSDT', 'EQUITY'),
     'LITE': ('LITEUSDT', 'EQUITY'),
+    'OPENAI': ('OPENAIUSDT', 'PREMARKET'),
     'ANT': ('ANTUSDT', 'EQUITY'),
     'SOXX': ('SOXXUSDT', 'EQUITY'),
     '000660.KS': ('SKHYNIXUSDT', 'KR_EQUITY'),
