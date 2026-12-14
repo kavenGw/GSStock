@@ -1,0 +1,48 @@
+schema_version: 1
+stock_code: '01347'
+stock_name: 华虹宏力
+unit: CNY_100M
+periods:
+- period: 2026Q1
+  report_type: formal
+  updated_at: '2026-12-14'
+  revenue: 46.2537263773
+  adjusted_profit: 1.3270493232
+  operating_cash_flow: 9.1128234992
+  inventory: 52.0497335859
+  accounts_receivable: 18.0613336623
+  sources:
+  - title: 华虹半导体2026年第一季度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-05-15/1225306129.PDF
+    locator: 第2页营业收入、扣非归母、经营活动现金流量净额，合并资产负债表存货及应收账款。
+- period: 2026Q2
+  report_type: formal
+  updated_at: '2026-12-14'
+  revenue: 49.4889425217
+  adjusted_profit: 1.8321733493
+  operating_cash_flow: 24.8487935827
+  inventory: 54.9767103293
+  accounts_receivable: 18.2506799086
+  sources:
+  - title: 华虹宏力2026年半年度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-08-27/1225514149.PDF
+    locator: 第7页主要会计数据及合并资产负债表。元，收入9574266889.90−4625372637.73，扣非315922267.25−132704932.32，经营现金3396161708.19−911282349.92，存货5497671032.93，应收账款1825067990.86。
+  - title: 华虹半导体2026年第一季度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-05-15/1225306129.PDF
+    locator: 第2页营业收入、扣非归母、经营活动现金流量净额，分别为前述减数。
+  notes: 按当期披露范围，不含华力微。
+- period: 2026Q3
+  report_type: formal
+  updated_at: '2026-12-14'
+  revenue: 67.0607647199
+  adjusted_profit: 6.1569050805
+  operating_cash_flow: null
+  inventory: 64.8387988826
+  accounts_receivable: 22.8996220347
+  missing_reasons:
+    operating_cash_flow: 三季报合并华力微后9个月经营现金净额7377300392.02元，未见重述后人民币半年数，不能扣减原半年报。
+  sources:
+  - title: 华虹宏力2026年第三季度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-11-06/1225659080.PDF
+    locator: 第3页本报告期营业收入6706076471.99元、扣非归母615690508.05元直接列示，合并资产负债表存货6483879888.26元、应收账款2289962203.47元。
+  notes: 同一控制合并华力微，营收与扣非采用原表单季直接数。与未重述Q2比较含合并范围变化。

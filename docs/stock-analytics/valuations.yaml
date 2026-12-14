@@ -615,7 +615,7 @@
   - 智能驾驶
   - 碳积分
   - 盈利质量
-- stock_code: '09868'
+- stock_code: 09868
   stock_name: 小鹏集团
   market: HK
   currency: HKD
@@ -4114,12 +4114,12 @@
   currency: HKD
   sector: semiconductor
   rating: watch
-  watch_reason: 26Q2 营收创历史新高、毛利率升至 16.5%，但归母 ROE 年化仅 2.4%、H 股 PB 4.18x 高于全部同业而毛利率垫底；RIM 期望内在价值 32.1 HKD vs 现价 134.80 HKD，安全边际 -76.2%。生意本身不坏（8 寸满载现金牛 + Fab9 在爬坡 + 国家战略资产），但价格没有任何口径能支撑——等价格，不等基本面。
-  bear: 22.56
-  base: 32.23
-  bull: 48.35
-  conviction_date: '2026-08-14'
-  source_doc: sectors/semiconductor/foundry/2026-08-14-华虹宏力-buffett分析.md
+  watch_reason: 12 月 14 日 H 股收 73.55 港元，期望价值 20.97 港元，安全边际 −71.5%。扩产回报尚未支撑现价，先观察二期出货和三期投产。
+  bear: 19.04
+  base: 21.45
+  bull: 23.86
+  conviction_date: '2026-12-14'
+  source_doc: sectors/semiconductor/foundry/华虹宏力/index.md
   themes:
   - foundry
   - 成熟制程
