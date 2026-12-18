@@ -20,12 +20,6 @@ GITHUB_RELEASE_REPOS = [
         'emoji': '⚡',
     },
     {
-        'key': 'oh-my-claudecode',
-        'repo': 'yeachan-heo/oh-my-claudecode',
-        'name': 'oh-my-claudecode',
-        'emoji': '🧩',
-    },
-    {
         'key': 'buffett-skills',
         'repo': 'agi-now/buffett-skills',
         'name': 'Buffett Skills',
