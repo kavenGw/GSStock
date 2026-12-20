@@ -2685,7 +2685,7 @@ class UnifiedStockDataService:
     # ============ 通用批量报价 ============
 
     def get_yfinance_batch_quotes(self, symbols: list, cache_type: str,
-                                   force_refresh: bool = False) -> dict:
+                                   force_refresh: bool = False, *, close_digits: int = 2) -> dict:
         """通用 yfinance 批量报价获取（指数/期货/ETF等）
 
         Args:
@@ -2756,7 +2756,7 @@ class UnifiedStockDataService:
                 change_pct = ((close - prev_close) / prev_close * 100) if prev_close else 0
 
                 return sym, {
-                    'close': round(close, 2),
+                    'close': round(close, close_digits),
                     'change_percent': round(change_pct, 2),
                     'name': sym,
                     'last_fetch_time': now_str,

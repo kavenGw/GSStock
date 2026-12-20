@@ -8,7 +8,9 @@ from threading import RLock
 
 import httpx
 
-from app.config.binance_config import BINANCE_FUTURES_BASE_URL, PERPETUAL_MAPPINGS, PERPETUAL_ONLY_CODES
+from app.config.binance_config import (
+    BINANCE_FUTURES_BASE_URL, HKD_QUANTO_SYMBOLS, PERPETUAL_MAPPINGS, PERPETUAL_ONLY_CODES,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -32,6 +34,9 @@ class BinancePerpetualService:
         self._symbols = {}
         self._symbols_at = 0
         self._last_attempt = 0
+        self._fx_attempt = None
+        self._hkd_rate = None
+        self._fx_cached = False
         self._error = None
 
     @staticmethod
@@ -50,7 +55,7 @@ class BinancePerpetualService:
                         'COMMODITY': '商品永续',
                         'PREMARKET': '盘前永续',
                     }.get(underlying_type, '股票/ETF永续'),
-                    'price_unit': 'HKD（quanto）' if symbol.startswith('HK') else 'USDT',
+                    'price_unit': 'HKD（quanto）' if symbol in HKD_QUANTO_SYMBOLS else 'USDT',
                 })
         return targets
 
@@ -87,6 +92,31 @@ class BinancePerpetualService:
                 return
 
             self._update_quotes(tickers, marks, now)
+            if any(t['underlying_type'] == 'HK_EQUITY' and t['symbol'] not in HKD_QUANTO_SYMBOLS
+                   for t in self.targets()):
+                self._refresh_hkd_rate(now)
+
+    def _refresh_hkd_rate(self, now):
+        if self._fx_attempt is not None and now - self._fx_attempt < 3600:
+            return
+        self._fx_attempt = now
+        try:
+            from app.services.unified_stock_data import unified_stock_data_service
+
+            quotes = unified_stock_data_service.get_yfinance_batch_quotes(
+                ['HKD=X'], 'binance_fx', force_refresh=True, close_digits=4)
+            quote = quotes['HKD=X']
+            rate = _number(quote['close'])
+            if rate <= 0:
+                raise ValueError('invalid_hkd_rate')
+        except Exception as exc:
+            logger.warning('[币安永续] 港币汇率获取失败 %s', type(exc).__name__)
+            with self._lock:
+                self._fx_cached = True
+            return
+        with self._lock:
+            self._hkd_rate = rate
+            self._fx_cached = bool(quote.get('_is_degraded'))
 
     def _update_quotes(self, tickers, marks, now):
         with self._lock:
@@ -140,6 +170,14 @@ class BinancePerpetualService:
                                  and -30 <= age <= self.FRESH_SECONDS)
                 row = {**target, **quote, 'available': available,
                        'status': '交易中' if available else '行情不可用', 'change_15m_pct': None}
+                row['price_hkd'] = None
+                if available and target['underlying_type'] == 'HK_EQUITY':
+                    if target['symbol'] in HKD_QUANTO_SYMBOLS:
+                        row['price_hkd'] = round(row['price'], 2)
+                    elif self._hkd_rate:
+                        row['price_hkd'] = round(row['price'] * self._hkd_rate, 2)
+                        row['hkd_rate'] = self._hkd_rate
+                        row['fx_cached'] = self._fx_cached
                 history = self._history.get(target['symbol'], [])
                 if available and history and now - history[-1][0] <= self.FRESH_SECONDS:
                     elapsed = history[-1][0] - history[0][0]

@@ -51,6 +51,43 @@ def test_tradfi_quote_and_cache_only_snapshot(env):
     env['service'].refresh()
     env['service'].snapshot()
     assert len(env['calls']) == 3
+    assert row(env)['price_hkd'] is None
+
+
+def test_hkd_rate_hourly_refresh_and_fallback(env, monkeypatch):
+    from unittest.mock import Mock
+    from app.services.unified_stock_data import unified_stock_data_service
+
+    fetch = Mock(side_effect=[{}, {'HKD=X': {'close': 7.8123}}, RuntimeError('offline')])
+    monkeypatch.setattr(unified_stock_data_service, 'get_yfinance_batch_quotes', fetch)
+    service = env['service']
+    env['underlying'] = 'HK_EQUITY'
+    target = dict(service.targets()[0], underlying_type='HK_EQUITY')
+    monkeypatch.setattr(service, 'targets', lambda: [target])
+    service.refresh()
+    assert row(env)['available'] and row(env)['price_hkd'] is None
+    env['now'] += 3600
+    service.refresh()
+    assert row(env)['price_hkd'] == 781.23
+    assert not row(env)['fx_cached']
+    env['now'] += 60
+    service.refresh()
+    assert fetch.call_count == 2
+    env['now'] += 3540
+    service.refresh()
+    assert row(env)['fx_cached'] and row(env)['price_hkd'] == 781.23
+    fetch.assert_called_with(['HKD=X'], 'binance_fx', force_refresh=True, close_digits=4)
+    env['now'] += 181
+    assert row(env)['price_hkd'] is None
+
+
+def test_quanto_price_is_already_hkd(env, monkeypatch):
+    service = env['service']
+    monkeypatch.setattr(service, 'targets', lambda: [{'symbol': 'HK1810USDT', 'underlying_type': 'HK_EQUITY'}])
+    service._quotes['HK1810USDT'] = dict(price=35.2, updated_at=env['now'], available=True)
+    service._hkd_rate = 7.8
+    assert row(env)['price_hkd'] == 35.2
+    assert 'hkd_rate' not in row(env)
 
 
 @pytest.mark.parametrize('key,value', [
