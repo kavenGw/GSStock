@@ -23,5 +23,5 @@ paths:
 ## 存储位置
 
 - `data/stock.db` — 公共（股票池 / 新闻 / 缓存）
-- `data/private.db` — `__bind_key__ = 'private'` 的模型：Position / RebalanceConfig / StockWeight / PositionPlan / DailySnapshot / Trade / Settlement / BankTransfer。直连查询连 `private.db`。
+- `data/private.db` — `__bind_key__ = 'private'` 的模型：Position / RebalanceConfig / StockWeight / PositionPlan / DailySnapshot / Trade / Settlement / BankTransfer / Advice / Config / WyckoffAnalysis。直连查询连 `private.db`。
 - `data/memory_cache/{code}/{cache_type}.pkl` — 内存缓存持久化；`uploads/` — 上传图片

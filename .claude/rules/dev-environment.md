@@ -5,7 +5,7 @@
 ## Windows 坑点
 
 - **编码**：`python -c` 打印含中文/emoji 需 `PYTHONIOENCODING=utf-8`；它只管 stdout/stderr，`open()`/`write_text()` 必须显式 `encoding='utf-8'`。
-- **env 前缀在 `rtk` 之前**：`PYTHONIOENCODING=utf-8 SCHEDULER_ENABLED=0 rtk python ...`，反过来 rtk 会把 env 当程序名。
+- **env 前缀在 `rtk` 之前**：`PYTHONIOENCODING=utf-8 rtk python ...`，反过来 rtk 会把 env 当程序名。
 - **`.bat`/`.ps1` 纯 ASCII**（铁律）：系统 ACP 是 950，UTF-8 中文会错乱行边界。`.bat` 满屏 not recognized；`.ps1` **静默吞掉注释的下一行且 ParseErrors=0**，更危险。改完用 `python -c "d=open(p,'rb').read(); print(sum(1 for b in d if b>127))"` 校验为 0；选纯 ASCII 不加 BOM。判 `.ps1` 语句是否存在用 Parser AST（`[System.Management.Automation.Language.Parser]::ParseFile`）而非「能跑」。
 - **别执行非 `.bat`/`.cmd` 后缀的批处理**（如 `.bat.sample`）：cmd 走 ShellExecute 当文档打开，拉起 VS Code 并阻塞。要跑先复制成 `.bat`。从 Bash 调 cmd 会被 MSYS 改写 `/c` 等 token，改用 PowerShell `& cmd /c "$path"`。
 - **`cmd /c "cmd1 & echo %errorlevel%"` 读到的是旧值**（整行预展开）。取退出码分离命令或用 PowerShell `$LASTEXITCODE`。
@@ -16,7 +16,7 @@
 
 ## create_app 与 DB
 
-- `create_app()` 即便 `SCHEDULER_ENABLED=0` 仍会启调度器（17 任务）+ OCR + crawl4ai + LLM。只测路由/配置层用 `Flask() + register_blueprint(<bp>)`；渲染 HTML 的路由因 base.html 跨 blueprint `url_for` 必须走 `create_app()`。
+- `create_app()` 会启动全部调度任务 + crawl4ai + LLM（OCR 仅 Windows 预加载），代码不读 `SCHEDULER_ENABLED`，没有关闭开关；08:30 后若当日未推送，约 30 秒后还会补发每日 Slack 推送。只测路由/配置层用 `Flask() + register_blueprint(<bp>)`；渲染 HTML 的路由因 base.html 跨 blueprint `url_for` 必须走 `create_app()`。
 - 只读巡检直接 sqlite3：`PYTHONIOENCODING=utf-8 python -c "import sqlite3; c=sqlite3.connect('data/stock.db').cursor(); ..."`。
 - 表名先查 `sqlite_master`（`Stock`→`stock`，`StockCategory`→`stock_categories`，不可从类名推）。
 
@@ -30,7 +30,7 @@
 
 ## Git 协议（并行 session）
 
-- **`git add` 与 `git commit` 同一条命令链**：`git add <精确路径...> && git commit -F .git/MSG.txt`（中文 message 走文件）。跨工具调用分开会被另一 session 的 `reset`/`add` 清空暂存区。删除用 `git rm -q --ignore-unmatch <path>` 同链。
+- **`git add` 与 `git commit` 同一条命令链**：`git add <精确路径...> && git commit -F .git/MSG-<任务>-<日期>.txt`（中文 message 走文件；文件名带任务后缀，固定名会被并行 session 覆盖）。跨工具调用分开会被另一 session 的 `reset`/`add` 清空暂存区。删除用 `git rm -q --ignore-unmatch <path>` 同链。
 - **同链只 add 会入库的路径**：混入 gitignore 路径（`.superpowers/`、`.omc/`）会让 `git add` 报错，链在 commit 前中止、提交静默没落地。
 - **别用 `git commit -- <pathspec>`**：它绕过 index 直接取工作区，会裹挟并行 session 在写改动。
 - **`valuations.yaml` 等单文件聚合无法按条目分离暂存**：连带提交对方条目并在 message 注明即可，勿回退对方内容。提交后 `git show HEAD:<file>` 复核自己那条真的落库，sync 脚本自报不可信。

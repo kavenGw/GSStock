@@ -15,27 +15,24 @@ allowed-tools: Bash, Read, Grep, Glob, Write, Edit, Agent, WebSearch, WebFetch
 
 ### 1. 查询板块现状
 
-```python
-from app import create_app, db
-from app.models.category import Category, StockCategory
-from app.models.stock import Stock
+按 `.claude/rules/dev-environment.md` 的只读巡检方式直连 `data/stock.db`（不走 `create_app()`，它会启动全部调度任务）：
 
-app = create_app()
-with app.app_context():
-    cat = Category.query.filter_by(name='板块名').first()
-    # 获取所有子分类（如已有）
-    children = Category.query.filter_by(parent_id=cat.id).all()
-    # 获取板块下所有股票（包括子分类中的）
-    cat_ids = [cat.id] + [c.id for c in children]
-    stock_cats = StockCategory.query.filter(StockCategory.category_id.in_(cat_ids)).all()
-    for sc in stock_cats:
-        s = db.session.get(Stock, sc.stock_code)
-        # 输出: 代码、名称、当前分类、投资建议
+```sql
+-- 板块及已有子分类
+SELECT id, name, parent_id FROM categories
+WHERE name = '板块名' OR parent_id = (SELECT id FROM categories WHERE name = '板块名');
+
+-- 板块下所有股票（含子分类中的）：代码、名称、当前分类、投资建议
+SELECT s.stock_code, s.stock_name, c.name, s.investment_advice
+FROM stock_categories sc
+JOIN categories c ON c.id = sc.category_id
+JOIN stock s ON s.stock_code = sc.stock_code
+WHERE c.name = '板块名' OR c.parent_id = (SELECT id FROM categories WHERE name = '板块名');
 ```
 
 ### 2. 研究每只股票
 
-使用 Agent (general-purpose) 并行研究所有股票，对每只获取：
+对每只股票查清以下几点。股票少时直接查；板块较大时按产业链环节分组派 Agent（general-purpose），每个带几只、一次派齐，写明要查的字段并要求回传精简结论：
 - 主营业务与核心产品/技术
 - 在该板块产业链中的位置（上游/中游/下游/配套）
 - 市场地位与竞争优势
@@ -50,7 +47,7 @@ with app.app_context():
 
 ### 4. 撰写投资建议
 
-为每只股票写一段投资建议（不超过500字），包含：
+为每只股票写一段投资建议，让人在股票页扫一眼就能抓到结论，包含：
 - 产业链地位一句话定位
 - 关键业绩数据或催化剂
 - 风险提示
@@ -70,6 +67,9 @@ with app.app_context():
 用户确认后，通过 Python 脚本执行：
 
 ```python
+from app import create_app, db
+
+app = create_app()
 with app.app_context():
     # 1. 创建子分类 (parent_id=板块id)
     # 2. 更新 StockCategory.category_id 到对应子分类
@@ -85,6 +85,4 @@ with app.app_context():
 ## 规则
 
 - 如果板块已有子分类，先展示现有结构，询问是重新划分还是调整
-- 投资建议控制在500字以内，简洁有力
 - 必须等用户确认后才执行数据库变更
-- 研究股票信息时使用并行 Agent 提升效率

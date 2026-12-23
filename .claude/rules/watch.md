@@ -30,11 +30,11 @@ paths:
 - 夜盘无 yfinance 兜底：Yahoo 在 ET 20:00 后 `marketState=CLOSED` 但 `postMarketPrice` 已停更，拿来冒充即陈价。
 
 **涨跌基准与假告警**：
-- 盘前/盘后对今日收盘，暗盘对昨收。同一只票盘后推过一条后，ET 20:00 转暗盘时 `_pushed` 清空，若仍超阈值会再推一条「🌑 暗盘异动」，这是两个独立时段各自首推、不是重复推送。
+- 盘前/盘后对今日收盘，暗盘用币安合约 24 小时涨跌幅。同一只票盘后推过一条后，ET 20:00 转暗盘时 `_pushed` 清空，若仍超阈值会再推一条「🌑 币安永续暗盘异动（24h）」，这是两个独立时段各自首推、不是重复推送。
 - **切勿用 `feed=overnight` 自带的 `prevDailyBar`**：那是前一个「夜盘时段」的收盘价而非前一常规交易日收盘。实测 LITE 常规时段涨 9.6% 而夜盘 prevDailyBar 仍停在 856.61（官方收盘 919.40），会把 +0.80% 算成 +8.18% 触发假告警，WOLF 正负号都反。`delayed_sip` 延迟 15min 对「昨收」这种不再变化的数字无影响。
 
 **退避与缓存**：
-- 夜盘因 Webull 闸每晚稳定「取到 0 只」，`US_EXT` 退避到 `BACKOFF_CAP=8`（约 24min 一轮）是预期节流不是故障，日志走 debug「无可用报价」而非 warning「取价失败」。
+- 夜盘读币安快照、不经 Webull：有报价的盯盘美股不足一半时 `US_EXT` 退避，最多到 `BACKOFF_CAP=8`（约 24min 一轮）；一只都没有时属预期节流，日志走 debug「无可用报价」而非 warning「取价失败」。
 - `_preload_us_extended` 在换段时清零 `US_EXT` 退避（`_ext_session` 记录上一段），否则残留计数会跨过 ET 04:00 把盘前前 24 分钟白白跳过。
 - 仅内存缓存 `cache_type='extended'` TTL 10min，缓存值带 session，读取时与当前时段不符即失效。`watch_preload` 在非盘中扩展时段每 3 tick 调 `get_us_extended_quotes(force_refresh=True)`。
 
@@ -49,6 +49,6 @@ paths:
 
 ## 告警信号管线
 
-`watch_alert.scan`：`check_alerts` 产原始信号 → `WatchSignalPipeline.process`（`watch_signal_pipeline.py`，纯函数）按股合并、加权分级 HIGH/MID/LOW、上下文增强（涨幅/量比/区间位置）→ `push_watch_alerts` 一股一条直推，`scan` 返回 `[]`。跨 tick 去重归 `WatchAlertService._fired`。支撑/阻力**突破类信号须跨越**（`_prev_prices` 上一 tick 在另一侧），仅靠近不报；7d/30d/realtime 入库前 `_sanitize_levels` 剔除错边的位（支撑≥现价、阻力≤现价），防 LLM 把前高当支撑导致创新高时报「跌破支撑」。第 8 检测器 `_check_intraday_momentum`（≤3min ±1.5%，`_price_ring`）。**已知限制**：`_fired`/`_price_ring`/极值/`_momentum_cooldown` 均为进程内状态，盘中重启会重报或漏报。
+`watch_alert.scan`：`check_alerts` 产原始信号 → `WatchSignalPipeline.process`（`watch_signal_pipeline.py`，纯函数）按股合并、加权分级 HIGH/MID/LOW、上下文增强（涨幅/量比/区间位置）→ `push_watch_alerts` 同一 tick 合并一条推送（格式见 notifications.md），`scan` 返回 `[]`。跨 tick 去重归 `WatchAlertService._fired`。支撑/阻力**突破类信号须跨越**（`_prev_prices` 上一 tick 在另一侧），仅靠近不报；7d/30d/realtime 入库前 `_sanitize_levels` 剔除错边的位（支撑≥现价、阻力≤现价），防 LLM 把前高当支撑导致创新高时报「跌破支撑」。盘中动量检测器 `_check_intraday_momentum`（≤3min ±1.5%，`_price_ring`）。**已知限制**：`_fired`/`_price_ring`/极值/`_momentum_cooldown` 均为进程内状态，盘中重启会重报或漏报。
 
 **价格新鲜度闸门** `price_freshness.py`（纯函数）：阈值 = 2× preload 周期（A/港 120s，美 360s），在 `watch_alert.scan`、`analyze_stocks('realtime')`（7d/30d 不加门）、`push_realtime_analysis` 三处拦截。**盘中突然静默是期望行为**（preload 退避、午休首 tick），排障看日志「跳过N只降级/超龄旧价」。

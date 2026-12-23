@@ -17,13 +17,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## 常用命令
 
 ```bash
-# 单测（禁用调度器 + UTF-8 编码）—— env 赋值必须在 rtk 之前
-PYTHONIOENCODING=utf-8 SCHEDULER_ENABLED=0 rtk python -m pytest tests/ -v
-# 只读 DB 巡检（不走 create_app —— 会启 17 任务 + crawl4ai + LLM）
+# 单测（UTF-8 编码；用到 `app_client` 的测试会走 create_app 并启动调度器）—— env 赋值必须在 rtk 之前
+PYTHONIOENCODING=utf-8 rtk python -m pytest tests/ -v
+# 只读 DB 巡检（不走 create_app —— 会启动全部调度任务 + crawl4ai + LLM）
 PYTHONIOENCODING=utf-8 python -c "import sqlite3; c=sqlite3.connect('data/stock.db').cursor(); c.execute('SELECT ...'); ..."
 ```
 
-## Rules（按需 Read，路径用反引号、不用 @ 触发自动 import）
+## Rules（`dev-environment.md` 每次会话自动加载；其余带 `paths`，读到匹配文件时自动加载，尚未触发而任务相关时再手动 Read）
 
 - `.claude/rules/stock-data-cache.md` — 缓存/统一数据API/Volume/SmartCacheStrategy/A股特征 — 改 services/ fetcher 或调缓存前
 - `.claude/rules/stock-data-model.md` — schema/Stock表/seeds/多账户合并/OCR入库/双DB/代码配置 — 改 schema 或写入库逻辑前

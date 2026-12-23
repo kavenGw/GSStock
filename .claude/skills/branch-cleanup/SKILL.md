@@ -3,9 +3,7 @@ name: branch-cleanup
 description: >-
   批量收口仓库里堆积的分支：盘点所有远程/本地分支，按"是否已合并到 main"二分——
   已合并的删掉，未合并的逐个 merge 进 main（解冲突 → 改 docs 跑 lint → push），最后删除全部已并入分支。
-  当用户要求"处理所有分支""没合并的合并、已合并的删除""清理一堆 slack-session 分支""把这些分支收尾掉"
-  "批量 merge 未合并分支并删除已合并的"时，务必触发本 skill——即使用户只是甩一张分支列表截图说"处理一下"也要触发。
-  典型触发语："处理这些分支""没 merge 的 merge 已经 merge 的删除""清理分支""把分支都收掉""branch cleanup"。
+  用户给出一批分支（清单、截图或"所有分支"）要求收尾、清理、批量合并或批量删除时使用；只丢来分支清单、没说怎么处理时也用。
   不要用于：单个 PR 的常规 review/merge（直接 gh pr merge）、单分支内部冲突的逐步调试（用 systematic-debugging）、
   新建/切分支、git 历史改写（rebase/reset）。
 ---
@@ -160,6 +158,6 @@ git fetch --prune origin && git branch -r
 ## 坑点速查
 
 - **并行 session 抢 git index**：`git add` 与 `commit` 必须同一条命令链；提交后 `git show --stat <sha>` 确认只含本任务文件。
-- **中文多行 commit message**：走文件 `git commit -F .git/MSG.txt`，别用 heredoc（Windows bash 易 EOF 失配）。
+- **中文多行 commit message**：走文件 `git commit -F .git/MSG-<任务>-<日期>.txt`，别用 heredoc（Windows bash 易 EOF 失配）。
 - **删本地分支**：若也要清本地，`git branch -d <name>`（已合并）/ 谨慎 `-D`；远程删除用 `git push origin --delete`。
 - **fetch --prune 后**本地仍残留对已删远程的跟踪引用时，`git fetch --prune` 即可清理。

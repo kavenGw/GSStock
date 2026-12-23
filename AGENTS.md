@@ -22,9 +22,9 @@ The app runs locally at `http://127.0.0.1:5000`.
 - Match existing patterns in nearby files rather than introducing new styles.
 
 ## Testing Guidelines
-- A `tests/` layout exists (`api/`, `services/`, `e2e/`, `fixtures/`) but contains no committed tests yet.
-- If you add tests, place them under the relevant subfolder and name files `test_*.py`.
-- Document the runner you introduce (e.g., add `pytest` to `requirements.txt` and update this file).
+- `tests/` holds the pytest suite: mostly flat `tests/test_*.py` files, plus `api/`, `services/` and `fixtures/`.
+- Put new tests directly in `tests/` as `test_*.py`; do not add new subfolders.
+- `pytest` is the runner; it is not listed in `requirements.txt`, so install it separately.
 
 ## Commit & Pull Request Guidelines
 - Recent commits use short, plain summaries (often Chinese) without prefixes. Keep messages concise and descriptive.

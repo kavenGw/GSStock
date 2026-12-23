@@ -1,7 +1,8 @@
 ---
 name: buffett
-description: |
-  Activates Warren Buffett's complete investment thinking system. The following scenarios must trigger it: analyzing any stock or company, evaluating investment opportunities, interpreting financial reports/annual reports/shareholder letters, assessing business moats or competitive advantages, evaluating management quality and integrity, making buy/hold/sell decisions, understanding core value investing concepts (compounding/intrinsic value/margin of safety/circle of competence/Mr. Market), analyzing any industry (insurance/banking/consumer/media/energy/railroads/technology), handling capital allocation/buybacks/dividends questions, assessing market sentiment and macro risks, exploring when to sell, analyzing institutional imperative or management behavior. Even if the user does not mention "Buffett," proactively trigger whenever the topic involves investment analysis, business quality assessment, or investment decision-making.
+description: >-
+  巴菲特价值投资框架：护城河、管理层、所有者盈余、安全边际、资本配置、卖出四准则、行业要点。用于价值投资概念与方法的问答、
+  用户点名要巴菲特视角的判断，以及 stock-research 写手加载分析框架。本仓的个股深度分析、财报、新闻影响、会议纪要走 stock-research。
 ---
 
 # Buffett Investment Thinking System
@@ -81,7 +82,7 @@ Supplemental as needed:
 
 ## Deep Analysis Framework (Path B expanded)
 
-### 1 · Mental Positioning (do first — cannot skip)
+### 1 · Mental Positioning (do first)
 
 > "Risk comes from not knowing what you are doing."
 
@@ -145,17 +146,17 @@ After identifying the industry, jump directly to the corresponding chapter in `r
 
 ## Standard Output Format
 
-**All sections are required outputs and cannot be omitted.** Quick judgment (Path A) may use one sentence per section; deep analysis (Path B) requires full expansion.
+Use this format when answering in the conversation; fill every section. When writing or updating a doc under `docs/stock-analytics/`, follow the 13-section structure in `buffett-doc-spec` instead. Quick judgment (Path A) may use one sentence per section; deep analysis (Path B) requires full expansion.
 
 ```
 ## Conclusion
 [Buy / Don't Buy / Keep Watching / Hold / Sell] — one-sentence core rationale
 
-## Circle of Competence Assessment   ← required output, cannot skip
+## Circle of Competence Assessment
 [State clearly: inside circle / outside circle / boundary area]
 If outside circle: stop analysis and honestly explain why.
 
-## Key Assumptions (3–5)            ← required output, cannot skip
+## Key Assumptions (3–5)
 [Core assumptions the decision depends on — listed explicitly for later verification]
 
 ## Business Quality
@@ -184,7 +185,7 @@ If outside circle: stop analysis and honestly explain why.
 ## Key Risks (max 3)
 [Focus on the most critical — do not list everything]
 
-## Monitoring Indicators             ← required output, cannot skip
+## Monitoring Indicators
 - Check each quarter:
 - Signals that trigger a sell:
 

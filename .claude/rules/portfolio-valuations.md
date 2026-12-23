@@ -25,6 +25,6 @@ paths:
 
 ## A+H 口径铁律
 
-- **A+H 取估值更低一侧作跟踪主体**：H 股折价是安全边际放大器，不强行用 A 股口径。frontmatter `stock_code` 与 valuations 条目（`market`/`currency`/每股内在价值）按选定口径写；切口径时 valuations 按 `stock_code` 覆盖旧条目。H 口径市值自洽校验见 data-fetch-conventions.md，币种折算（RMB→HKD ×1.08）与两口径安全边际对照见 `buffett-doc-spec` §3。
+- **A+H 取估值更低一侧作跟踪主体**：H 股折价是安全边际放大器，不强行用 A 股口径。frontmatter `stock_code` 与 valuations 条目（`market`/`currency`/每股内在价值）按选定口径写；切口径时 valuations 按 `stock_code` 覆盖旧条目。H 口径市值自洽校验见 data-fetch-conventions.md，币种折算按当期汇率（`q=whHKDCNY`，见 data-fetch-conventions.md），全程统一币种的要求见 `buffett-doc-spec` §3。
 - **valuations.yaml 里 A+H 股可能只存 H 代码**（`'03993'` / `'00666.HK'`）：按 A 股代码索引的脚本须「剥 `.HK` + 去前导零」双向归一匹配，勿硬等值。
 - **ADR + 港股双重上市 ≠ A+H**：两地份额 fungible 可互转、无持续折价，切港股口径只是币种/锚定统一，**不带折价红利**，正文须明写 fungible。判别：6 位 A 股码 + H 码并存 = A+H；字母 ticker + 港股码并存 = 多为 fungible（仍以两地市值实测自洽为准）。ADS:普通股比例影响每股换算，市值跨地一致。

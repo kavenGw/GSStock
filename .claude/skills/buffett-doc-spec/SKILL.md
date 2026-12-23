@@ -57,12 +57,9 @@ commodity_impact: positive   # positive=上游资源（涨价利好）/ negative
 | sources.md | buffett-section / section: sources | §12 | — |
 | events.md | buffett-events | 只含 frontmatter related_docs（stock-research 模式 3 回写）+ h1；**重做时不覆盖**，不存在才新建 `related_docs: []` | — |
 
-> **关于 index.md 体量（2026-08-26 校准）**：原条款写 `≤12KB`，实测**全仓 10 份文件夹档无一份达标**
-> —— 最小 12,894（建滔积层板）、中位 16,600、最大 21,192（沪电股份）字节。一条无人满足的上限不是约束，
-> 只会让每一轮都在收尾时重开一次「要不要为它返修」的讨论。故按实践校准为
-> **目标 ≤17KB（≈中位）、硬上限 22KB**。超目标不阻塞、写进产出记录即可；**超硬上限才返修**。
-> 压缩时**不得把 §11 拆去 thesis.md**——规格把 §0/§10/§11 指派给 index.md，拆走会破坏分节归属；
-> 正确的压缩手段是把 §0/§10/§11 里**重复 business/thesis/valuation 的论证过程**换成相对链接。
+> **index.md 体量**：目标 ≤17KB、硬上限 22KB。超目标不阻塞，写进产出记录即可；**超硬上限才返修**。
+> 压缩时**不得把 §11 拆去 thesis.md**（§0/§10/§11 指派给 index.md，拆走会破坏分节归属），
+> 而是把 §0/§10/§11 里**重复 business/thesis/valuation 的论证过程**换成相对链接。
 
 `related.md` 形态（结构性引用唯一落点）：
 
@@ -145,7 +142,7 @@ related_docs 属**合规存量**，不迁移。跨文件引用用相对链接 `[
   当期净资产，与风险对应的股权成本比（高杠杆/Altman Z 低/无股息 ≥12%）。隐含 ROE 低于股权成本 → 公允 PB
   在 1× 附近。修法是按各档隐含 ROE 重排整条 PB 阶梯（保持 bear<base<bull），超框架倍数一律降格进 §10 压力
   测试并逐行标「❌破框架」。症状：bull 降回框架内倍数后出现 bull < base → 利润法整体失效，三档改以资产法为
-  主锚、利润法作验证（轻资产软件股不适用，见 memory `rim-ironlaw-not-for-asset-light-software`）。
+  主锚、利润法作验证（轻资产软件股不适用）。
 
 ## 4. 质量红线（审查重点）
 

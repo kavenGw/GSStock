@@ -24,7 +24,7 @@ paths:
 
 **低质地非科技不建档**：质地差（ROE 长期低/曾巨亏/无护城河多元化）且非科技类的标的，采证粗筛命中即口头说明「不建档」停手，不写档、不写 valuations。判别核心是**题材敞口≈0**（主业与所蹭题材无关）；若题材就是主业（锂矿商锂价 watch、周期股顶部 watch），属合理归类正常建档。科技类即便 exclude 仍可建档；非科技高质地不受限。删档时同步删 valuations 条目、清兄弟档反向链、跑 `lint_docs_refs.py`。
 
-**避坑列表硬门**：采证第一步 load `docs/stock-analytics/avoidance-list.yaml` 按 `stock_code` 查。命中 → 用最新单季 + akshare 重取指标，对照 `avoid_reason` **逐条列出当前实测值**判仍成立/被推翻；仍成立 → 中断建档；被推翻 → 放行，建档完成后移除该条并 commit。新判掉一只标的或删档时补一条（`stock_code` 带引号）。该文件不受 docs linter 约束。
+**建档前避坑列表验证**（硬门）：采证第一步 load `docs/stock-analytics/avoidance-list.yaml` 按 `stock_code` 查。命中 → 用最新单季 + akshare 重取指标，对照 `avoid_reason` **逐条列出当前实测值**判仍成立/被推翻；仍成立 → 中断建档；被推翻 → 放行，建档完成后移除该条并 commit。新判掉一只标的或删档时补一条（`stock_code` 带引号）。该文件不受 docs linter 约束。
 
 ## Frontmatter
 

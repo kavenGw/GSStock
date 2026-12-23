@@ -1,9 +1,9 @@
 ---
 name: portfolio-rebalance
-description: "日常再平衡分析。读最新持仓 + 已固化的目标权重，算 target/current 差额，输出 BUY/SELL/HOLD 操作建议（100 股倍数）+ 主题偏离 + 关键事件。支持 --dry-run 不写库。v2: 主题归属从 docs frontmatter 读，HTML 报告含锚点导航 + SELL 表盈亏列 + 内联理由。"
+description: "日常再平衡分析。读最新持仓 + 已固化的目标权重，算 target/current 差额，输出 BUY/SELL/HOLD 操作建议（100 股倍数）+ 主题偏离 + 关键事件。支持 --dry-run 不写库。主题归属从 docs frontmatter 读，输出 markdown 与 HTML 报告。"
 ---
 
-# Portfolio Rebalance — 日常再平衡（v2）
+# Portfolio Rebalance — 日常再平衡
 
 ## 何时使用
 
@@ -12,13 +12,6 @@ description: "日常再平衡分析。读最新持仓 + 已固化的目标权重
 - 持仓刚更新（OCR 上传后）
 
 **首次配置 / 主题大调用 `/portfolio-init`，本 skill 假设 StockWeight 已就绪。**
-
-## v2 关键变化
-
-- 主题归属从 `docs/stock-analytics/sectors/*.md` 顶部 YAML frontmatter 读取（与 `/portfolio-init` 共享）
-- 名称回填统一函数 `stock_meta_lookup(code)`，修 000021 显示成代码而非「深科技」的 bug
-- HTML 升级 v2 模板：sticky 主题导航 + 行级锚点跳转 + SELL 表加成本/盈亏列
-- 操作清单的「理由」改为 BUY/SELL 表新增「理由」列（取 frontmatter.thesis），删独立列表段
 
 ## 参数
 
@@ -60,8 +53,8 @@ WHERE date = (SELECT MAX(date) FROM positions);
 ### 第 2 步：取实时价
 
 ```python
-import os
-os.environ['SCHEDULER_ENABLED'] = '0'
+# create_app() 会启动全部调度任务，没有关闭开关（见 .claude/rules/dev-environment.md）；
+# 只要实时价时可按 .claude/rules/data-fetch-conventions.md「腾讯 HTTP 行情源」直连
 from app import create_app
 app = create_app()
 with app.app_context():
@@ -73,7 +66,7 @@ with app.app_context():
 
 实时价失败的股票：用 cache 价（`UnifiedStockCache` 表 cache_type='price' 最新行）+ 标 ⚠️。
 
-### 第 3 步：universe scan + stock_meta_lookup（修 000021 bug）
+### 第 3 步：universe scan + stock_meta_lookup
 
 复用 `/portfolio-init` 的 universe scan 三个函数（`scan_universe` / `fallback_from_filename` / `resolve_stock_code`），inline 复制保持完全同步：
 
@@ -110,7 +103,7 @@ def scan_universe(docs_root, config):
 
     by_code = {}
     for entry in sorted(raw_entries,
-                        key=lambda e: (e['conviction_date'], str(e['doc_path'])),
+                        key=lambda e: (str(e['conviction_date']), str(e['doc_path'])),
                         reverse=True):
         code = entry['stock_code']
         if code not in by_code:
@@ -181,7 +174,7 @@ _meta_cache = None  # 模块级缓存，避免重复扫 docs
 def stock_meta_lookup(code):
     """统一查股票元数据：frontmatter > stock 表 > positions 表 > 兜底。
     返回 dict: {stock_name, theme_key, theme_name, thesis, doc_path}。
-    缺名时记 warning，绝不返回 code 占位（修 '000021 000021' bug 的核心）。
+    缺名时记 warning，绝不返回 code 占位。
     """
     global _meta_cache
     if _meta_cache is None:
@@ -222,7 +215,7 @@ def stock_meta_lookup(code):
             'thesis': '', 'doc_path': None}
 ```
 
-**所有 §3-§8 渲染表格行的代码以及 §9 HTML 模板填充必须用 `stock_meta_lookup(code).get('stock_name')`**，不要再走老路径 `stocks_dict.get(code, {}).get('name', code)`。
+**所有 §3-§8 渲染表格行的代码以及 §9 HTML 模板填充必须用 `stock_meta_lookup(code).get('stock_name')`**。别用 `stocks_dict.get(code, {}).get('name', code)`：缺名时它会静默把代码显示成名称。
 
 ### 第 4 步：算 diff
 
@@ -316,9 +309,9 @@ VALUES (?, ?, ?, ?, ?, ?, ?, ?, datetime('now'));
 http://127.0.0.1:5000/position-plan
 ```
 
-注意：旧版的「理由」独立 `<ul>` 列表段移除，理由直接进 BUY / SELL 表的「理由」列。
+理由写进 BUY / SELL 表的「理由」列，不单列理由段。
 
-### 第 9 步：生成 HTML 报告（v2 模板）
+### 第 9 步：生成 HTML 报告
 
 把第 8 步内容渲染为 HTML，写到 `{output_dir}/portfolio-rebalance-{YYYY-MM-DD-HHMM}.html`。
 

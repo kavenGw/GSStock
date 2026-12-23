@@ -1,9 +1,9 @@
 ---
 name: portfolio-init
-description: "首次配置或主题权重大调时调用。从 docs/stock-analytics/sectors/ + cross-sector/ 已分析的股票池中筛选 15-25 只重点池，按主题权重分配目标仓位（100 股倍数），写入 RebalanceConfig 和 StockWeight 表。v2: 评级与主题归属从 docs frontmatter 读取，HTML 报告含锚点导航 + 持仓盈亏 + 内联理由 + 文档链接。"
+description: "首次配置或主题权重大调时调用。从 docs/stock-analytics/sectors/ + cross-sector/ 已分析的股票池中筛选 15-25 只重点池，按主题权重分配目标仓位（100 股倍数），写入 RebalanceConfig 和 StockWeight 表。评级与主题归属从 docs frontmatter 读取，输出 markdown 与 HTML 报告。"
 ---
 
-# Portfolio Init — 首次持仓配置（v2）
+# Portfolio Init — 首次持仓配置
 
 ## 何时使用
 
@@ -12,14 +12,6 @@ description: "首次配置或主题权重大调时调用。从 docs/stock-analyt
 - 季报集中发布后需要重新筛重点池
 
 **日常再平衡不要用本 skill，用 `/portfolio-rebalance`。**
-
-## v2 关键变化
-
-- 评级（core/config/watch/exclude）+ 主题归属（themes[0]）+ 选股理由（thesis）从 `docs/stock-analytics/sectors/*.md` 顶部 YAML frontmatter 读取
-- SKILL.md 不再硬编码「主题 → 股票」对照表
-- stock_code 反查统一为单个函数：frontmatter > stock 表 > supply_chain.py
-- HTML 模板升级 v2：sticky 主题导航 + 持仓盈亏 + 内联理由 + 文档链接 + 迁移待办段
-- 未补 frontmatter 的旧 docs：用 `config.yaml.migration_fallback` 兜底，不阻塞流程
 
 ## 工作流
 
@@ -32,7 +24,7 @@ description: "首次配置或主题权重大调时调用。从 docs/stock-analyt
      ```
      ⚠️ 本地配置缺失。请按以下步骤创建：
      1. cp .claude/skills/portfolio-init/local-config.yaml.example .claude/skills/portfolio-init/local-config.yaml
-     2. 编辑 local-config.yaml 把 portfolio.output_dir 填写为 HTML 报告输出绝对路径（建议在 git 工程外，如 D:\Git\GSStockHold 或 ~/portfolio）
+     2. 编辑 local-config.yaml 把 portfolio.output_dir 填写为 HTML 报告输出绝对路径（建议在 git 工程外，如 ~/portfolio）
      3. 重新运行 /portfolio-init
      ```
    - **如果 `portfolio.output_dir` 为空** → 报错提示填写后重试
@@ -80,7 +72,7 @@ def scan_universe(docs_root, config):
     for md in chain(glob('docs/stock-analytics/sectors/**/*.md'), glob('docs/stock-analytics/cross-sector/**/*.md')):
         fm = parse_frontmatter(md)  # 解析文件开头 --- 之间的 YAML；无 --- 或解析失败返回 None
 
-        if fm and 'stock_code' in fm:
+        if fm and fm.get('doc_type') == 'buffett':  # 文件夹档只认 index.md，section / related / events 无 themes
             entry = {
                 'stock_code': fm['stock_code'],
                 'stock_name': fm['stock_name'],
@@ -106,7 +98,7 @@ def scan_universe(docs_root, config):
     # 按 stock_code 去重，conviction_date desc + 文件名字典序后者
     by_code = {}
     for entry in sorted(raw_entries,
-                        key=lambda e: (e['conviction_date'], str(e['doc_path'])),
+                        key=lambda e: (str(e['conviction_date']), str(e['doc_path'])),
                         reverse=True):
         code = entry['stock_code']
         if code not in by_code:
@@ -199,7 +191,7 @@ for entry in universe:
         themes_universe[entry['themes'][0]].append(entry)
 ```
 
-**不再硬编码主题→股票表**。跨主题股以 `themes[0]` 计仓，其他 themes 仅在 HTML 表格的"附属主题"列展示（如「生益科技 主：CPU+封测+PCB / 附：AI算力」）。
+主题归属只从 frontmatter 读，本文件不维护主题→股票表。跨主题股以 `themes[0]` 计仓，其他 themes 仅在 HTML 表格的"附属主题"列展示（如「生益科技 主：CPU+封测+PCB / 附：AI算力」）。
 
 ### 第 5 步：评级（直接读 frontmatter）
 
@@ -218,8 +210,8 @@ for entry in universe:
 实时价获取代码示例：
 
 ```python
-import os
-os.environ['SCHEDULER_ENABLED'] = '0'
+# create_app() 会启动全部调度任务，没有关闭开关（见 .claude/rules/dev-environment.md）；
+# 只要实时价时可按 .claude/rules/data-fetch-conventions.md「腾讯 HTTP 行情源」直连
 from app import create_app
 app = create_app()
 with app.app_context():
@@ -284,15 +276,15 @@ N 个 docs 缺 frontmatter，已用 fallback 填默认值，建议补全：
 运行 `/portfolio-rebalance` 生成首次建仓操作清单。
 ```
 
-注意 §8 markdown 不再有独立的「选取理由」列表段；理由直接进重点池表的「选股理由」列。
+选股理由写进重点池表的「选股理由」列，不单列「选取理由」段。
 
-### 第 9 步：生成 HTML 报告（v2 模板）
+### 第 9 步：生成 HTML 报告
 
 把第 8 步内容渲染为 HTML，写到 `{output_dir}/portfolio-init-{YYYY-MM-DD}.html`（按日覆盖）。
 
 **步骤**：
 
-1. Read 模板 `.claude/skills/portfolio-init/report-template.html`（v2，含 `{NAV}` 占位符）
+1. Read 模板 `.claude/skills/portfolio-init/report-template.html`（含 `{NAV}` 占位符）
 2. 渲染主题导航：
    （按 config['themes'] 字典顺序生成主题 anchor，每个 `<a href="#{theme_key}">{theme.name}</a>`；前后再固定追加 `#overview` 和 `#watch` / `#exclude` / `#migration`。当前 5 主题渲染示例：）
    ```html
@@ -323,7 +315,7 @@ N 个 docs 缺 frontmatter，已用 fallback 填默认值，建议补全：
    - `{CONTENT}` → 渲染好的 body
    - `{TIMESTAMP}` → `YYYY-MM-DD HH:MM`
    - `{KIND}` → `init`
-5. Write 到 `{output_dir}/portfolio-init-{YYYY-MM-DD}.html`(**绝不写到 git 工程内 D:\Git\stock\**)
+5. Write 到 `{output_dir}/portfolio-init-{YYYY-MM-DD}.html`(**绝不写到 git 工程内**)
 6. 输出末尾追加：「📄 HTML 报告：file:///{output_dir 的 URL 形式}/portfolio-init-YYYY-MM-DD.html」
 
 ## 异常处理
