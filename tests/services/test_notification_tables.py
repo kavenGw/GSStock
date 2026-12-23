@@ -115,7 +115,7 @@ def test_other_strategies_still_publish_individual_signals(monkeypatch):
 
 def test_binance_table_sorts_and_hides_unavailable_quote():
     rows = [
-        {'name': '小米', 'symbol': 'HK1810USDT', 'price': 26.2,
+        {'name': '小米', 'symbol': 'HK1810USDT', 'price': 26.2, 'price_hkd': 26.2,
          'price_unit': 'HKD（quanto）', 'change_pct': -5.21, 'available': True},
         {'name': '泡泡玛特', 'symbol': 'POPMARTUSDT', 'price': 99,
          'change_pct': 100, 'available': False, 'updated_at': 1795524780},
@@ -125,10 +125,10 @@ def test_binance_table_sorts_and_hides_unavailable_quote():
     message, = format_binance_summary(rows, '币安永续 · 行情摘要')
     table = message['blocks'][1]
     cells = [[cell['text'] for cell in row] for row in table['rows']]
-    assert cells[0] == ['标的', '合约', '最新价', '24小时涨跌', '状态']
-    assert cells[1] == ['SK海力士', 'SKHYNIXUSDT', '842.34 USDT', '+4.12%', '交易中']
-    assert cells[2][2:4] == ['26.2 HKD（quanto）', '-5.21%']
-    assert cells[3][2:] == ['—', '—', '行情不可用（最后更新 11-24 20:53）']
+    assert cells[0] == ['标的', '合约', '最新价', '港币价（HKD）', '24小时涨跌', '状态']
+    assert cells[1] == ['SK海力士', 'SKHYNIXUSDT', '842.34 USDT', '—', '+4.12%', '交易中']
+    assert cells[2][2:5] == ['26.2 HKD（quanto）', '26.20', '-5.21%']
+    assert cells[3][2:] == ['—', '—', '—', '行情不可用（最后更新 11-24 20:53）']
     assert rows[0]['name'] == '小米'
 
 

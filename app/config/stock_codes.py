@@ -114,6 +114,8 @@ WATCH_CODES = [
     {'code': '688041',    'name': '海光信息',  'market': 'A'},
     {'code': '0981.HK',   'name': '中芯国际',  'market': 'HK',
      'ah': {'code': '688981', 'market': 'A', 'name': '中芯国际'}},
+    {'code': '1347.HK',   'name': '华虹宏力',  'market': 'HK',
+     'ah': {'code': '688347', 'market': 'A', 'name': '华虹公司'}},
     {'code': '0100.HK',   'name': 'MiniMax',   'market': 'HK'},
     {'code': '2513.HK',   'name': '智谱',      'market': 'HK'},
     {'code': '688158',    'name': '优刻得-W',  'market': 'A'},

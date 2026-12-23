@@ -27,6 +27,19 @@ def table_messages(title: str, headers: list[str], rows: list[list[str]],
     return messages
 
 
+def format_hkd_price(row):
+    price = row.get('price_hkd')
+    return f'{price:.2f}' if row['available'] and price is not None else '—'
+
+
+def hkd_rate_note(rows):
+    for row in rows:
+        if row['available'] and row.get('hkd_rate'):
+            cached = '（缓存）' if row.get('fx_cached') else ''
+            return f"港币参考汇率{cached} 1 USD ≈ {row['hkd_rate']:.4f} HKD（按 1 USDT ≈ 1 USD 估算）"
+    return ''
+
+
 def format_binance_summary(rows: list[dict], title: str) -> list[dict]:
     ordered = sorted(rows, key=lambda r: (not r['available'],
                                          -r['change_pct'] if r['available'] else 0))
@@ -42,10 +55,16 @@ def format_binance_summary(rows: list[dict], title: str) -> list[dict]:
             last = (datetime.fromtimestamp(updated, timezone(timedelta(hours=8)))
                     .strftime('%m-%d %H:%M')) if updated else '暂无'
             status = f'行情不可用（最后更新 {last}）'
-        table_rows.append([row['name'], row['symbol'], price, change, status])
-    return table_messages(title, ['标的', '合约', '最新价', '24小时涨跌', '状态'],
-                          table_rows, left_columns=(0, 1, 4),
-                          subtitle='按滚动 24 小时涨跌幅降序 · 不可用行情置底')
+        table_rows.append([row['name'], row['symbol'], price, format_hkd_price(row), change, status])
+    messages = table_messages(title, ['标的', '合约', '最新价', '港币价（HKD）', '24小时涨跌', '状态'],
+                              table_rows, left_columns=(0, 1, 5),
+                              subtitle='按滚动 24 小时涨跌幅降序 · 不可用行情置底')
+    for i, message in enumerate(messages):
+        note = hkd_rate_note(ordered[i * PAGE_SIZE:(i + 1) * PAGE_SIZE])
+        if note:
+            message['text'] += '\n' + note
+            message['blocks'].append({'type': 'context', 'elements': [{'type': 'plain_text', 'text': note}]})
+    return messages
 
 
 def format_volume(value, unit: str) -> str:

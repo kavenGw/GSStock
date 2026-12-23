@@ -18,6 +18,7 @@ const WatchPerpetuals = {
                 `${row.name} (${row.source_code}) / `,
                 `${row.kind} / ${row.price_unit}`,
                 available ? row.price.toLocaleString('zh-CN', { maximumFractionDigits: 8 }) : '—',
+                available && Number.isFinite(row.price_hkd) ? row.price_hkd.toFixed(2) : '—',
                 available ? `${row.change_pct >= 0 ? '+' : ''}${row.change_pct.toFixed(2)}%` : '—',
                 available ? row.mark_price.toLocaleString('zh-CN', { maximumFractionDigits: 8 }) : '—',
                 available ? `${row.funding_rate_pct >= 0 ? '+' : ''}${row.funding_rate_pct.toFixed(4)}%` : '—',
@@ -35,8 +36,8 @@ const WatchPerpetuals = {
                     link.textContent = row.symbol;
                     td.appendChild(link);
                 }
-                if (index >= 2 && index <= 5) td.classList.add('text-end');
-                if (index === 3 && available) {
+                if (index >= 2 && index <= 6) td.classList.add('text-end');
+                if (index === 4 && available) {
                     td.classList.add(row.change_pct > 0 ? 'price-up' : row.change_pct < 0 ? 'price-down' : 'price-flat');
                 }
                 if (!available) td.classList.add('text-muted');
@@ -46,7 +47,7 @@ const WatchPerpetuals = {
         }
         if (!this.rows.length) {
             const td = document.createElement('td');
-            td.colSpan = 8;
+            td.colSpan = 9;
             td.className = 'text-center text-muted';
             td.textContent = unavailable ? '行情不可用' : '暂无已配置的对应合约';
             const tr = document.createElement('tr');
@@ -65,6 +66,10 @@ const WatchPerpetuals = {
             this.rows = result.data || [];
             this.render();
             status.textContent = result.error || '时间均为北京时间；无法获取新鲜报价的合约暂停异动提醒';
+            const fx = this.rows.find(row => row.available && Number.isFinite(row.hkd_rate));
+            if (fx) {
+                status.textContent += ` · 港币参考汇率${fx.fx_cached ? '（缓存）' : ''} 1 USD ≈ ${fx.hkd_rate.toFixed(4)} HKD（按 1 USDT ≈ 1 USD 估算）`;
+            }
         } catch {
             this.render(true);
             status.textContent = '行情不可用，稍后自动重试';

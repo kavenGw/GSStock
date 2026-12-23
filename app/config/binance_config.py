@@ -8,6 +8,7 @@ BINANCE_ALERT_COOLDOWN_MINUTES = float(os.environ.get('BINANCE_ALERT_COOLDOWN_MI
 
 # 仅跟踪币安合约，不向股票行情源请求报价
 PERPETUAL_ONLY_CODES = [{'code': 'OPENAI', 'name': 'OpenAI'}]
+HKD_QUANTO_SYMBOLS = {'HK1810USDT', 'HK0700USDT'}
 
 # source_code: (contract_symbol, underlying_type)
 PERPETUAL_MAPPINGS = {

@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 from app.config.binance_config import BINANCE_ALERT_THRESHOLD_PCT, BINANCE_ALERT_COOLDOWN_MINUTES
 from app.config.notification_config import CHANNEL_WATCH
 from app.services.binance_perpetual import binance_perpetual_service
+from app.services.notification_tables import format_binance_summary, format_hkd_price, hkd_rate_note
 from app.strategies.base import Strategy
 
 CST = timezone(timedelta(hours=8))
@@ -24,15 +25,18 @@ def format_rows(rows, *, alert=False):
         if alert and change is not None:
             direction = '上涨' if change > 0 else '下跌'
             heading = f'*币安永续 · 15分钟{direction} {change:+.2f}%*\n'
+        hkd = f" ｜港币价（HKD） {format_hkd_price(row)}" if row.get('underlying_type') == 'HK_EQUITY' else ''
         lines.append(
             f"{heading}{label}\n"
-            f"最新价 {row['price']:g} {row['price_unit']} ｜24小时 {row['change_pct']:+.2f}%")
+            f"最新价 {row['price']:g} {row['price_unit']}{hkd} ｜24小时 {row['change_pct']:+.2f}%")
+    note = hkd_rate_note(rows)
+    if note:
+        lines.append(note)
     return '\n\n'.join(lines)
 
 
 def send_summary(rows, local):
     from app.services.notification import NotificationService
-    from app.services.notification_tables import format_binance_summary
 
     title = f'币安永续 · 行情摘要 {local:%Y-%m-%d %H:%M} 北京时间'
     for message in format_binance_summary(rows, title):
