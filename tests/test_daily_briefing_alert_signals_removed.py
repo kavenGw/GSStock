@@ -11,17 +11,15 @@ def test_format_alert_signals_removed():
 
 def test_build_briefing_blocks_signature():
     params = list(inspect.signature(NotificationService.build_briefing_blocks).parameters)
-    assert params == ['briefing_text', 'core_insights', 'action_suggestions']
+    assert params == ['briefing_text']
 
 
 def test_build_briefing_blocks_renders_without_alerts():
     blocks = NotificationService.build_briefing_blocks(
         '📊 持仓 (2026-08-08) | ¥100,000 | +1.2%\n🔴甲 +3.0% | 🟢乙 -1.0%',
-        core_insights='市场情绪回暖',
-        action_suggestions='关注半导体',
     )
     dumped = str(blocks)
-    assert '今日核心观点' in dumped
+    assert '今日核心观点' not in dumped
     assert '持仓' in dumped
     assert '关键信号' not in dumped
 

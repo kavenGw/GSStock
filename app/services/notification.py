@@ -1101,19 +1101,10 @@ class NotificationService:
         return f"{dot}`{s}`" if code else f"{dot}{s}"
 
     @staticmethod
-    def build_briefing_blocks(briefing_text: str, core_insights: str = '',
-                              action_suggestions: str = '') -> list:
-        """构建 Message 1 的 Block Kit blocks（核心观点 + 持仓）"""
+    def build_briefing_blocks(briefing_text: str) -> list:
+        """构建 Message 1 的 Block Kit blocks（持仓）"""
         B = NotificationService
         blocks = []
-
-        if core_insights:
-            blocks.append(B._block_header('🎯 今日核心观点'))
-            text = core_insights
-            if action_suggestions:
-                text += f"\n\n💡 {action_suggestions}"
-            blocks.append(B._block_section(text))
-            blocks.append(B._block_divider())
 
         if briefing_text:
             for line in briefing_text.split('\n'):
@@ -1405,19 +1396,9 @@ class NotificationService:
 
         # 组装纯文本（fallback）+ Block Kit blocks
 
-        # Message 1: 要点（核心观点 + 持仓）
-        msg1_parts = []
-        if core_insights:
-            header = f"🎯 今日核心观点\n{core_insights}"
-            if action_suggestions:
-                header += f"\n\n💡 {action_suggestions}"
-            msg1_parts.append(header)
-        elif action_suggestions:
-            msg1_parts.append(f"💡 {action_suggestions}")
-        msg1_parts.append(briefing['text'])
-
-        msg1_blocks = NotificationService.build_briefing_blocks(
-            briefing['text'], core_insights, action_suggestions)
+        # Message 1: 持仓
+        msg1_parts = [briefing['text']]
+        msg1_blocks = NotificationService.build_briefing_blocks(briefing['text'])
 
         # Message 2: AI分析（盯盘）
         msg2_parts = []
@@ -1466,7 +1447,7 @@ class NotificationService:
 
         watch_msg = '\n\n'.join(msg2_parts) if msg2_parts else ''
 
-        # 今日核心观点 → news_daily
+        # 今日核心观点 → news_watch（先于盯盘区间统计与盯盘分析）
         if core_insights:
             daily_text = f"📅 {today.strftime('%Y-%m-%d')}\n\n🎯 今日核心观点\n{core_insights}"
             if action_suggestions:
@@ -1478,7 +1459,7 @@ class NotificationService:
             ]
             if action_suggestions:
                 daily_blocks.append(NotificationService._block_section(f"💡 {action_suggestions}"))
-            NotificationService.send_slack(daily_text, CHANNEL_DAILY, blocks=daily_blocks)
+            NotificationService.send_slack(daily_text, CHANNEL_WATCH, blocks=daily_blocks)
 
         sent = 0
         for i, msg in enumerate(news_messages):
