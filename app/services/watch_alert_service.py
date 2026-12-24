@@ -3,12 +3,16 @@ import logging
 import os
 from datetime import datetime, timedelta
 
+from app.services.watch_signal_pipeline import fmt_price
 from app.strategies.base import Signal
 
 logger = logging.getLogger(__name__)
 
 
 class WatchAlertService:
+
+    LEVEL_TOLERANCE = 0.005
+    OPENING_BASELINE_MINUTES = 5
 
     _instance = None
 
@@ -45,12 +49,12 @@ class WatchAlertService:
         today = datetime.now().strftime('%Y-%m-%d')
         self._fired.setdefault(today, set()).add(key)
 
-    def _make_signal(self, name: str, code: str, title: str, detail: str, data: dict) -> Signal:
+    def _make_signal(self, name: str, code: str, title: str, data: dict) -> Signal:
         return Signal(
             strategy='watch_alert',
             priority='HIGH',
             title=f'{name}({code}) {title}',
-            detail=detail,
+            detail='',
             data={'stock_code': code, **data},
         )
 
@@ -74,10 +78,11 @@ class WatchAlertService:
 
         for code, data in prices.items():
             curr = data.get('current_price')
-            if curr is None:
+            if not curr:
                 continue
             name = name_map.get(code, code)
             params = alert_params_map.get(code, {})
+            self._seed_prev_price(code, data, trading_minutes.get(code))
 
             signals.extend(self._check_intraday_extreme(code, name, data))
             signals.extend(self._check_intraday_momentum(code, name, data))
@@ -93,7 +98,8 @@ class WatchAlertService:
             signals.extend(self._check_ma_crossover(code, name, curr, params))
             signals.extend(self._check_volume_anomaly(code, name, data, params, trading_minutes.get(code)))
 
-        self._prev_prices = {c: p.get('current_price') for c, p in prices.items() if p.get('current_price')}
+        self._prev_prices.update(
+            {c: p['current_price'] for c, p in prices.items() if p.get('current_price')})
         return signals
 
     def _check_intraday_extreme(self, code: str, name: str, data: dict) -> list[Signal]:
@@ -124,8 +130,7 @@ class WatchAlertService:
             last_fired = self._extreme_cooldown.get(cooldown_key)
             if not last_fired or now - last_fired >= timedelta(minutes=cooldown_minutes):
                 signals.append(self._make_signal(name, code,
-                    f'当前 {curr:.2f} > 前高 {level:.2f}',
-                    '',
+                    f'创日内新高，前高 {fmt_price(level)}',
                     {'alert_type': 'intraday_extreme', 'direction': 'high', 'level': level}))
                 self._extreme_cooldown[cooldown_key] = now
             ext['high'] = curr
@@ -136,116 +141,86 @@ class WatchAlertService:
             last_fired = self._extreme_cooldown.get(cooldown_key)
             if not last_fired or now - last_fired >= timedelta(minutes=cooldown_minutes):
                 signals.append(self._make_signal(name, code,
-                    f'当前 {curr:.2f} < 前低 {level:.2f}',
-                    '',
+                    f'创日内新低，前低 {fmt_price(level)}',
                     {'alert_type': 'intraday_extreme', 'direction': 'low', 'level': level}))
                 self._extreme_cooldown[cooldown_key] = now
             ext['low'] = curr
 
         return signals
 
+    @staticmethod
+    def _crossed(prev: float | None, curr: float, level: float) -> str | None:
+        """上一价与现价分处价位两侧才算穿越，返回 up/down"""
+        if prev is None:
+            return None
+        if prev <= level < curr:
+            return 'up'
+        if prev >= level > curr:
+            return 'down'
+        return None
+
+    def _seed_prev_price(self, code: str, data: dict, minutes_info: dict = None):
+        """当日首见：开盘初用昨收作基准（覆盖跳空），盘中启动则以现价为基准，避免重报早先的穿越"""
+        if code in self._prev_prices:
+            return
+        just_opened = bool(minutes_info) and minutes_info.get('elapsed', 0) <= self.OPENING_BASELINE_MINUTES
+        self._prev_prices[code] = (just_opened and data.get('prev_close')) or data['current_price']
+
     def _check_target_price(self, code: str, name: str, curr: float, params: dict) -> list[Signal]:
         signals = []
+        prev = self._prev_prices.get(code)
+        sr_levels = [l for key in ('support_levels', 'resistance_levels') for l in params.get(key, []) if l]
+
         for tp in params.get('target_prices', []):
             price = tp.get('price')
-            direction = tp.get('direction')
-            reason = tp.get('reason', '')
-            if not price or not direction:
+            if not price:
                 continue
-            key = f"target:{code}:{price}"
+            if any(abs(price - l) / l <= self.LEVEL_TOLERANCE for l in sr_levels):
+                continue
+            crossed = self._crossed(prev, curr, price)
+            if not crossed:
+                continue
+            key = f"target:{code}:{price}:{crossed}"
             if self._has_fired(key):
                 continue
-            if direction == 'above' and curr >= price:
-                signals.append(self._make_signal(name, code,
-                    f'当前 {curr:.2f} > 目标 {price}',
-                    reason,
-                    {'alert_type': 'target_price', 'direction': 'above', 'level': price}))
-                self._mark_fired(key)
-            elif direction == 'below' and curr <= price:
-                signals.append(self._make_signal(name, code,
-                    f'当前 {curr:.2f} < 目标 {price}',
-                    reason,
-                    {'alert_type': 'target_price', 'direction': 'below', 'level': price}))
-                self._mark_fired(key)
+            label, direction = ('突破目标', 'above') if crossed == 'up' else ('跌破目标', 'below')
+            signals.append(self._make_signal(name, code,
+                f'{label} {fmt_price(price)}',
+                {'alert_type': 'target_price', 'direction': direction, 'level': price}))
+            self._mark_fired(key)
         return signals
 
     def _check_support_resistance(self, code: str, name: str, curr: float, params: dict) -> list[Signal]:
         signals = []
-        tolerance = 0.005
         prev = self._prev_prices.get(code)
+        sides = (
+            ('support', '支撑', '跌破', 'down', 'support_break', 'support_hold',
+             sorted((l for l in params.get('support_levels', []) if l), reverse=True)),
+            ('resistance', '阻力', '突破', 'up', 'resistance_break', 'resistance_test',
+             sorted(l for l in params.get('resistance_levels', []) if l)),
+        )
 
-        support_levels = sorted([l for l in params.get('support_levels', []) if l], reverse=True)
-        resistance_levels = sorted([l for l in params.get('resistance_levels', []) if l])
-
-        for level in support_levels:
-            key = f"sr:{code}:{level}"
-            if self._has_fired(key):
-                continue
-            if abs(curr - level) / level <= tolerance:
-                if curr < level:
-                    # 只有从上方跌下来才算跌破；自下方上涨靠近的"支撑"实为阻力，不报
-                    if prev is None or prev < level:
+        for side, noun, break_verb, break_dir, break_type, test_type, levels in sides:
+            for level in levels:
+                break_key = f"sr:{code}:{side}:{level}:break"
+                test_key = f"sr:{code}:{side}:{level}:test"
+                if self._crossed(prev, curr, level) == break_dir:
+                    if self._has_fired(break_key):
                         continue
-                    label, direction = '跌破支撑', 'support_break'
-                elif curr > level:
-                    label, direction = '测试支撑', 'support_hold'
+                    verb, alert_type = break_verb, break_type
+                    self._mark_fired(break_key)
                 else:
-                    label, direction = '触及支撑', 'support_hold'
-                detail = self._sr_detail(curr, level, direction, support_levels, resistance_levels)
-                signals.append(self._make_signal(name, code,
-                    f'{label} {level} | 当前 {curr:.2f}',
-                    detail,
-                    {'alert_type': direction, 'direction': direction, 'level': level}))
-                self._mark_fired(key)
-
-        for level in resistance_levels:
-            key = f"sr:{code}:{level}"
-            if self._has_fired(key):
-                continue
-            if abs(curr - level) / level <= tolerance:
-                if curr > level:
-                    if prev is None or prev > level:
+                    on_test_side = curr >= level if side == 'support' else curr <= level
+                    if not on_test_side or abs(curr - level) / level > self.LEVEL_TOLERANCE:
                         continue
-                    label, direction = '突破阻力', 'resistance_break'
-                elif curr < level:
-                    label, direction = '测试阻力', 'resistance_test'
-                else:
-                    label, direction = '触及阻力', 'resistance_test'
-                detail = self._sr_detail(curr, level, direction, support_levels, resistance_levels)
+                    if self._has_fired(test_key) or self._has_fired(break_key):
+                        continue
+                    verb, alert_type = ('触及' if curr == level else '测试'), test_type
+                    self._mark_fired(test_key)
                 signals.append(self._make_signal(name, code,
-                    f'{label} {level} | 当前 {curr:.2f}',
-                    detail,
-                    {'alert_type': direction, 'direction': direction, 'level': level}))
-                self._mark_fired(key)
-
+                    f'{verb}{noun} {fmt_price(level)}',
+                    {'alert_type': alert_type, 'direction': alert_type, 'level': level}))
         return signals
-
-    def _sr_detail(self, curr: float, level: float, direction: str,
-                   support_levels: list, resistance_levels: list) -> str:
-        """生成支撑/阻力告警的上下文：下一关键位 + 距离百分比"""
-        if direction == 'support_break':
-            nxt = next((s for s in support_levels if s < level), None)
-            if nxt:
-                dist = (nxt - curr) / curr * 100
-                return f"下方支撑 {nxt}({dist:+.1f}%)"
-            return "下方无支撑"
-        if direction == 'resistance_break':
-            nxt = next((r for r in resistance_levels if r > level), None)
-            if nxt:
-                dist = (nxt - curr) / curr * 100
-                return f"上方阻力 {nxt}({dist:+.1f}%)"
-            return "上方无阻力"
-        if direction == 'support_hold':
-            nxt = next((r for r in resistance_levels if r > curr), None)
-            if nxt:
-                dist = (nxt - curr) / curr * 100
-                return f"上方阻力 {nxt}({dist:+.1f}%)"
-        if direction == 'resistance_test':
-            nxt = next((s for s in support_levels if s < curr), None)
-            if nxt:
-                dist = (nxt - curr) / curr * 100
-                return f"下方支撑 {nxt}({dist:+.1f}%)"
-        return ''
 
     def _check_ma_crossover(self, code: str, name: str, curr: float, params: dict) -> list[Signal]:
         signals = []
@@ -273,11 +248,9 @@ class WatchAlertService:
             if self._has_fired(key):
                 continue
 
-            cmp = '>' if direction == 'up' else '<'
             label = '上穿' if direction == 'up' else '下穿'
             signals.append(self._make_signal(name, code,
-                f'{label} 当前 {curr:.2f} {cmp} {ma_type.upper()} {ma_val:.2f}',
-                '',
+                f'{label} {ma_type.upper()} {fmt_price(ma_val)}',
                 {'alert_type': 'ma_crossover', 'ma_type': ma_type, 'direction': direction, 'level': ma_val}))
             self._mark_fired(key)
 
@@ -328,8 +301,7 @@ class WatchAlertService:
             key = f"volume:{code}"
             if not self._has_fired(key):
                 signals.append(self._make_signal(name, code,
-                    f'成交量 {int(normalized):,} > 日均 {int(baseline):,} ({actual_ratio:.1f}x)',
-                    '',
+                    f'放量 {actual_ratio:.1f}x 日均',
                     {'alert_type': 'volume_anomaly', 'normalized_volume': normalized, 'baseline': baseline}))
                 self._mark_fired(key)
         return signals
@@ -368,8 +340,7 @@ class WatchAlertService:
 
         label = '急拉' if direction == 'up' else '急跌'
         signals.append(self._make_signal(name, code,
-            f'{label} {change_pct:+.1f}% | 当前 {curr:.2f}',
-            '',
+            f'{self.INTRADAY_MOMENTUM_WINDOW_MIN}分钟{label} {change_pct:+.1f}%',
             {'alert_type': 'intraday_momentum', 'direction': direction, 'change_pct': change_pct}))
         self._momentum_cooldown[cooldown_key] = now
         return signals
@@ -388,8 +359,7 @@ class WatchAlertService:
 
         label = '买入' if direction == 'buy' else '卖出'
         signals.append(self._make_signal(name, code,
-            f'TD九转{label}信号 | 当前 {curr:.2f}',
-            '',
+            f'TD九转{label}信号',
             {'alert_type': 'td_sequential', 'direction': direction, 'count': 9}))
         self._mark_fired(key)
         return signals

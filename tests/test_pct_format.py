@@ -98,11 +98,11 @@ class TestWatchAlertHeadlineNotDoubleDotted:
         N.push_watch_alerts([alert])
         return sent[0]
 
-    def test_leading_dot_only(self, monkeypatch):
+    def test_dot_adjacent_to_pct(self, monkeypatch):
         msg = self._capture(monkeypatch, self._alert(5.12))
-        assert msg.startswith('🔴 *兆易创新(603986)* 128.5 +5.12%')
+        assert msg.startswith('*兆易创新(603986)* 128.50 🔴+5.12%')
         assert msg.count('🔴') == 1
 
-    def test_missing_pct_keeps_warning_dot(self, monkeypatch):
+    def test_missing_pct_has_no_dot(self, monkeypatch):
         msg = self._capture(monkeypatch, self._alert(None))
-        assert msg.startswith('⚠️ *兆易创新(603986)*')
+        assert msg.startswith('*兆易创新(603986)* 128.50\n')

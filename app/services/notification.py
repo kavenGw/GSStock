@@ -115,6 +115,7 @@ class NotificationService:
     @staticmethod
     def push_watch_alerts(alerts) -> bool:
         """同一 tick 的告警合并一条，超 WATCH_ALERT_MAX_CHARS 按股拆；HIGH 在前，跳过 LOW"""
+        from app.services.watch_signal_pipeline import fmt_price
         skipped = 0
         blocks = []
         pushable = []
@@ -126,21 +127,12 @@ class NotificationService:
                 pushable.append(a)
         pushable.sort(key=lambda a: a.priority != 'HIGH')
         for a in pushable:
-            chg = a.change_percent
-            if chg is None:
-                emoji = '⚠️'
-            elif chg > 0:
-                emoji = '🔴'
-            elif chg < 0:
-                emoji = '🟢'
-            else:
-                emoji = '⚪'
-            parts = [emoji, f'*{a.name}({a.code})*']
+            parts = [f'*{a.name}({a.code})*']
             if a.current_price is not None:
-                parts.append(f'{a.current_price:,.2f}'.rstrip('0').rstrip('.'))
-            if chg is not None:
-                parts.append(f'{chg:+.2f}%')
-            lines = [f"{' '.join(parts)}  [{a.priority}]", a.primary_line]
+                parts.append(fmt_price(a.current_price))
+            if a.change_percent is not None:
+                parts.append(NotificationService.fmt_pct(a.change_percent))
+            lines = [' '.join(parts), a.primary_line]
             for s in a.secondary_lines:
                 lines.append(f'  · {s}')
             if a.context_line:

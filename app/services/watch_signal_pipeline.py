@@ -23,6 +23,12 @@ _BULLISH = {'high', 'above', 'up', 'buy', 'resistance_break'}
 _BEARISH = {'low', 'below', 'down', 'sell', 'support_break'}
 
 
+def fmt_price(value: float) -> str:
+    """千分位、两位小数、整数省略小数；10 以下保留第三位有效小数（ETF/低价港股）"""
+    digits = 3 if abs(value) < 10 and round(value, 3) != round(value, 2) else 2
+    return f'{value:,.{digits}f}'.removesuffix('.00')
+
+
 @dataclass
 class ConsolidatedAlert:
     code: str
@@ -40,6 +46,8 @@ class ConsolidatedAlert:
 class WatchSignalPipeline:
 
     VOLUME_RATIO_CAP = 50.0
+    VOLUME_RATIO_HIGH = 1.5
+    VOLUME_RATIO_LOW = 0.5
 
     @staticmethod
     def _direction_sign(direction: str) -> int:
@@ -60,10 +68,6 @@ class WatchSignalPipeline:
         if match:
             return title[match.end():]
         return title
-
-    @staticmethod
-    def _strip_current(line: str) -> str:
-        return re.sub(r' \| 当前 [\d.]+$', '', line)
 
     @staticmethod
     def process(raw_signals, prices, params_map, name_map, trading_minutes=None):
@@ -100,14 +104,14 @@ class WatchSignalPipeline:
 
             priority = 'HIGH' if agg >= 5 else ('MID' if agg >= 3 else 'LOW')
 
-            primary_line = WatchSignalPipeline._strip_current(
-                WatchSignalPipeline._strip_prefix(primary.title, name, code))
+            primary_line = WatchSignalPipeline._strip_prefix(primary.title, name, code)
             secondary_lines = [
-                WatchSignalPipeline._strip_current(
-                    WatchSignalPipeline._strip_prefix(s.title, name, code))
+                WatchSignalPipeline._strip_prefix(s.title, name, code)
                 for s in sigs if s is not primary
             ]
-            context_line = WatchSignalPipeline._build_context(code, prices, params_map, trading_minutes)
+            volume_fired = any((s.data or {}).get('alert_type') == 'volume_anomaly' for s in sigs)
+            context_line = WatchSignalPipeline._build_context(
+                code, prices, params_map, trading_minutes, show_volume=not volume_fired)
 
             alerts.append(ConsolidatedAlert(
                 code=code, name=name, priority=priority, direction=primary_dir,
@@ -120,31 +124,33 @@ class WatchSignalPipeline:
         return alerts
 
     @staticmethod
-    def _build_context(code, prices, params_map, trading_minutes):
+    def _build_context(code, prices, params_map, trading_minutes, show_volume=True):
         p = prices.get(code, {})
         params = params_map.get(code, {})
         parts = []
 
+        curr = p.get('current_price')
+        if curr:
+            resistances = [l for l in params.get('resistance_levels', []) if l and l > curr]
+            supports = [l for l in params.get('support_levels', []) if l and l < curr]
+            if resistances:
+                r = min(resistances)
+                parts.append(f'阻力 {fmt_price(r)}({(r - curr) / curr * 100:+.1f}%)')
+            if supports:
+                s = max(supports)
+                parts.append(f'支撑 {fmt_price(s)}({(s - curr) / curr * 100:+.1f}%)')
+
         baseline = params.get('volume_baseline', 0)
         volume = p.get('volume')
-        if baseline and volume:
+        if show_volume and baseline and volume:
             tm = trading_minutes.get(code) or {}
             elapsed = tm.get('elapsed', 0)
             total = tm.get('total', 0)
             normalized = volume / (elapsed / total) if elapsed > 0 and total > 0 else volume
             ratio = normalized / baseline
-            if ratio < WatchSignalPipeline.VOLUME_RATIO_CAP:
+            abnormal = (ratio <= WatchSignalPipeline.VOLUME_RATIO_LOW
+                        or WatchSignalPipeline.VOLUME_RATIO_HIGH <= ratio < WatchSignalPipeline.VOLUME_RATIO_CAP)
+            if abnormal:
                 parts.append(f'量比 {ratio:.1f}x')
-
-        curr = p.get('current_price')
-        if curr:
-            resistances = sorted(l for l in params.get('resistance_levels', []) if l and l > curr)
-            supports = sorted((l for l in params.get('support_levels', []) if l and l < curr), reverse=True)
-            if resistances:
-                r = resistances[0]
-                parts.append(f'距上方阻力 {r}({(r - curr) / curr * 100:+.1f}%)')
-            elif supports:
-                s = supports[0]
-                parts.append(f'距下方支撑 {s}({(s - curr) / curr * 100:+.1f}%)')
 
         return ' | '.join(parts)

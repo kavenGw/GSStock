@@ -1,6 +1,6 @@
 from app.strategies.base import Signal
 from app.services.watch_signal_pipeline import (
-    WatchSignalPipeline, ConsolidatedAlert, SIGNAL_WEIGHTS,
+    WatchSignalPipeline, ConsolidatedAlert, fmt_price,
 )
 
 
@@ -12,7 +12,7 @@ def _sig(code, alert_type, direction='', title='X'):
 
 def test_group_one_alert_per_stock():
     raw = [
-        _sig('603626', 'resistance_break', 'resistance_break', '突破阻力 30.0 | 当前 30.05'),
+        _sig('603626', 'resistance_break', 'resistance_break', '突破阻力 30.0'),
         _sig('603626', 'ma_crossover', 'up', '上穿 MA5'),
         _sig('600519', 'td_sequential', 'buy', 'TD九转买入'),
     ]
@@ -64,14 +64,14 @@ def test_context_change_volume_range():
     ctx = WatchSignalPipeline._build_context('603626', prices, params, tm)
     assert '涨幅' not in ctx
     assert '量比 2.4x' in ctx
-    assert '距上方阻力 32.0(+6.5%)' in ctx
+    assert '阻力 32(+6.5%) | 支撑 28(-6.8%)' in ctx
 
 
 def test_context_uses_support_when_no_resistance_above():
     prices = {'600519': {'current_price': 100.0, 'change_percent': -1.0, 'volume': 0}}
     params = {'600519': {'resistance_levels': [90.0], 'support_levels': [95.0, 80.0]}}
     ctx = WatchSignalPipeline._build_context('600519', prices, params, {})
-    assert '距下方支撑 95.0(-5.0%)' in ctx
+    assert '支撑 95(-5.0%)' in ctx
 
 
 def test_context_skips_volume_ratio_on_unit_glitch():
@@ -88,9 +88,9 @@ def test_push_skips_low_and_formats_high():
 
     high = ConsolidatedAlert(
         code='603626', name='科森科技', priority='HIGH', direction='resistance_break',
-        primary_line='突破阻力 30.00 | 当前 30.05',
+        primary_line='突破阻力 30.00',
         secondary_lines=['下穿 MA5 20.50', '放量 1.8x'],
-        context_line='量比 1.8x | 距上方阻力 32.00(+6.5%)',
+        context_line='阻力 32(+6.5%) | 量比 1.8x',
         current_price=30.05,
         change_percent=2.30,
     )
@@ -102,9 +102,9 @@ def test_push_skips_low_and_formats_high():
     assert ok is True
     assert len(sent) == 1  # LOW 被跳过
     text, _ = sent[0]
-    assert '🔴 *科森科技(603626)* 30.05 +2.30%' in text
-    assert '[HIGH]' in text
-    assert '突破阻力 30.00 | 当前 30.05' in text
+    assert '*科森科技(603626)* 30.05 🔴+2.30%' in text
+    assert '[HIGH]' not in text
+    assert '突破阻力 30.00' in text
     assert '  · 下穿 MA5 20.50' in text
 
 
@@ -137,11 +137,11 @@ def test_push_splits_on_stock_boundary_over_limit():
     sent = _capture_push(alerts)
     assert len(sent) == 3
     assert all(len(m) <= WATCH_ALERT_MAX_CHARS for m in sent)
-    assert sum(m.count('[MID]') for m in sent) == 5
+    assert sum(m.count('急跌') for m in sent) == 5
 
 
 def test_process_populates_change_percent():
-    raw = [_sig('603626', 'resistance_break', 'resistance_break', '突破阻力 30.0 | 当前 30.05')]
+    raw = [_sig('603626', 'resistance_break', 'resistance_break', '突破阻力 30.0')]
     prices = {'603626': {'current_price': 30.05, 'change_percent': 2.35, 'volume': 1200}}
     alerts = WatchSignalPipeline.process(raw, prices, {}, {'603626': '科森科技'})
     assert len(alerts) == 1
@@ -166,70 +166,51 @@ def _push_one(alert):
 
 def test_color_up_is_red():
     a = ConsolidatedAlert(code='603626', name='科森科技', priority='HIGH',
-                          direction='resistance_break', primary_line='突破阻力 30.00 | 当前 30.05',
+                          direction='resistance_break', primary_line='突破阻力 30.00',
                           change_percent=2.35)
-    assert '🔴 *科森科技(603626)* +2.35%' in _push_one(a)
+    assert '*科森科技(603626)* 🔴+2.35%' in _push_one(a)
 
 
 def test_color_down_is_green():
     a = ConsolidatedAlert(code='600519', name='茅台', priority='HIGH',
-                          direction='resistance_break', primary_line='突破阻力 100 | 当前 100.5',
+                          direction='resistance_break', primary_line='突破阻力 100',
                           change_percent=-1.20)
-    assert '🟢 *茅台(600519)* -1.20%' in _push_one(a)
+    assert '*茅台(600519)* 🟢-1.20%' in _push_one(a)
 
 
 def test_color_flat_is_white():
     a = ConsolidatedAlert(code='600519', name='茅台', priority='HIGH',
                           direction='up', primary_line='测试',
                           change_percent=0)
-    assert '⚪ *茅台(600519)* +0.00%' in _push_one(a)
+    assert '*茅台(600519)* ⚪0.00%' in _push_one(a)
 
 
-def test_color_missing_is_warning():
+def test_color_missing_omits_pct():
     a = ConsolidatedAlert(code='600519', name='茅台', priority='HIGH',
                           direction='up', primary_line='测试',
                           change_percent=None)
-    assert '⚠️ *茅台(600519)*' in _push_one(a)
+    assert _push_one(a) == '*茅台(600519)*\n测试'
 
 
 def test_color_bug_regression_up_but_below_target_is_red():
     # 核心 bug：信号方向落在 below/support_break 一侧，但当日在涨 → 必须 🔴
     a = ConsolidatedAlert(code='000660.KS', name='SK海力士', priority='HIGH',
-                          direction='below', primary_line='当前 1805500.00 < 目标 1892000.0',
+                          direction='below', primary_line='跌破目标 1,892,000',
                           change_percent=2.35)
-    assert '🔴 *SK海力士(000660.KS)* +2.35%' in _push_one(a)
+    assert '*SK海力士(000660.KS)* 🔴+2.35%' in _push_one(a)
 
 
 def test_process_populates_current_price():
-    raw = [_sig('603626', 'resistance_break', 'resistance_break', '突破阻力 30.0 | 当前 30.05')]
+    raw = [_sig('603626', 'resistance_break', 'resistance_break', '突破阻力 30.0')]
     prices = {'603626': {'current_price': 30.05, 'change_percent': 2.35, 'volume': 1200}}
     alerts = WatchSignalPipeline.process(raw, prices, {}, {'603626': '科森科技'})
     assert alerts[0].current_price == 30.05
 
 
 def test_process_current_price_defaults_none_when_missing():
-    raw = [_sig('600519', 'td_sequential', 'buy', 'TD九转买入 | 当前 100.00')]
+    raw = [_sig('600519', 'td_sequential', 'buy', 'TD九转买入')]
     alerts = WatchSignalPipeline.process(raw, {}, {}, {'600519': '茅台'})
     assert alerts[0].current_price is None
-
-
-def test_strips_trailing_current_from_primary_and_secondary():
-    # A 类：支撑阻力 / TD九转 尾部 | 当前 X 被剥离
-    raw = [
-        _sig('603626', 'resistance_break', 'resistance_break', '突破阻力 30.0 | 当前 30.05'),
-        _sig('603626', 'td_sequential', 'buy', 'TD九转买入信号 | 当前 30.05'),
-    ]
-    alerts = WatchSignalPipeline.process(raw, {}, {}, {'603626': '科森科技'})
-    a = alerts[0]
-    assert a.primary_line == 'TD九转买入信号'
-    assert a.secondary_lines == ['突破阻力 30.0']
-
-
-def test_preserves_current_as_comparison_subject():
-    # B 类：当前 X 是比较主语，保留（无尾部 | 当前 段）
-    raw = [_sig('000660.KS', 'target_price', 'below', '当前 1805500.00 < 目标 1892000.0')]
-    alerts = WatchSignalPipeline.process(raw, {}, {}, {'000660.KS': 'SK海力士'})
-    assert alerts[0].primary_line == '当前 1805500.00 < 目标 1892000.0'
 
 
 def test_title_order_name_price_change():
@@ -237,28 +218,28 @@ def test_title_order_name_price_change():
                           direction='resistance_break', primary_line='突破阻力 30.0',
                           current_price=30.05, change_percent=2.30)
     text = _push_one(a)
-    assert '🔴 *科森科技(603626)* 30.05 +2.30%  [HIGH]' in text
+    assert '*科森科技(603626)* 30.05 🔴+2.30%' in text
 
 
 def test_title_price_thousands_and_trim_zeros():
     a = ConsolidatedAlert(code='000660.KS', name='SK海力士', priority='MID',
                           direction='resistance_break', primary_line='突破阻力 1936000.0',
                           current_price=1938000.00, change_percent=5.56)
-    assert '*SK海力士(000660.KS)* 1,938,000 +5.56%' in _push_one(a)
+    assert '*SK海力士(000660.KS)* 1,938,000 🔴+5.56%' in _push_one(a)
 
 
 def test_title_price_trims_to_integer_when_whole():
     a = ConsolidatedAlert(code='600519', name='茅台', priority='MID',
                           direction='up', primary_line='测试',
                           current_price=26.00, change_percent=1.0)
-    assert '*茅台(600519)* 26 +1.00%' in _push_one(a)
+    assert '*茅台(600519)* 26 🔴+1.00%' in _push_one(a)
 
 
 def test_title_price_keeps_cents():
     a = ConsolidatedAlert(code='600519', name='茅台', priority='MID',
                           direction='up', primary_line='测试',
                           current_price=150.25, change_percent=1.0)
-    assert '*茅台(600519)* 150.25 +1.00%' in _push_one(a)
+    assert '*茅台(600519)* 150.25 🔴+1.00%' in _push_one(a)
 
 
 def test_title_no_price_when_current_price_none():
@@ -266,5 +247,30 @@ def test_title_no_price_when_current_price_none():
                           direction='resistance_break', primary_line='突破阻力 30.0',
                           current_price=None, change_percent=2.30)
     text = _push_one(a)
-    assert '🔴 *科森科技(603626)* +2.30%' in text
+    assert '*科森科技(603626)* 🔴+2.30%' in text
     assert 'None' not in text
+
+
+def _volume_ctx(volume, **kw):
+    return WatchSignalPipeline._build_context(
+        '603626', {'603626': {'current_price': 30.0, 'volume': volume}},
+        {'603626': {'volume_baseline': 1000}}, {}, **kw)
+
+
+def test_context_volume_ratio_only_when_abnormal():
+    assert _volume_ctx(900) == ''
+    assert _volume_ctx(1500) == '量比 1.5x'
+    assert _volume_ctx(500) == '量比 0.5x'
+
+
+def test_context_hides_ratio_when_volume_signal_fired():
+    raw = [_sig('603626', 'volume_anomaly', '', '放量 2.0x 日均')]
+    alerts = WatchSignalPipeline.process(
+        raw, {'603626': {'current_price': 30.0, 'volume': 2000}},
+        {'603626': {'volume_baseline': 1000}}, {})
+    assert alerts[0].context_line == ''
+
+
+def test_fmt_price():
+    assert [fmt_price(v) for v in (36.5, 26.0, 1936000.0, 1.234, 5.2)] == \
+        ['36.50', '26', '1,936,000', '1.234', '5.20']
