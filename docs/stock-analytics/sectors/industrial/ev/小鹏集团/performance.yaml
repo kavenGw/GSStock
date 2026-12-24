@@ -20,6 +20,42 @@ periods:
     url: https://www.sec.gov/Archives/edgar/data/1810997/000119312525283869/d948120dex991.htm
     locator: 未经审计简明合并综合亏损表 Total revenues 20,380,950 千元；资产负债表 Inventory 9,240,680
       千元（2025-09-30）
+- period: 2025Q4
+  report_type: formal
+  updated_at: '2026-12-24'
+  revenue: 222.54
+  adjusted_profit: null
+  operating_cash_flow: null
+  inventory: 103.81
+  accounts_receivable: null
+  missing_reasons:
+    adjusted_profit: 美国会计准则无扣非口径，不以 GAAP 归母净利或公司 Non-GAAP 净利代替
+    operating_cash_flow: 季度业绩公告不含现金流量表，前三季度累计数未披露，无法由全年数差分
+    accounts_receivable: 原表为“应收账款及票据”合并列示（19.97 亿），无法拆出不含票据的应收账款
+  sources:
+  - title: XPENG Reports Fourth Quarter and Fiscal Year 2025 Unaudited Financial Results（港交所公告）
+    url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032000678.pdf
+    locator: 第 15 页 Total revenues 22,253,759 千元（三个月截至 2025-12-31）；第 13 页 Inventory
+      10,380,668 千元（2025-12-31）
+  notes: 未经审计季度数；含大众里程碑追溯确认与碳积分收入，金额未披露
+- period: 2026Q1
+  report_type: formal
+  updated_at: '2026-12-24'
+  revenue: 130.34
+  adjusted_profit: null
+  operating_cash_flow: null
+  inventory: 132.92
+  accounts_receivable: null
+  missing_reasons:
+    adjusted_profit: 美国会计准则无扣非口径；GAAP 归母净亏 -17.84 亿，不作扣非填列
+    operating_cash_flow: 季度业绩公告不含现金流量表，无累计数可取
+    accounts_receivable: 原表为“应收账款及票据”合并列示（10.78 亿），无法拆出不含票据的应收账款
+  sources:
+  - title: XPENG Reports First Quarter 2026 Unaudited Financial Results（港交所公告）
+    url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0528/2026052800773.pdf
+    locator: 第 13 页 Total revenues 13,033,781 千元（三个月截至 2026-03-31）；第 11 页 Inventory
+      13,291,855 千元（2026-03-31）
+  notes: 未经审计季度数
 - period: 2026Q2
   report_type: formal
   updated_at: '2026-11-17'
