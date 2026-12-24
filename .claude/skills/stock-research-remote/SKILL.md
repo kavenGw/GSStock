@@ -35,7 +35,7 @@ gh run list --workflow stock-research.yml --limit 10 --json databaseId,displayTi
    运行失败时用 `gh run view <run_id> --log-failed` 说明原因；失败的运行也可能留有部分结果。
 3. `git fetch origin`。没有 `origin/research/<run_id>` 分支说明没有提交，报告后结束。
 4. 审查 `git diff --stat origin/main...origin/research/<run_id>`：
-   - 出现 `docs/stock-analytics/` 和 `.claude/skills/stock-research/references/timing-baseline.md` 以外的文件 → 不合并，报告用户。
+   - 出现 `docs/stock-analytics/` 以外的文件 → 不合并，报告用户。
    - 有 `WIP:` 提交 → 说明分析没有正常收尾，先报告用户。
 5. 向用户汇报结论、数据缺口、待确认事项和改动文件，**用户同意后**才合并。
 
