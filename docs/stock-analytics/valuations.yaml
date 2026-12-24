@@ -1163,12 +1163,12 @@
   currency: CNY
   sector: semiconductor
   rating: exclude
-  bear: 1.8
-  base: 3.2
-  bull: 9.1
-  conviction_date: '2026-06-26'
-  source_doc: sectors/semiconductor/wafer/2026-06-26-沪硅产业-buffett分析.md
-  note: Don't Buy；9年8年扣非为负，2025毛利率-17%
+  bear: 3.21
+  base: 5.24
+  bull: 6.99
+  conviction_date: '2026-12-24'
+  source_doc: sectors/semiconductor/wafer/沪硅产业/index.md
+  note: Don't Buy；TTM 扣非 -22.83 亿元，2026Q3 毛利率 -2.90%；Q3 归母转正来自战略配售公允价值收益，非主业扭亏
   themes:
   - 硅片
   - 国产替代

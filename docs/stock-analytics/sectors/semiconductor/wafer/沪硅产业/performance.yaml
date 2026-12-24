@@ -1,0 +1,123 @@
+schema_version: 1
+stock_code: '688126'
+stock_name: 沪硅产业
+unit: CNY_100M
+periods:
+- period: 2025Q1
+  report_type: formal
+  updated_at: '2025-04-26'
+  revenue: 8.01607232
+  adjusted_profit: -2.498693
+  operating_cash_flow: -1.66496392
+  inventory: 16.93015521
+  accounts_receivable: 7.13471263
+  sources:
+  - title: 上海硅产业集团股份有限公司2025年第一季度报告
+    url: https://static.cninfo.com.cn/finalpage/2025-04-26/1223309527.PDF
+    locator: 营业收入 801,607,232.07 元 P8；扣非归母累计 -24,986.93 万元 P1；经营现金流净额累计 -166,496,392.32
+      元 P11；存货 1,693,015,520.84 元 P6；应收账款 713,471,263.03 元 P5
+  notes: 一季报单季原数；存货、应收为期末时点数
+- period: 2025Q2
+  report_type: formal
+  updated_at: '2025-08-29'
+  revenue: 8.95825491
+  adjusted_profit: -2.31165
+  operating_cash_flow: -2.95353174
+  inventory: 19.35055851
+  accounts_receivable: 7.33083568
+  sources:
+  - title: 上海硅产业集团股份有限公司2025年半年度报告
+    url: https://static.cninfo.com.cn/finalpage/2025-08-29/1224611608.PDF
+    locator: 营业收入 1,697,432,723.53 元 P67；扣非归母累计 -48,103.43 万元 P7；经营现金流净额累计 -461,849,566.22
+      元 P71；存货 1,935,055,850.70 元 P63；应收账款 733,083,567.98 元 P63
+  - title: 上海硅产业集团股份有限公司2025年第一季度报告
+    url: https://static.cninfo.com.cn/finalpage/2025-04-26/1223309527.PDF
+    locator: 营业收入 801,607,232.07 元 P8；扣非归母累计 -24,986.93 万元 P1；经营现金流净额累计 -166,496,392.32
+      元 P11；存货 1,693,015,520.84 元 P6；应收账款 713,471,263.03 元 P5
+  notes: 单季=累计相减（2025年半年度报告 减 2025年第一季度报告）；存货、应收为期末时点数
+- period: 2025Q3
+  report_type: formal
+  updated_at: '2025-10-31'
+  revenue: 9.43644276
+  adjusted_profit: -3.424079
+  operating_cash_flow: -3.65537581
+  inventory: 20.88179107
+  accounts_receivable: 7.41918411
+  sources:
+  - title: 上海硅产业集团股份有限公司2025年第三季度报告
+    url: https://static.cninfo.com.cn/finalpage/2025-10-31/1224775311.PDF
+    locator: 营业收入 2,641,076,999.77 元 P8；扣非归母累计 -82,344.22 万元 P1；经营现金流净额累计 -827,387,147.35
+      元 P11；存货 2,088,179,107.18 元 P6；应收账款 741,918,410.77 元 P5
+  - title: 上海硅产业集团股份有限公司2025年半年度报告
+    url: https://static.cninfo.com.cn/finalpage/2025-08-29/1224611608.PDF
+    locator: 营业收入 1,697,432,723.53 元 P67；扣非归母累计 -48,103.43 万元 P7；经营现金流净额累计 -461,849,566.22
+      元 P71；存货 1,935,055,850.70 元 P63；应收账款 733,083,567.98 元 P63
+  notes: 单季=累计相减（2025年第三季度报告 减 2025年半年度报告）；存货、应收为期末时点数
+- period: 2025Q4
+  report_type: formal
+  updated_at: '2026-04-17'
+  revenue: 10.74953112
+  adjusted_profit: -9.508421
+  operating_cash_flow: 2.68147348
+  inventory: 19.66030144
+  accounts_receivable: 9.06236528
+  sources:
+  - title: 上海硅产业集团股份有限公司2025年年度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-04-17/1225114274.PDF
+    locator: 营业收入 3,716,030,112.23 元 P116；扣非归母累计 -177,428.43 万元 P8；经营现金流净额累计 -559,239,799.83
+      元 P120；存货 1,966,030,143.69 元 P112；应收账款 906,236,527.61 元 P112
+  - title: 上海硅产业集团股份有限公司2025年第三季度报告
+    url: https://static.cninfo.com.cn/finalpage/2025-10-31/1224775311.PDF
+    locator: 营业收入 2,641,076,999.77 元 P8；扣非归母累计 -82,344.22 万元 P1；经营现金流净额累计 -827,387,147.35
+      元 P11；存货 2,088,179,107.18 元 P6；应收账款 741,918,410.77 元 P5
+  notes: 单季=累计相减（2025年年度报告 减 2025年第三季度报告）；存货、应收为期末时点数
+- period: 2026Q1
+  report_type: formal
+  updated_at: '2026-04-30'
+  revenue: 10.83907443
+  adjusted_profit: -5.244621
+  operating_cash_flow: -1.65605697
+  inventory: 20.49432479
+  accounts_receivable: 10.30566048
+  sources:
+  - title: 上海硅产业集团股份有限公司2026年第一季度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-04-30/1225260379.PDF
+    locator: 营业收入 1,083,907,443.11 元 P8；扣非归母累计 -52,446.21 万元 P1；经营现金流净额累计 -165,605,697.43
+      元 P11；存货 2,049,432,479.16 元 P6；应收账款 1,030,566,047.80 元 P6
+  notes: 一季报单季原数；存货、应收为期末时点数
+- period: 2026Q2
+  report_type: formal
+  updated_at: '2026-08-20'
+  revenue: 12.33337352
+  adjusted_profit: -4.331705
+  operating_cash_flow: 3.44593172
+  inventory: 20.58801518
+  accounts_receivable: 10.82286235
+  sources:
+  - title: 上海硅产业集团股份有限公司2026年半年度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-08-20/1225483472.PDF
+    locator: 营业收入 2,317,244,795.55 元 P78；扣非归母累计 -95,763.26 万元 P7；经营现金流净额累计 178,987,474.54
+      元 P82；存货 2,058,801,518.32 元 P74；应收账款 1,082,286,235.28 元 P74
+  - title: 上海硅产业集团股份有限公司2026年第一季度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-04-30/1225260379.PDF
+    locator: 营业收入 1,083,907,443.11 元 P8；扣非归母累计 -52,446.21 万元 P1；经营现金流净额累计 -165,605,697.43
+      元 P11；存货 2,049,432,479.16 元 P6；应收账款 1,030,566,047.80 元 P6
+  notes: 单季=累计相减（2026年半年度报告 减 2026年第一季度报告）；存货、应收为期末时点数；半年报未经审计
+- period: 2026Q3
+  report_type: formal
+  updated_at: '2026-10-31'
+  revenue: 13.1935129
+  adjusted_profit: -3.740177
+  operating_cash_flow: -2.77496716
+  inventory: 21.53296676
+  accounts_receivable: 11.28254012
+  sources:
+  - title: 上海硅产业集团股份有限公司2026年第三季度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-10-31/1225648934.PDF
+    locator: 营业收入 3,636,596,085.07 元 P9；扣非归母累计 -133,165.03 万元 P1；经营现金流净额累计 -98,509,241.86
+      元 P11；存货 2,153,296,676.25 元 P6；应收账款 1,128,254,012.10 元 P6
+  - title: 上海硅产业集团股份有限公司2026年半年度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-08-20/1225483472.PDF
+    locator: 营业收入 2,317,244,795.55 元 P78；扣非归母累计 -95,763.26 万元 P7；经营现金流净额累计 178,987,474.54
+      元 P82；存货 2,058,801,518.32 元 P74；应收账款 1,082,286,235.28 元 P74
+  notes: 单季=累计相减（2026年第三季度报告 减 2026年半年度报告）；存货、应收为期末时点数；三季报未经审计；单季扣非与报告直接披露的-37,401.77万元一致
