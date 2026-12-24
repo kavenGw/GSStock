@@ -3062,12 +3062,12 @@
   currency: USD
   sector: semiconductor
   rating: watch
-  watch_reason: 91 天预打包破产已削债 70%、修复资产负债表并保住 SiC 衬底龙头地位与 AI 数据中心高压 SiC 期权，但盈利尚未修复（Non-GAAP 毛利率 −20.6%、利用率 ~25%、营收 YoY −19%），中国衬底价格战结构性压制天花板；当前 $48.25 对期望内在价值 ~$26/股无安全边际（−46%），列观察待利用率回升与价格战企稳
-  bear: 12
-  base: 27
-  bull: 57
-  conviction_date: '2026-07-01'
-  source_doc: sectors/semiconductor/sic-power/2026-07-01-Wolfspeed-buffett分析.md
+  watch_reason: 三情景加权期望内在价值 7.73 美元（bear 0.00 / base 8.53 / bull 21.58，概率 40/40/20），对 2026-12-23 收盘 27.16 美元安全边际 −71.5%，bull 单独也低 20.5%。Micron 6 亿美元交易缓解了偿债压力（票据计划 12-21 赎回，未见完成公告），备考跑道约 9–12 季，所以暂不剔除，到期日设在 FY27Q3 财报；不过非 GAAP 毛利率 −12.8% 计入合同重谈费后为 −20.4%，改善未证实，同行 SiC 收入增长而它营收同比 −21.2%。等 FY27Q2 与 FY27Q3 两份财报验证毛利率与现金流。
+  bear: 0.0
+  base: 8.53
+  bull: 21.58
+  conviction_date: '2026-12-24'
+  source_doc: sectors/semiconductor/sic-power/Wolfspeed/index.md
   themes:
   - silicon-carbide
   - 功率半导体
