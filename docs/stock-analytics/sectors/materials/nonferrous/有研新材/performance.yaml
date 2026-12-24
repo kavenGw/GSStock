@@ -1,0 +1,88 @@
+schema_version: 1
+stock_code: '600206'
+stock_name: 有研新材
+unit: CNY_100M
+periods:
+- period: 2025Q3
+  report_type: formal
+  updated_at: '2025-10-31'
+  revenue: 26.7447144282
+  adjusted_profit: 0.4039376912
+  operating_cash_flow: -4.647410951
+  inventory: 19.5576011492
+  accounts_receivable: 11.8995318496
+  missing_reasons: {}
+  sources:
+  - title: 有研新材2025年第三季度报告
+    url: https://static.cninfo.com.cn/finalpage/2025-10-31/1224769141.PDF
+    locator: P1 单季2,674,471,442.82、40,393,769.12、-464,741,095.10；累计6,770,074,073.47、162,893,508.57、-689,799,158.50；P6
+      应收账款1,189,953,184.96；P7 存货1,955,760,114.92
+  - title: 有研新材2025年半年度报告
+    url: https://static.cninfo.com.cn/finalpage/2025-08-30/1224617558.PDF
+    locator: P6 累计4,095,602,630.65、122,499,739.45、-225,058,063.40；前三季度减H1与单季披露一致
+  notes: 营业收入含硫化锂技术转让收入1.07576亿元，该收益已计入非经常性损益。
+- period: 2025Q4
+  report_type: formal
+  updated_at: '2026-04-25'
+  revenue: 27.7205268051
+  adjusted_profit: 0.5168923003
+  operating_cash_flow: 6.1098743893
+  inventory: 12.6361521663
+  accounts_receivable: 10.3350361334
+  missing_reasons: {}
+  sources:
+  - title: 有研新材2025年年度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-04-25/1225177379.PDF
+    locator: P7 全年营业收入9,542,126,753.98、扣非214,582,738.60、经营现金流-78,811,719.57；P8 分季度表Q4
+      2,772,052,680.51、51,689,230.03、610,987,438.93；P85 应收账款1,033,503,613.34；P86 存货1,263,615,216.63
+  - title: 有研新材2025年第三季度报告
+    url: https://static.cninfo.com.cn/finalpage/2025-10-31/1224769141.PDF
+    locator: P1 累计6,770,074,073.47、162,893,508.57、-689,799,158.50；Q4=全年-前三季度
+- period: 2026Q1
+  report_type: formal
+  updated_at: '2026-04-25'
+  revenue: 29.5690708478
+  adjusted_profit: 0.6592961871
+  operating_cash_flow: -12.2047768094
+  inventory: 24.5745577169
+  accounts_receivable: 12.7468405152
+  missing_reasons: {}
+  sources:
+  - title: 有研新材2026年第一季度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-04-25/1225177381.PDF
+    locator: P1-2 营业收入2,956,907,084.78、扣非65,929,618.71、经营现金流-1,220,477,680.94；P7 应收账款1,274,684,051.52；P8
+      存货2,457,455,771.69
+- period: 2026Q2
+  report_type: formal
+  updated_at: '2026-08-05'
+  revenue: 32.0099105577
+  adjusted_profit: 0.7736686784
+  operating_cash_flow: 2.7007404744
+  inventory: 18.8576428831
+  accounts_receivable: 14.8860917597
+  missing_reasons: {}
+  sources:
+  - title: 有研新材2026年半年度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-08-05/1225457439.PDF
+    locator: P7 累计营业收入6,157,898,140.55、扣非143,296,486.55、经营现金流-950,403,633.50；P20 应收账款1,488,609,175.97、存货1,885,764,288.31
+  - title: 有研新材2026年第一季度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-04-25/1225177381.PDF
+    locator: P1-2 累计2,956,907,084.78、65,929,618.71、-1,220,477,680.94；Q2=H1-Q1
+- period: 2026Q3
+  report_type: formal
+  updated_at: '2026-10-13'
+  revenue: 23.0367540557
+  adjusted_profit: 0.7366986849
+  operating_cash_flow: 3.6487375492
+  inventory: 10.26919406
+  accounts_receivable: 8.8059453448
+  missing_reasons: {}
+  sources:
+  - title: 有研新材2026年第三季度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-10-13/1225601188.PDF
+    locator: P1 单季营业收入2,303,675,405.57、扣非73,669,868.49、经营现金流364,873,754.92；累计8,461,573,546.12、216,966,355.04、-585,529,878.58；P6
+      应收账款880,594,534.48；P7 存货1,026,919,406.00
+  - title: 有研新材2026年半年度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-08-05/1225457439.PDF
+    locator: P7 累计6,157,898,140.55、143,296,486.55、-950,403,633.50；前三季度减H1与单季披露一致
+  notes: 本季有研稀土与有研国晶辉已出表，期末存货和应收不含两家，与上季不可直接环比；利润表仍含出表前约1至3个月，具体出表日公司未披露。
