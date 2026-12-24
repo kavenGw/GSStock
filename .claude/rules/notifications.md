@@ -14,8 +14,9 @@ paths:
 | 频道 | 内容 |
 |------|------|
 | `news` | 每日简报、预警、公司新闻、兴趣新闻 |
-| `news_watch` | 每日核心观点、盯盘实时分析、简报盯盘部分 |
-| `news_daily` | 每日持仓概览、市场行情与数据、成交量异动、调度器失败告警 |
+| `news_watch` | 盯盘实时分析（含盘中成交量告警）、简报盯盘部分 |
+| `news_daily` | 每日持仓概览、市场行情与数据、调度器失败告警、收盘成交量扫描报错 |
+| `news_insight` | 今日核心观点（含操作建议）、收盘成交量异动（`volume_alert`） |
 | `news_operation` | 清仓策略、操作计划 |
 | `news_research` | 投行观点 / 野村研报 |
 | `news_ai_tool` | GitHub Release / Trending / 博客 |

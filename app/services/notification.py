@@ -14,7 +14,7 @@ import certifi
 from app.config.notification_config import (
     SLACK_BOT_TOKEN, SLACK_ENABLED,
     CHANNEL_NEWS, CHANNEL_WATCH, CHANNEL_AI_TOOL, CHANNEL_DAILY,
-    CHANNEL_OPERATION,
+    CHANNEL_OPERATION, CHANNEL_INSIGHT,
 )
 
 logger = logging.getLogger(__name__)
@@ -91,7 +91,7 @@ class NotificationService:
             from app.services.notification_tables import format_volume_alerts
 
             for message in format_volume_alerts(signal.data['alerts'], signal.title):
-                NotificationService.send_slack(message['text'], CHANNEL_DAILY, blocks=message['blocks'])
+                NotificationService.send_slack(message['text'], CHANNEL_INSIGHT, blocks=message['blocks'])
             return
         direction = (signal.data or {}).get('direction', '')
         if direction in ('high', 'above', 'up', 'buy', 'resistance_break'):
@@ -105,7 +105,7 @@ class NotificationService:
             text += f"\n{signal.detail}"
         STRATEGY_CHANNEL = {
             'watch_alert': CHANNEL_WATCH,
-            'volume_alert': CHANNEL_DAILY,
+            'volume_alert': CHANNEL_INSIGHT,
         }
         channel = STRATEGY_CHANNEL.get(signal.strategy, CHANNEL_NEWS)
         logger.info('[通知路由] 分发 strategy=%s channel=%s priority=%s',
@@ -1447,7 +1447,7 @@ class NotificationService:
 
         watch_msg = '\n\n'.join(msg2_parts) if msg2_parts else ''
 
-        # 今日核心观点 → news_watch（先于盯盘区间统计与盯盘分析）
+        # 今日核心观点 → news_insight
         if core_insights:
             daily_text = f"📅 {today.strftime('%Y-%m-%d')}\n\n🎯 今日核心观点\n{core_insights}"
             if action_suggestions:
@@ -1459,7 +1459,7 @@ class NotificationService:
             ]
             if action_suggestions:
                 daily_blocks.append(NotificationService._block_section(f"💡 {action_suggestions}"))
-            NotificationService.send_slack(daily_text, CHANNEL_WATCH, blocks=daily_blocks)
+            NotificationService.send_slack(daily_text, CHANNEL_INSIGHT, blocks=daily_blocks)
 
         sent = 0
         for i, msg in enumerate(news_messages):

@@ -5,7 +5,7 @@ import pytest
 from flask import Flask
 
 from app.scheduler.event_bus import event_bus
-from app.services.notification import NotificationService, CHANNEL_DAILY
+from app.services.notification import NotificationService, CHANNEL_INSIGHT
 from app.services.notification_tables import format_binance_summary, format_volume, format_volume_alerts
 from app.services.watch_range_stats import format_range_stats
 from app.strategies.base import Signal, Strategy
@@ -87,7 +87,7 @@ def test_scan_and_retry_send_one_table_per_batch(monkeypatch, retry):
         scan.assert_called_once_with()
     send.assert_called_once()
     args, kwargs = send.call_args
-    assert args[1] == CHANNEL_DAILY
+    assert args[1] == CHANNEL_INSIGHT
     assert ('补数据重试' in args[0]) is retry
     rows = kwargs['blocks'][1]['rows']
     assert len(rows) == 3

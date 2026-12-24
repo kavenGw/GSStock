@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from app.config.notification_config import CHANNEL_DAILY, CHANNEL_WATCH
+from app.config.notification_config import CHANNEL_DAILY, CHANNEL_INSIGHT, CHANNEL_WATCH
 from app.llm.router import llm_router
 from app.services.briefing import BriefingService
 from app.services.notification import NotificationService as N
@@ -51,16 +51,16 @@ def push(monkeypatch):
     return run
 
 
-def test_core_insights_sent_once_to_watch_before_details(push):
+def test_core_insights_sent_once_to_insight_only(push):
     sent = push({'core_insights': '市场分化', 'action_suggestions': '保持谨慎'})
 
     hits = [m for m in sent if '市场分化' in m[1] or '市场分化' in m[2]]
     assert len(hits) == 1
-    assert hits[0][0] == CHANNEL_WATCH
+    assert hits[0][0] == CHANNEL_INSIGHT
     assert '📅' in hits[0][1] and '保持谨慎' in hits[0][1]
 
     watch = [text for channel, text, _ in sent if channel == CHANNEL_WATCH]
-    assert watch == [hits[0][1], '区间统计', '盯盘分析']
+    assert watch == ['区间统计', '盯盘分析']
     assert [text for channel, text, _ in sent if channel == CHANNEL_DAILY] == ['📊 持仓概览']
 
 
