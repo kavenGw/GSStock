@@ -4962,3 +4962,24 @@
   - AI算力
   - 美股
   note: 期望内在价值 $46.8，安全边际 −69.4%（对 2026-12-23 收盘 $152.91，完全稀释 183.13 亿股）；严格窄护城河框架（三档全 12x）为 $28.0；Claude 自评，须由人或非 Claude 模型复核
+- stock_code: AXTI
+  stock_name: AXT
+  market: US
+  currency: USD
+  sector: semiconductor
+  rating: watch
+  watch_reason: 三情景加权期望内在价值 17.63 美元（bear 11.79 / base 16.76 / bull 28.56，概率 30/50/20），对 2026-12-23 收盘 36.60 美元安全边际 −51.8%，bull 单独也低 22.0%。InP 短缺、预付款与 Q3 毛利率 56.0% 都是真的，每股另有 9.51 美元调整后净现金托底，所以不排除；但十年平均 ROE 约 0.3%，同业产能 2028 年起集中释放，现价按 12 倍计要求 2028–2029 年归母经营利润持续达到约 1.82 亿美元，是 Q3 干净年化的 2.2 倍。买入区 10.58–11.46 美元。
+  bear: 11.79
+  base: 16.76
+  bull: 28.56
+  conviction_date: '2026-12-24'
+  source_doc: sectors/semiconductor/materials/AXT/index.md
+  themes:
+  - 磷化铟
+  - 砷化镓
+  - 半导体材料
+  - 出口管制
+  - 光模块
+  - ai_compute
+  - commodity-cyclical
+  note: 期望内在价值 17.63 美元，安全边际 −51.8%（锚 2026-12-23 收盘 36.60 美元）
