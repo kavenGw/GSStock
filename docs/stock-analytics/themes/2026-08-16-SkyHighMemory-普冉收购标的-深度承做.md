@@ -18,7 +18,7 @@ related_docs:
 - path: ../sectors/semiconductor/storage/普冉股份/index.md
   note: 普冉股份2026Q3重做：期望109.56亿元、73.68元，仍exclude。结构专题永久保留，旧估值为历史时点；2032是合同边界，旧档已列流片送样与小批量，新增采购金额补证但稳定制造二供仍缺，证券市价机会成本不与全摊薄双扣。最新口径以新档为准。
   symmetric: true
-- path: ../sectors/semiconductor/storage/2026-07-29-SK海力士-buffett分析.md
+- path: ../sectors/semiconductor/storage/SK海力士/index.md
   note: SK 海力士既是 SHM 的原控股方（2025-08 以 6,939.2 万美元出清 100% 股权、彻底剥离 2D NAND），又是 SHM 唯一晶圆供应商"公司 E"的母体——本档判定 SHM 的全部稀缺租金都建立在这份 2032-12-31 到期、只约定"按市场情况协商定价"的供货协议上，租金分配对 SK 海力士侧无任何合约约束
   symmetric: true
 - path: ../comps/2026-05-15-利基型存储涨价-SLC-NAND-comps.md
@@ -33,7 +33,7 @@ related_docs:
 <!-- BEGIN related_docs (auto-generated from frontmatter, do not edit) -->
 > **关联文档**
 > - [index](../sectors/semiconductor/storage/普冉股份/index.md) — 普冉股份2026Q3重做：期望109.56亿元、73.68元，仍exclude。结构专题永久保留，旧估值为历史时点；2032是合同边界，旧档已列流片送样与小批量，新增采购金额补证但稳定制造二供仍缺，证券市价机会成本不与全摊薄双扣。最新口径以新档为准。
-> - [2026-07-29-SK海力士-buffett分析](../sectors/semiconductor/storage/2026-07-29-SK海力士-buffett分析.md) — SK 海力士既是 SHM 的原控股方（2025-08 以 6,939.2 万美元出清 100% 股权、彻底剥离 2D NAND），又是 SHM 唯一晶圆供应商"公司 E"的母体——本档判定 SHM 的全部稀缺租金都建立在这份 2032-12-31 到期、只约定"按市场情况协商定价"的供货协议上，租金分配对 SK 海力士侧无任何合约约束
+> - [index](../sectors/semiconductor/storage/SK海力士/index.md) — SK 海力士既是 SHM 的原控股方（2025-08 以 6,939.2 万美元出清 100% 股权、彻底剥离 2D NAND），又是 SHM 唯一晶圆供应商"公司 E"的母体——本档判定 SHM 的全部稀缺租金都建立在这份 2032-12-31 到期、只约定"按市场情况协商定价"的供货协议上，租金分配对 SK 海力士侧无任何合约约束
 > - [2026-05-15-利基型存储涨价-SLC-NAND-comps](../comps/2026-05-15-利基型存储涨价-SLC-NAND-comps.md) — 该 comps 判"普冉产品线无 SLC NAND、与利基存储涨价关联度最低"——SHM 并表后失效；本档给出 SHM 的定量卡位（2025 收入 13.49 亿、eMMC 占 64.13%、晶圆配额约 6.3 万片/年）与"只传导价、不传导量"的传导判定，是该 comps 的 SLC NAND 敞口补丁
 > - [2026-05-31-东芯股份-buffett分析](../sectors/semiconductor/storage/2026-05-31-东芯股份-buffett分析.md) — 东芯是 A 股最直接的 SLC NAND 同业对照——本档把 SHM 交易隐含 PB 1.31x 与东芯 PB 14.40 / 台系旺宏 4.38、华邦 4.76 并列压测，结论是 70% 折让中约四分之三是对"无 fab + 无芯片设计 + 有硬到期日"的正确定价，不是市场错定价
 <!-- END related_docs -->
