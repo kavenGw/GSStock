@@ -4,7 +4,7 @@ stock_code: ANT
 stock_name: Anthropic
 related_docs:
 - path: ../MiniMax/index.md
-  note: 同赛道基座模型公司，估值方法对照。MiniMax 用终局 EV/S（base 4x、bull 封顶 10x），本档用 2030 年终局 PE（12x / 18x / 25x，隐含 EV/S 0.7x / 2.9x / 6.0x），因为 Anthropic 已有规模收入，可以逐项假设利润率。该档「Anthropic 一级约 15x run-rate」是上市前旧值，按 2026-12-23 完全稀释口径为 31.6x，不应再用作可比锚
+  note: 同赛道基座模型公司，估值方法对照。MiniMax（2026-12-24 重做，watch，期望内在价值 87.4 HKD，安全边际 −66.2%）用终局 EV/S（bear 2x、base 4x、bull 8x），本档用 2030 年终局 PE（12x / 18x / 25x，隐含 EV/S 0.7x / 2.9x / 6.0x），因为 Anthropic 已有规模收入，可以逐项假设利润率。该档已改用 2026-12-23 完全稀释口径 31.6x run-rate，旧的约 15x 不再使用
   symmetric: true
 - path: ../智谱/index.md
   note: 同赛道基座模型公司，补上该档标【缺】的 Anthropic 可比数据（完全稀释 EV/S：TTM 72.6x、26Q3 年化 37.7x）。传导关系在价格端：开源与低价模型在网关上拿走大部分 token 量，压低闭源牌价；智谱同属这一低价供给侧。两档的共同教训是公司口径年化收入不能进估值分母
@@ -33,7 +33,7 @@ related_docs:
 
 <!-- BEGIN related_docs (auto-generated from frontmatter, do not edit) -->
 > **关联文档**
-> - [index](../MiniMax/index.md) — 同赛道基座模型公司，估值方法对照。MiniMax 用终局 EV/S（base 4x、bull 封顶 10x），本档用 2030 年终局 PE（12x / 18x / 25x，隐含 EV/S 0.7x / 2.9x / 6.0x），因为 Anthropic 已有规模收入，可以逐项假设利润率。该档「Anthropic 一级约 15x run-rate」是上市前旧值，按 2026-12-23 完全稀释口径为 31.6x，不应再用作可比锚
+> - [index](../MiniMax/index.md) — 同赛道基座模型公司，估值方法对照。MiniMax（2026-12-24 重做，watch，期望内在价值 87.4 HKD，安全边际 −66.2%）用终局 EV/S（bear 2x、base 4x、bull 8x），本档用 2030 年终局 PE（12x / 18x / 25x，隐含 EV/S 0.7x / 2.9x / 6.0x），因为 Anthropic 已有规模收入，可以逐项假设利润率。该档已改用 2026-12-23 完全稀释口径 31.6x run-rate，旧的约 15x 不再使用
 > - [index](../智谱/index.md) — 同赛道基座模型公司，补上该档标【缺】的 Anthropic 可比数据（完全稀释 EV/S：TTM 72.6x、26Q3 年化 37.7x）。传导关系在价格端：开源与低价模型在网关上拿走大部分 token 量，压低闭源牌价；智谱同属这一低价供给侧。两档的共同教训是公司口径年化收入不能进估值分母
 > - [2026-07-30-微软-buffett分析](../../cloud/2026-07-30-微软-buffett分析.md) — 微软同时是股东、云渠道和算力供应商。招股书披露 Anthropic 对微软的承诺为 $47.2–49.2B（2026-11 至 2033-06，不论用量），高于该档记录的 $30B；IPO 同步私募微软再认购 $1B。反向风险是微软据报把内部 Claude 支出削减约三分之一并转向自研工具【软】
 > - [2026-07-31-亚马逊-buffett分析](../../../consumer/e-commerce/2026-07-31-亚马逊-buffett分析.md) — 亚马逊持 19.36 亿股 N 类（发行后 14.6%），另有可转 15.48 亿股的剩余票据，按 $152.91 合计约 $533B；Anthropic 股价波动会以非现金重估进入亚马逊 GAAP 净利，该档剔除重估的正常化做法须延续。业务端，Anthropic 承诺至少 $110B 采购（至 2036-04，不论用量），是 AWS 收入与 Trainium 用量的锁定来源
