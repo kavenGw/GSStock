@@ -6,6 +6,9 @@ related_docs:
 - path: ../智谱/index.md
   note: 同赛道兄弟档（智谱 02513.HK），港股仅有的两家纯基座模型上市公司之一，估值对标参照系。口径不对称已于 2026-09-01 终结——智谱 PS 主锚已统一为含 1H2026 的滚动 TTM 口径（320.7x），与本档可直接并列比较；同口径智谱 1H26 年化 PS 250.0x，约为本档（MiniMax）的 4.2–4.3 倍
   symmetric: true
+- path: ../Anthropic/index.md
+  note: 已上市的规模化基座模型公司（ANT，watch，期望内在价值 $46.8，安全边际 −69.4%，bear/base/bull ＝ $5.7/$40.1/$124.9，conviction_date 2026-12-24）。完全稀释 EV/S 为 TTM 72.6x、26Q3 年化 37.7x、run-rate 31.6x，本档引用的「一级约 15x run-rate」已过时。该档用终局 PE、本档用终局 EV/S，因盈利阶段不同，安全边际不宜直接横比
+  symmetric: true
 ---
 
 # MiniMax（00100）关联文档
@@ -13,6 +16,7 @@ related_docs:
 <!-- BEGIN related_docs (auto-generated from frontmatter, do not edit) -->
 > **关联文档**
 > - [index](../智谱/index.md) — 同赛道兄弟档（智谱 02513.HK），港股仅有的两家纯基座模型上市公司之一，估值对标参照系。口径不对称已于 2026-09-01 终结——智谱 PS 主锚已统一为含 1H2026 的滚动 TTM 口径（320.7x），与本档可直接并列比较；同口径智谱 1H26 年化 PS 250.0x，约为本档（MiniMax）的 4.2–4.3 倍
+> - [index](../Anthropic/index.md) — 已上市的规模化基座模型公司（ANT，watch，期望内在价值 $46.8，安全边际 −69.4%，bear/base/bull ＝ $5.7/$40.1/$124.9，conviction_date 2026-12-24）。完全稀释 EV/S 为 TTM 72.6x、26Q3 年化 37.7x、run-rate 31.6x，本档引用的「一级约 15x run-rate」已过时。该档用终局 PE、本档用终局 EV/S，因盈利阶段不同，安全边际不宜直接横比
 <!-- END related_docs -->
 
 ## 兄弟档口径对照：智谱（02513.HK）

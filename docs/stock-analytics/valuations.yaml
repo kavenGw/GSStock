@@ -4945,3 +4945,20 @@
   - 国产替代
   - 先进封装
   - 并购整合
+- stock_code: ANT
+  stock_name: Anthropic
+  market: US
+  currency: USD
+  sector: ai-application
+  rating: watch
+  watch_reason: Claude 自评，须由人或非 Claude 模型独立复核。需求与规模已兑现（TTM 收入 $35.28B，26Q3 同比 +1,127%），但完全稀释市值 $2.800T，期望内在价值 $46.8 对现价 $152.91 的安全边际为 −69.4%，bull 单档 $124.9 也低于现价；严格按窄护城河框架（三档全 12x）只有 $28.0。已签承诺约 $900.9B 只对应 $13.8B 剩余履约义务，2030 年利润率没有可核实的依据
+  bear: 5.7
+  base: 40.1
+  bull: 124.9
+  conviction_date: '2026-12-24'
+  source_doc: sectors/ai-application/llm/Anthropic/index.md
+  themes:
+  - AI大模型
+  - AI算力
+  - 美股
+  note: 期望内在价值 $46.8，安全边际 −69.4%（对 2026-12-23 收盘 $152.91，完全稀释 183.13 亿股）；严格窄护城河框架（三档全 12x）为 $28.0；Claude 自评，须由人或非 Claude 模型复核

@@ -37,6 +37,9 @@ related_docs:
 
   symmetric: true
 
+- path: ../../ai-application/llm/Anthropic/index.md
+  note: 本档 §7.4 的 Anthropic 交易后续。AMD 在 IPO 同步私募认购 $2.5B，余下 $2.5B 额度挂钩 GPU 部署里程碑，与「至多 $5B 股权投资」对应；招股书称首批算力预计超 $20B、2027 年交付、附条件，未计入其 $900.9B 承诺总额。投资与采购的挂钩关系至此有了书面依据
+  symmetric: true
 ---
 # AMD（NASDAQ: AMD）— Buffett 框架深度分析（2026-08-05）
 
@@ -46,6 +49,7 @@ related_docs:
 > - [index](英伟达/index.md) — 同板块直接竞争对手档，两档同评 watch，但估值透支程度已不同构——NVDA 安全边际 −17.1% vs 本档 −57.0%，相差一个量级（NVDA 盈利分母三个月内跳升，倍数被压缩到 TTM 28.8×）。本档 §4/§7 的竞争位判断以 NVDA 档为对照：Vera Rubin 已满产出货 vs MI450 刚量产，AMD 这一代仍是落后者而非并跑者；两档共享同一个 hyperscaler capex 拐点风险源
 > - [index](../packaging/通富微电/index.md) — 通富的单一最大客户档，也是通富档破题论点的对手盘。通富档核心发现：AMD 数据中心 26Q2 +107% 的同一个半年里，通富超威苏州净利 −27.6%、槟城 +29.4%、TFAMD 合计 −13.4%，合计净利率 8.73%→6.50%——AMD 需求到通富利润表的传导链首次被硬数据打断。外部佐证：AMD 2026-05-21 官宣下一代 2.5D bridge/EFB 产业化伙伴为 ASE/SPIL/PTI + 欣兴/南亚/景硕，全台系无大陆 OSAT；MI450/Helios 走台积电 CoWoS-L + SoIC。通富营收可作 AMD 出货的第三方读数，但其利润端不构成 AMD 侧的增量信息
 > - [index](博通/index.md) — 同 subsector 美股第三方参照档（AVGO，watch，期望内在价值 $221，安全边际 −39.8%，bear/base/bull ＝ $137/$242/$292，conviction_date 2026-09-03）。用途是安全边际横向标尺：三档同评 watch 而安全边际为 AMD −57.0% ／ 博通 −39.8% ／ NVDA −17.1%，差异成因是分母跑得快慢不同、非标准松紧不一。两处口径刻意不同禁止照搬：① 本档 owner earnings ＝ non-GAAP EPS × 0.83（把 SBC 计回），博通档改由 GAAP 净利加回摊销税后、扣一次性项直接构造（SBC 天然未剔），套用 ×0.83 会重复扣除；② 本档对卖方一致预期系统性折价 17%/42%，博通档不对卖方共识做任何折价（因其根本不用卖方 forward PE 作分母）。结构共性：两档 bull 均低于现价（AMD −34.4%、博通 −20.5%）
+> - [index](../../ai-application/llm/Anthropic/index.md) — 本档 §7.4 的 Anthropic 交易后续。AMD 在 IPO 同步私募认购 $2.5B，余下 $2.5B 额度挂钩 GPU 部署里程碑，与「至多 $5B 股权投资」对应；招股书称首批算力预计超 $20B、2027 年交付、附条件，未计入其 $900.9B 承诺总额。投资与采购的挂钩关系至此有了书面依据
 <!-- END related_docs -->
 
 > 撰写日期：2026-08-05（Q2 FY2026 财报次日）
