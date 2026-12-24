@@ -1,6 +1,6 @@
 ---
 doc_type: buffett-events
-stock_code: '603986'
+stock_code: '03986'
 stock_name: 兆易创新
 related_docs: []
 ---
