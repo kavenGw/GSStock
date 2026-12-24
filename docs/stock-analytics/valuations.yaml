@@ -4927,3 +4927,21 @@
   - 国产替代
   - 先进制程耗材
   - 铂族金属加工
+- stock_code: '688535'
+  stock_name: 华海诚科
+  market: A
+  currency: CNY
+  sector: semiconductor
+  rating: exclude
+  bear: 3.59
+  base: 11.93
+  bull: 19.75
+  dividend_yield: 0.08
+  conviction_date: '2026-12-24'
+  source_doc: sectors/semiconductor/materials/华海诚科/index.md
+  themes:
+  - 环氧塑封料
+  - 半导体材料
+  - 国产替代
+  - 先进封装
+  - 并购整合
