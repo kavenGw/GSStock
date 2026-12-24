@@ -1357,7 +1357,6 @@ class NotificationService:
             provider = llm_router.route('daily_briefing')
             if provider:
                 all_data = {
-                    'position_summary': briefing.get('text', ''),
                     'indices': indices_text,
                     'futures': futures_text,
                     'etf_premium': etf_text,

@@ -26,10 +26,10 @@ def test_build_briefing_blocks_renders_without_alerts():
 
 def test_prompt_drops_alert_signals():
     prompt = build_daily_briefing_prompt({
-        'position_summary': '持仓文本',
+        'indices': '指数文本',
         'alert_signals': '不该出现的预警信号文本',
     })
-    assert '持仓文本' in prompt
+    assert '指数文本' in prompt
     assert '不该出现的预警信号文本' not in prompt
     assert '预警信号' not in prompt
 

@@ -14,7 +14,8 @@ class FakeProvider:
     def __init__(self, payload):
         self.payload = payload
 
-    def chat(self, *args, **kwargs):
+    def chat(self, messages, **kwargs):
+        self.prompt = messages[-1]['content']
         return json.dumps(self.payload, ensure_ascii=False)
 
 
@@ -44,11 +45,20 @@ def push(monkeypatch):
             return True
 
         monkeypatch.setattr(N, 'send_slack', fake_send)
-        monkeypatch.setattr(llm_router, 'route', lambda *a: FakeProvider(payload))
+        provider = FakeProvider(payload)
+        monkeypatch.setattr(llm_router, 'route', lambda *a: provider)
         N.push_daily_report()
+        run.prompt = provider.prompt
         return sent
 
     return run
+
+
+def test_core_insights_prompt_excludes_positions(push):
+    push({'core_insights': '市场分化', 'action_suggestions': ''})
+
+    assert '持仓概览' not in push.prompt
+    assert '持仓关注点' not in push.prompt
 
 
 def test_core_insights_sent_once_to_insight_only(push):
