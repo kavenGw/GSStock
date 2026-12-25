@@ -1,0 +1,88 @@
+schema_version: 1
+stock_code: '605358'
+stock_name: 立昂微
+unit: CNY_100M
+periods:
+- period: 2025Q3
+  report_type: formal
+  updated_at: '2025-10-30'
+  revenue: 9.737441
+  adjusted_profit: -0.149493
+  operating_cash_flow: 2.21223
+  inventory: 13.766226
+  accounts_receivable: 10.792317
+  sources:
+  - title: 杭州立昂微电子股份有限公司2025年第三季度报告
+    url: https://static.cninfo.com.cn/finalpage/2025-10-30/1224767461.PDF
+    locator: 营业收入累计 2,639,525,862.51 元 P9；经营现金流净额累计 565,590,130.45 元 P12；存货 1,376,622,572.29
+      元 P7；应收账款 1,079,231,660.14 元 P6
+  - title: 杭州立昂微电子股份有限公司2025年半年度报告
+    url: https://static.cninfo.com.cn/finalpage/2025-08-28/1224596380.PDF
+    locator: 营业收入 1,665,781,805.88 元 P45；经营现金流净额 344,367,120.96 元 P50
+  - title: 杭州立昂微电子股份有限公司2025年年度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-04-28/1225214695.PDF
+    locator: 分季度主要财务数据 P8，第三季度扣非归母 -1,494.93 万元
+  notes: 单季营收与现金流=前三季累计减上半年累计；扣非取年报分季度表；存货、应收为期末时点数
+- period: 2025Q4
+  report_type: formal
+  updated_at: '2026-04-28'
+  revenue: 9.513931
+  adjusted_profit: -0.417348
+  operating_cash_flow: 2.730539
+  inventory: 14.726513
+  accounts_receivable: 10.671646
+  sources:
+  - title: 杭州立昂微电子股份有限公司2025年年度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-04-28/1225214695.PDF
+    locator: 分季度主要财务数据 P8（第四季度营收 95,139.31 万、扣非 -4,173.48 万、经营现金流 27,305.39 万元）；存货
+      1,472,651,291.54 元、应收账款 1,067,164,565.58 元 P95
+  notes: 单季值取年报分季度表；存货、应收为期末时点数
+- period: 2026Q1
+  report_type: formal
+  updated_at: '2026-04-28'
+  revenue: 9.993811
+  adjusted_profit: 0.116975
+  operating_cash_flow: 0.20079
+  inventory: 15.344704
+  accounts_receivable: 11.693392
+  sources:
+  - title: 杭州立昂微电子股份有限公司2026年第一季度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-04-28/1225214898.PDF
+    locator: 营业收入 999,381,068.50 元 P9；扣非归母 1,169.75 万元 P1；经营现金流净额 20,079,017.22 元
+      P12；存货 1,534,470,415.26 元、应收账款 1,169,339,235.71 元 P7
+  notes: 一季报单季原数；存货、应收为期末时点数
+- period: 2026Q2
+  report_type: formal
+  updated_at: '2026-08-08'
+  revenue: 10.948828
+  adjusted_profit: 0.175532
+  operating_cash_flow: 3.504115
+  inventory: 15.460469
+  accounts_receivable: 12.7397
+  sources:
+  - title: 杭州立昂微电子股份有限公司2026年半年度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-08-08/1225464770.PDF
+    locator: 营业收入 2,094,263,870.90 元 P48；扣非归母 2,925.07 万元 P6；经营现金流净额 370,490,512.79
+      元 P52；存货 1,546,046,850.83 元、应收账款 1,273,970,036.84 元 P44
+  - title: 杭州立昂微电子股份有限公司2026年第一季度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-04-28/1225214898.PDF
+    locator: 营业收入 999,381,068.50 元 P9；扣非归母 1,169.75 万元 P1；经营现金流净额 20,079,017.22 元
+      P12
+  notes: 单季=上半年累计减一季度；存货、应收为期末时点数
+- period: 2026Q3
+  report_type: formal
+  updated_at: '2026-10-24'
+  revenue: 12.259515
+  adjusted_profit: 1.034025
+  operating_cash_flow: 2.34461
+  inventory: 15.696718
+  accounts_receivable: 14.029932
+  sources:
+  - title: 杭州立昂微电子股份有限公司2026年第三季度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-10-24/1225619586.PDF
+    locator: 单季营业收入 122,595.15 万元、单季扣非归母 10,340.25 万元 P1；经营现金流净额累计 604,951,488.24
+      元 P12；存货 1,569,671,753.75 元、应收账款 1,402,993,225.53 元 P7
+  - title: 杭州立昂微电子股份有限公司2026年半年度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-08-08/1225464770.PDF
+    locator: 经营现金流净额 370,490,512.79 元 P52
+  notes: 营收、扣非为三季报直接披露的单季值；经营现金流=前三季累计减上半年累计；存货、应收为期末时点数

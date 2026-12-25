@@ -1144,19 +1144,21 @@
   market: A
   currency: CNY
   sector: semiconductor
-  rating: exclude
-  bear: 11.48
-  base: 17.88
-  bull: 10.73
-  dividend_yield: null
-  conviction_date: '2026-06-08'
-  source_doc: sectors/semiconductor/wafer/2026-06-08-立昂微-buffett分析.md
-  note: 商品业务 Exclude，安全边际-26%；三情景市值77/120/72亿÷6.71亿股；连续亏损无分红
+  rating: watch
+  watch_reason: TTM 扣非 0.91 亿元、经营现金流 8.78 亿元，两项都为正，过了进入观察池的门槛；资产负债率降到 42.03%。期望内在价值 103.4 亿元（13.39 元），对 27.40 元收盘价安全边际 -51.1%，bull 仍为 -34.7%。买入须价格降到 9.37 元以下且经营条件同时满足。
+  bear: 8.95
+  base: 13.77
+  bull: 17.9
+  dividend_yield: 0.55
+  conviction_date: '2026-12-25'
+  source_doc: sectors/semiconductor/wafer/立昂微/index.md
+  note: 主业扭亏但仍贵，安全边际-51.1%；三档按调整后净资产106.31亿元×0.65/1.00/1.30，÷7.722亿股；买点9.37元且须满足经营条件
   themes:
   - 硅片
+  - 功率半导体
   - 国产替代
-  - 周期
   - AI电源
+  - 周期
 - stock_code: '688126'
   stock_name: 沪硅产业
   market: A

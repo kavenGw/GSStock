@@ -34,6 +34,9 @@ related_docs:
 - path: ../../../../comps/2026-07-03-功率半导体-第三代半导体七方横评-comps.md
   note: 七方横评，本档为其质地第一档；该 comps「PE 回到 30x 附近再看」的条件本档回应为尚未满足（PE 51 → 38.69，距 30x 仍差 22.4%，见 valuation.md §9.8）
   symmetric: true
+- path: ../../wafer/立昂微/index.md
+  note: 功率分立器件对照。两家 6-7 月同幅提价，扬杰前三季综合毛利率 36.36%，立昂微功率分部降到 17.98%
+  symmetric: true
 ---
 # 扬杰科技（300373）buffett 深度分析 — 功率分立龙头 / 盈利兑现度最高但 PB 溢价最高 / 海外叙事收缩
 
@@ -43,6 +46,7 @@ related_docs:
 > - [2026-06-24-捷捷微电-buffett分析](../2026-06-24-捷捷微电-buffett分析.md) — 功率分立同业横向对照；唯一同为 2026Q2 已披露、可同 TTM 窗口比较者，其倍数 24/40/52x 与本档 22/29/38x 的档位差异见 valuation.md §9.2
 > - [index](../士兰微/index.md) — IDM 功率同业；估值分母质量的正面对照——士兰微分母含 37.40% 公允价值浮盈故弃 PE 改 PB，扬杰非经常仅占归母 6.02% 故正常用 PE
 > - [2026-07-03-功率半导体-第三代半导体七方横评-comps](../../../../comps/2026-07-03-功率半导体-第三代半导体七方横评-comps.md) — 七方横评，本档为其质地第一档；该 comps「PE 回到 30x 附近再看」的条件本档回应为尚未满足（PE 51 → 38.69，距 30x 仍差 22.4%，见 valuation.md §9.8）
+> - [index](../../wafer/立昂微/index.md) — 功率分立器件对照。两家 6-7 月同幅提价，扬杰前三季综合毛利率 36.36%，立昂微功率分部降到 17.98%
 <!-- END related_docs -->
 
 > **导航**：§1–§5 → [business.md](business.md)｜§6–§8 → [thesis.md](thesis.md)｜§9 + 相对旧档变化清单 → [valuation.md](valuation.md)｜§12 → [sources.md](sources.md)｜事件回写 → [events.md](events.md)。本档取代 2026-06-25 建档的同股平铺档（由 Phase C 删除）。
