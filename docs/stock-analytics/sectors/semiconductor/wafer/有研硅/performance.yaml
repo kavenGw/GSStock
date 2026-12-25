@@ -1,0 +1,76 @@
+schema_version: 1
+stock_code: '688432'
+stock_name: 有研硅
+unit: CNY_100M
+periods:
+- period: 2025Q4
+  report_type: formal
+  updated_at: '2026-04-29'
+  revenue: null
+  adjusted_profit: null
+  operating_cash_flow: null
+  inventory: 2.5613877933
+  accounts_receivable: 3.1138856888
+  missing_reasons:
+    revenue: 重述后（含DGT）的第四季度营收未披露；年报原值2.586793亿元不含DGT，与2026年各季不可比，不填入
+    adjusted_profit: 重述后（含DGT）的第四季度扣非未披露；年报原值0.303409亿元不含DGT，与2026年各季不可比，不填入
+    operating_cash_flow: 重述后（含DGT）的第四季度经营现金流未披露；年报原值0.731481亿元不含DGT，与2026年各季不可比，不填入
+  sources:
+  - title: 有研硅2026年第一季度报告
+    url: https://pdf.dfcfw.com/pdf/H2_AN202604281821687399_1.pdf
+    locator: 第7页合并资产负债表2025年12月31日列（重述后）：存货256,138,779.33元、应收账款311,388,568.88元
+  - title: 有研硅2026年第三季度报告
+    url: https://pdf.dfcfw.com/pdf/H2_AN202610281831124284_1.pdf
+    locator: 第10页合并资产负债表2025年12月31日列，存货、应收账款与一季报一致
+  - title: 有研硅2025年年度报告
+    url: https://pdf.dfcfw.com/pdf/H2_AN202603261820774781_1.pdf
+    locator: 第9页分季度主要财务数据第四季度（重述前）营业收入25,867.93万元、扣非3,034.09万元、经营现金流7,314.81万元，仅作说明，未填入
+  notes: 存货和应收为重述后口径，含2026年1月同一控制合并的DGT，可与2026年各季直接比较。
+- period: 2026Q1
+  report_type: formal
+  updated_at: '2026-04-29'
+  revenue: 3.1389570459
+  adjusted_profit: 0.3371297745
+  operating_cash_flow: 0.9917947349
+  inventory: 2.5537935115
+  accounts_receivable: 3.310141138
+  missing_reasons: {}
+  sources:
+  - title: 有研硅2026年第一季度报告
+    url: https://pdf.dfcfw.com/pdf/H2_AN202604281821687399_1.pdf
+    locator: 第1-2页营业收入313,895,704.59元、扣非33,712,977.45元；第12页经营现金流净额99,179,473.49元；第7页存货255,379,351.15元、应收账款331,014,113.80元
+  notes: 已含DGT（同一控制下合并）。
+- period: 2026Q2
+  report_type: formal
+  updated_at: '2026-08-14'
+  revenue: 3.5091114578
+  adjusted_profit: 0.5512162255
+  operating_cash_flow: 1.0844978846
+  inventory: 2.7586775743
+  accounts_receivable: 3.3351375071
+  missing_reasons: {}
+  sources:
+  - title: 有研硅2026年半年度报告
+    url: https://pdf.dfcfw.com/pdf/H2_AN202608131827948359_1.pdf
+    locator: 第6页扣非累计8,883.46万元；第17页营业收入累计664,806,850.37元；第57页经营现金流累计207,629,261.95元；第48页存货275,867,757.43元、应收账款333,513,750.71元
+  - title: 有研硅2026年第一季度报告
+    url: https://pdf.dfcfw.com/pdf/H2_AN202604281821687399_1.pdf
+    locator: 差分减数。营收664,806,850.37-313,895,704.59；扣非88,834,600-33,712,977.45；经营现金流207,629,261.95-99,179,473.49
+  notes: 扣非半年累计披露精度为0.01万元。
+- period: 2026Q3
+  report_type: formal
+  updated_at: '2026-10-29'
+  revenue: 3.96821
+  adjusted_profit: 0.526526
+  operating_cash_flow: 0.403566
+  inventory: 2.9318596536
+  accounts_receivable: 3.3415544146
+  missing_reasons: {}
+  sources:
+  - title: 有研硅2026年第三季度报告
+    url: https://pdf.dfcfw.com/pdf/H2_AN202610281831124284_1.pdf
+    locator: 第2页本报告期营业收入39,682.10万元、扣非5,265.26万元、年初至报告期末经营现金流24,798.59万元；第10页存货293,185,965.36元、应收账款334,155,441.46元
+  - title: 有研硅2026年半年度报告
+    url: https://pdf.dfcfw.com/pdf/H2_AN202608131827948359_1.pdf
+    locator: 差分减数。经营现金流24,798.59万元-20,762.93万元=4,035.66万元（第6页累计数）；营收106,162.79-66,480.69=39,682.10核对一致
+  notes: 自2026年7月起并表安徽晶隆；归母净利润含负商誉16,975.62万元，扣非已剔除。
