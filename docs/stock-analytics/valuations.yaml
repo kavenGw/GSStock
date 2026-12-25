@@ -1144,19 +1144,21 @@
   market: A
   currency: CNY
   sector: semiconductor
-  rating: exclude
-  bear: 11.48
-  base: 17.88
-  bull: 10.73
-  dividend_yield: null
-  conviction_date: '2026-06-08'
-  source_doc: sectors/semiconductor/wafer/2026-06-08-立昂微-buffett分析.md
-  note: 商品业务 Exclude，安全边际-26%；三情景市值77/120/72亿÷6.71亿股；连续亏损无分红
+  rating: watch
+  watch_reason: TTM 扣非 0.91 亿元、经营现金流 8.78 亿元，两项都为正，过了进入观察池的门槛；资产负债率降到 42.03%。期望内在价值 103.4 亿元（13.39 元），对 27.40 元收盘价安全边际 -51.1%，bull 仍为 -34.7%。买入须价格降到 9.37 元以下且经营条件同时满足。
+  bear: 8.95
+  base: 13.77
+  bull: 17.9
+  dividend_yield: 0.55
+  conviction_date: '2026-12-25'
+  source_doc: sectors/semiconductor/wafer/立昂微/index.md
+  note: 主业扭亏但仍贵，安全边际-51.1%；三档按调整后净资产106.31亿元×0.65/1.00/1.30，÷7.722亿股；买点9.37元且须满足经营条件
   themes:
   - 硅片
+  - 功率半导体
   - 国产替代
-  - 周期
   - AI电源
+  - 周期
 - stock_code: '688126'
   stock_name: 沪硅产业
   market: A
@@ -2242,13 +2244,13 @@
   currency: HKD
   sector: semiconductor
   rating: watch
-  watch_reason: 评级枚举维持watch但姿态由“近距离候补”降为“远距离观察”——2026半年报（2026-08-19 21:46盘后）落地后重做，期望内在价值132.65亿HKD、每股27.37 HKD，对2026-08-20盘中市值354.50亿HKD（73.150 HKD/股）安全边际-62.58%，较旧档+32.7%翻转约-95.3pp；三档内在价值全部低于现价，连bull的50.09 HKD都低31.5%，安全边际不是“不够厚”而是“三档皆无”；Q2归母+189.30万的“扭亏”来自港元募资的理财浮盈（非经常+2,989.3万、其中公允价值变动+2,478.4万），剥离后扣非仍亏2,800万、同比恶化92.56%，是2024年“假扭亏”的单季版第二次上演；2018-2025八年只有两年盈利、ROE从未超过4.13%，穿越周期正常化owner earnings为负，2026H1经营现金流转负；2025年境内毛利率-6.22%而境外35.97%，全球第一的份额有一部分是靠在国内亏本卖换来的；本轮翻转与AH折价、汇率无关（折价还从-38.7%走阔到-43.07%、汇率×1.08→×1.1560两者都是正贡献），100%来自内在价值本身被重估下修79.1%；不降exclude的三条理由——SiC衬底就是它100%的主营而非蹭概念（题材敞口≠0）、导电型27.6%与8英寸51.3%的全球第一是硬事实、与本仓兆易创新（-82.7%仍watch）/普冉股份（-92.7%才exclude）的评级校准一致；用A股688234入口者不可直接套用本档H股口径，A股口径安全边际为-78.69%
-  bear: 14.31
-  base: 27.43
-  bull: 50.09
-  conviction_date: '2026-08-20'
-  source_doc: sectors/semiconductor/sic-substrate/2026-08-20-天岳先进-buffett分析.md
-  note: 2026半年报重做；H股73.150HKD/市值354.50亿HKD/AH折价-43.07%；每股内在价值=场景市值(CNY÷0.86502)/总股本4.84618544亿股；期望27.37HKD安全边际-62.58%；三档全低于现价(bull亦低31.5%)
+  watch_reason: 期望内在价值 16.66 港元，对 34.68 港元收盘价安全边际 -52.0%（A 股 -80.6%），三种情景都低于现价。这是勉强的 watch：2026Q3 扣非 9,617 万元，主业利润连续三季环比改善，但只有一季盈利，TTM 扣非仍为 -2.07 亿元。观察期到 2026 年报，届时未能连续两季盈利且股价仍高于 bull 则转 exclude。买点为不高于 10.0 港元，且三条经营条件至少满足两条，目前三条都未满足。
+  bear: 13.31
+  base: 17.36
+  bull: 20.83
+  conviction_date: '2026-12-24'
+  source_doc: sectors/semiconductor/sic-substrate/天岳先进/index.md
+  note: 2026三季报后重做；H股34.68HKD/市值168.07亿HKD/AH折价-59.64%；每股内在价值=场景市值(CNY÷0.85545)/总股本4.84618544亿股；PB阶梯0.8/1.0/1.2，概率30/55/15，期望16.66HKD安全边际-52.0%；期望较旧档27.37下降主要因PB方法修正；观察期到2026年报
   quality: 2
   themes:
   - 第三代半导体
@@ -2702,20 +2704,23 @@
   market: HK
   currency: HKD
   sector: media
-  rating: core
-  bear: 360
-  base: 545
-  bull: 720
-  dividend_yield: 1.05
-  conviction_date: '2026-06-24'
-  source_doc: sectors/media/internet-platform/2026-06-24-腾讯控股-buffett分析.md
+  rating: watch
+  watch_reason: 期望内在价值 339.1 HKD，现价 359.00 HKD，安全边际 −5.5%；若利润不再增长只值 308.3 HKD，安全边际 −14.1%。微信和国内游戏的护城河还在，但三季度自由现金流 −691 亿元，净现金变成净负债 137 亿元，广告毛利率从 57% 降到 52%，10 月 15 日后没有再回购。现在的价格条件是 271 HKD 以下，2027 年 3 月 17 日年报后按现金流重算。买入和升评级都须同时满足两条：价格进入当时的八折区间，单季剔除预付款的自由现金流不低于 300 亿元；只满足一条不买
+  bear: 192.8
+  base: 353.0
+  bull: 524.0
+  dividend_yield: 1.48
+  conviction_date: '2026-12-25'
+  source_doc: sectors/media/internet-platform/腾讯控股/index.md
+  quality: 4
   themes:
   - 互联网平台
   - 游戏
   - AI广告
   - 微信生态
-  - SOTP折价
+  - AI资本开支
   - 中概股
+  - 港股
 - stock_code: '300373'
   stock_name: 扬杰科技
   market: A
@@ -3062,12 +3067,12 @@
   currency: USD
   sector: semiconductor
   rating: watch
-  watch_reason: 91 天预打包破产已削债 70%、修复资产负债表并保住 SiC 衬底龙头地位与 AI 数据中心高压 SiC 期权，但盈利尚未修复（Non-GAAP 毛利率 −20.6%、利用率 ~25%、营收 YoY −19%），中国衬底价格战结构性压制天花板；当前 $48.25 对期望内在价值 ~$26/股无安全边际（−46%），列观察待利用率回升与价格战企稳
-  bear: 12
-  base: 27
-  bull: 57
-  conviction_date: '2026-07-01'
-  source_doc: sectors/semiconductor/sic-power/2026-07-01-Wolfspeed-buffett分析.md
+  watch_reason: 三情景加权期望内在价值 7.73 美元（bear 0.00 / base 8.53 / bull 21.58，概率 40/40/20），对 2026-12-23 收盘 27.16 美元安全边际 −71.5%，bull 单独也低 20.5%。Micron 6 亿美元交易缓解了偿债压力（票据计划 12-21 赎回，未见完成公告），备考跑道约 9–12 季，所以暂不剔除，到期日设在 FY27Q3 财报；不过非 GAAP 毛利率 −12.8% 计入合同重谈费后为 −20.4%，改善未证实，同行 SiC 收入增长而它营收同比 −21.2%。等 FY27Q2 与 FY27Q3 两份财报验证毛利率与现金流。
+  bear: 0.0
+  base: 8.53
+  bull: 21.58
+  conviction_date: '2026-12-24'
+  source_doc: sectors/semiconductor/sic-power/Wolfspeed/index.md
   themes:
   - silicon-carbide
   - 功率半导体
@@ -4225,13 +4230,13 @@
   currency: USD
   sector: consumer
   rating: watch
-  watch_reason: '以 2026-08-19 收盘 US$128.90（市值 US$300.84bn / 2,334M ADS）为主锚，场景加权期望内在价值 US$110.63 / ADS， 安全边际 −14.2%，即当前价高于我的期望内在价值，没有任何折价可言。观察而非排除的理由有三： (1) 生意本体没坏——电商集团经调整 EBITA 同比仅 −1%（RMB 39,749M），AI 云收入与外部客户收入双双 +45%、分部 EBITA +133%、margin 升至 11.6%， 经营现金流仍 +11%，账上净现金 US$30.83bn（每 ADS US$13.21，占现价 10.2%）； (2) 利润塌陷的归因高度集中且技术上可逆——集团经调整 EBITA 同比减少 RMB 115.15 亿，其中 106.37 亿（92.4%）来自 AI Labs 一个分部 （另有 All others 恶化 40.30 亿即 35%，被 AI 云 +32.09 亿的改善部分抵销），含闪购在内的电商基本盘仅 −2.39 亿（−1%）， 这是一笔管理层可自主关停的新投入，不是核心业务失血； (3) 但价格不认这些好消息还不够——真实 TTM PE 30.3×（第三方广泛引用的 20.20× 窗口截至 2026-03-31、不含本季，已失效）， 隐含 ROE 仅 6.69%（Non-GAAP 4.56%），TTM 自由现金流 −US$10.74bn，本季 capex : 回购 = 62 : 1， 基本加权股本反而同比 +0.54%（RSU 归属已超回购，股东在被稀释）。 按剩余收益模型反推，现价 PB 1.93× 隐含市场要求可持续 ROE 18.4%（或永续增长 15.6%）， 两者都要求利润回到并超越历史峰值——这是"用周期顶利润定价"的典型形态，而阿里连续 4 季 EPS miss、本季 Non-GAAP EPS MISS 约 29%。 另有两项使确定性降档：折旧洪峰刚开始（折旧及土地租赁成本 RMB 118.14 亿 vs 去年 68.91 亿，而 TTM capex 已达 RMB 1,550.65 亿）， 以及同一季三次口径调整（补贴改记收入冲减、闪购并入大分部、AliExpress 盈利只给形容词）净效果一致指向关键经营变量不可外部验证——诚信黄灯，非红灯。 评级为 watch 而非 config：不是因为公司不好，而是因为在 US$128.90 上买不到 buffett 要求的折价。买点 US$66 / ADS。'
-  bear: 60.88
-  base: 120.54
-  bull: 175.37
-  dividend_yield: 0.81
-  conviction_date: '2026-08-20'
-  source_doc: sectors/consumer/e-commerce/2026-08-20-阿里巴巴-buffett分析.md
+  watch_reason: 期望内在价值 US$102.83/ADS，对 2026-12-24 收盘 US$85.29 的安全边际为 +20.6%。 给 config 的参照是京东档约 +45%，买点是期望值六折 US$61.7，现价两条都不到。 安全边际由旧档 −14.2% 转正，全部来自股价下跌 33.8%，价值本身降了 7.0%。 生意在好转：云收入 +53%、EBITA 率 14.5%，AI Labs 亏损由 138.6 亿元收窄到 105.0 亿元。 资金和供给在变差：TTM 自由现金流 −US$12.7bn，净现金 US$33.0bn 剔除配售后约 US$22.8bn，美国算力限制已生效。 税率按 35% 且云倍数各减 0.5×，安全边际就只剩 +3.2%。价格到 US$70.9 以下，或云利润率、AI Labs 亏损、自由现金流三项同时改善，再重审。
+  bear: 51.66
+  base: 118.63
+  bull: 173.59
+  dividend_yield: 1.23
+  conviction_date: '2026-12-25'
+  source_doc: sectors/consumer/e-commerce/阿里巴巴/index.md
   quality: 4
   themes:
   - 电商
@@ -4239,9 +4244,9 @@
   - cloud
   - capex超级周期
   - Qwen
-  - 股东回报停摆
-  - SOTP
+  - 算力管制
   - 即时零售
+  - SOTP
 - stock_code: '002371'
   stock_name: 北方华创
   market: A
@@ -4673,11 +4678,11 @@
   currency: CNY
   sector: materials
   rating: exclude
-  bear: 5.08
-  base: 6.79
-  bull: 11.75
-  dividend_yield: 0.34
-  conviction_date: '2026-09-05'
+  bear: 5.39
+  base: 8.46
+  bull: 13.85
+  dividend_yield: 0.36
+  conviction_date: '2026-12-25'
   source_doc: sectors/materials/minor-metals/北方稀土/index.md
   themes:
   - 稀土
@@ -4979,3 +4984,44 @@
   - cloud
   - 网络安全
   - 美股
+- stock_code: AXTI
+  stock_name: AXT
+  market: US
+  currency: USD
+  sector: semiconductor
+  rating: watch
+  watch_reason: 三情景加权期望内在价值 17.63 美元（bear 11.79 / base 16.76 / bull 28.56，概率 30/50/20），对 2026-12-23 收盘 36.60 美元安全边际 −51.8%，bull 单独也低 22.0%。InP 短缺、预付款与 Q3 毛利率 56.0% 都是真的，每股另有 9.51 美元调整后净现金托底，所以不排除；但十年平均 ROE 约 0.3%，同业产能 2028 年起集中释放，现价按 12 倍计要求 2028–2029 年归母经营利润持续达到约 1.82 亿美元，是 Q3 干净年化的 2.2 倍。买入区 10.58–11.46 美元。
+  bear: 11.79
+  base: 16.76
+  bull: 28.56
+  conviction_date: '2026-12-24'
+  source_doc: sectors/semiconductor/materials/AXT/index.md
+  themes:
+  - 磷化铟
+  - 砷化镓
+  - 半导体材料
+  - 出口管制
+  - 光模块
+  - ai_compute
+  - commodity-cyclical
+  note: 期望内在价值 17.63 美元，安全边际 −51.8%（锚 2026-12-23 收盘 36.60 美元）
+- stock_code: 09626
+  stock_name: 哔哩哔哩
+  market: HK
+  currency: HKD
+  sector: media
+  rating: watch
+  watch_reason: 期望内在价值 80.3 HKD，现价 101.60 HKD，安全边际 −21.0%；若利润不再增长只值 66.2 HKD，安全边际 −34.9%。盈利是真的，但广告同比从 +30% 降到 +20%，2026 上半年自由现金流从 25.2 亿降到 9.9 亿元，全年指引隐含四季度经调整经营利润同比约 −8%。等 2027 年 3 月的四季报和 4 月的年报核对利润率、现金流和约 13.7 亿元长期债务的性质
+  bear: 46.1
+  base: 80.0
+  bull: 132.4
+  conviction_date: '2026-12-25'
+  source_doc: sectors/media/internet-platform/哔哩哔哩/index.md
+  themes:
+  - 互联网平台
+  - 视频社区
+  - 广告
+  - 游戏
+  - AI广告
+  - 中概股
+  - 港股

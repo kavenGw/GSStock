@@ -1,0 +1,96 @@
+schema_version: 1
+stock_code: '02631'
+stock_name: 天岳先进
+unit: CNY_100M
+periods:
+- period: 2025Q3
+  report_type: formal
+  updated_at: '2025-10-28'
+  revenue: 3.1820091107
+  adjusted_profit: -0.1876344548
+  operating_cash_flow: -2.1911268554
+  inventory: 11.2725618728
+  accounts_receivable: 6.0429365551
+  missing_reasons: {}
+  sources:
+  - title: 天岳先进2025年第三季度报告
+    url: http://static.cninfo.com.cn/finalpage/2025-10-28/1224741960.PDF
+    locator: p.1 主要财务数据；p.6 资产负债表；p.11 现金流量表。被减数累计原数：营收 1,112,006,114.02、扣非归母 -29,708,130.50、经营现金流
+      70,356,833.36 元
+  - title: 天岳先进2025年半年度报告
+    url: http://static.cninfo.com.cn/finalpage/2025-08-30/1224625222.PDF
+    locator: p.7 主要会计数据；p.65 资产负债表；p.72 现金流量表。减数累计原数：营收 793,805,202.95、扣非归母 -10,944,685.02、经营现金流
+      289,469,518.90 元
+  notes: 单季 = 本期累计 − 上期累计；存货与应收为期末账面净额，不差分
+- period: 2025Q4
+  report_type: formal
+  updated_at: '2026-03-28'
+  revenue: 3.5287633699
+  adjusted_profit: -2.1619125661
+  operating_cash_flow: 1.6026829479
+  inventory: 10.6344037256
+  accounts_receivable: 5.3945453992
+  missing_reasons: {}
+  sources:
+  - title: 天岳先进2025年年度报告
+    url: http://static.cninfo.com.cn/finalpage/2026-03-28/1225049103.PDF
+    locator: p.8 主要会计数据；p.119 资产负债表；p.128 现金流量表。被减数累计原数：营收 1,464,882,451.01、扣非归母 -245,899,387.11、经营现金流
+      230,625,128.15 元
+  - title: 天岳先进2025年第三季度报告
+    url: http://static.cninfo.com.cn/finalpage/2025-10-28/1224741960.PDF
+    locator: p.1 主要财务数据；p.6 资产负债表；p.11 现金流量表。减数累计原数：营收 1,112,006,114.02、扣非归母 -29,708,130.50、经营现金流
+      70,356,833.36 元
+  notes: 单季 = 本期累计 − 上期累计；存货与应收为期末账面净额，不差分
+- period: 2026Q1
+  report_type: formal
+  updated_at: '2026-04-29'
+  revenue: 3.6550498634
+  adjusted_profit: -0.5933866013
+  operating_cash_flow: 0.1019126827
+  inventory: 11.7234358931
+  accounts_receivable: 5.3027809346
+  missing_reasons: {}
+  sources:
+  - title: 天岳先进2026年第一季度报告
+    url: http://static.cninfo.com.cn/finalpage/2026-04-29/1225236493.PDF
+    locator: p.1-2 主要财务数据；p.7-8 资产负债表；p.13 现金流量表。本期累计原数：营收 365,504,986.34、扣非归母 -59,338,660.13、经营现金流
+      10,191,268.27 元
+  notes: Q1 累计即单季；存货与应收为期末账面净额，不差分
+- period: 2026Q2
+  report_type: formal
+  updated_at: '2026-08-20'
+  revenue: 5.4814156019
+  adjusted_profit: -0.2799975276
+  operating_cash_flow: -0.3044633478
+  inventory: 12.0591621316
+  accounts_receivable: 6.8417419999
+  missing_reasons: {}
+  sources:
+  - title: 天岳先进2026年半年度报告
+    url: http://static.cninfo.com.cn/finalpage/2026-08-20/1225483857.PDF
+    locator: p.8 主要会计数据；p.101 资产负债表；p.111 现金流量表。被减数累计原数：营收 913,646,546.53、扣非归母 -87,338,412.89、经营现金流
+      -20,255,066.51 元
+  - title: 天岳先进2026年第一季度报告
+    url: http://static.cninfo.com.cn/finalpage/2026-04-29/1225236493.PDF
+    locator: p.1-2 主要财务数据；p.7-8 资产负债表；p.13 现金流量表。减数累计原数：营收 365,504,986.34、扣非归母 -59,338,660.13、经营现金流
+      10,191,268.27 元
+  notes: 单季 = 本期累计 − 上期累计；存货与应收为期末账面净额，不差分
+- period: 2026Q3
+  report_type: formal
+  updated_at: '2026-10-21'
+  revenue: 6.4559115064
+  adjusted_profit: 0.961679511
+  operating_cash_flow: 1.092728666
+  inventory: 11.8247466537
+  accounts_receivable: 6.7370772358
+  missing_reasons: {}
+  sources:
+  - title: 天岳先进2026年第三季度报告
+    url: http://static.cninfo.com.cn/finalpage/2026-10-21/1225612942.PDF
+    locator: p.1 主要财务数据；p.7 资产负债表；p.13 现金流量表。被减数累计原数：营收 1,559,237,697.17、扣非归母 8,829,538.21、经营现金流
+      89,017,800.09 元
+  - title: 天岳先进2026年半年度报告
+    url: http://static.cninfo.com.cn/finalpage/2026-08-20/1225483857.PDF
+    locator: p.8 主要会计数据；p.101 资产负债表；p.111 现金流量表。减数累计原数：营收 913,646,546.53、扣非归母 -87,338,412.89、经营现金流
+      -20,255,066.51 元
+  notes: 单季 = 本期累计 − 上期累计；存货与应收为期末账面净额，不差分

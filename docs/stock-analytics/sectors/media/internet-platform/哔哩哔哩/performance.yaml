@@ -1,0 +1,98 @@
+schema_version: 1
+stock_code: 09626
+stock_name: 哔哩哔哩
+unit: CNY_100M
+periods:
+- period: 2025Q3
+  report_type: formal
+  updated_at: '2025-11-13'
+  revenue: 76.85461
+  adjusted_profit: null
+  operating_cash_flow: 20.16188
+  inventory: null
+  accounts_receivable: 11.35917
+  missing_reasons:
+    adjusted_profit: 美国会计准则无扣非口径；GAAP 归母 4.70230 亿、公司 non-GAAP 归母 7.87123 亿（加回股权激励且未剔除政府补助），均非扣非，不填
+    inventory: 季度业绩稿不单列存货，仅年报及中期报告附注披露
+  sources:
+  - title: Bilibili Inc. Announces Third Quarter 2025 Financial Results
+    url: https://ir.bilibili.com/media/krmdk0ls/bilibili-inc-announces-third-quarter-2025-financial-results.pdf
+    locator: 第 8 页 Total net revenues 7,685,461 千元；第 10 页 Accounts receivable, net
+      1,135,917 千元；第 11 页单季 Net cash provided by operating activities 2,016,188 千元（公司直接披露单季数）
+  notes: 未经审计
+- period: 2025Q4
+  report_type: formal
+  updated_at: '2026-04-16'
+  revenue: 83.21367
+  adjusted_profit: null
+  operating_cash_flow: 18.3956
+  inventory: 2.1248
+  accounts_receivable: 12.68219
+  missing_reasons:
+    adjusted_profit: 美国会计准则无扣非口径；GAAP 归母 5.13401 亿、公司 non-GAAP 归母 8.77869 亿，均非扣非，不填
+  sources:
+  - title: Bilibili Inc. Announces Fourth Quarter and Fiscal Year 2025 Financial Results
+    url: https://ir.bilibili.com/media/bk3fpbje/bilibili-inc-announces-fourth-quarter-and-fiscal-year-2025-financial-results.pdf
+    locator: 第 8 页单季 Total net revenues 8,321,367 千元；第 10 页 Accounts receivable, net
+      1,268,219 千元；第 11 页单季经营现金流 1,839,560 千元，等于全年 7,147,108 减前三季度 5,307,548
+  - title: 2025 Annual Report on Form 20-F
+    url: https://ir.bilibili.com/media/uclpt3pv/2025-annual-report-on-form-20-f-1.pdf
+    locator: 预付款项及其他流动资产附注 Inventories, net 212,480 千元（2025-12-31）
+  notes: 单季数未经审计，年末存货取自经审计年报附注
+- period: 2026Q1
+  report_type: formal
+  updated_at: '2026-05-19'
+  revenue: 74.72035
+  adjusted_profit: null
+  operating_cash_flow: null
+  inventory: null
+  accounts_receivable: 13.21452
+  missing_reasons:
+    adjusted_profit: 美国会计准则无扣非口径；GAAP 归母 2.09779 亿、公司 non-GAAP 归母 5.93214 亿，均非扣非，不填
+    operating_cash_flow: 公司自 2026Q1 起业绩稿不再披露经营现金流，无累计数可取
+    inventory: 季度业绩稿不单列存货
+  sources:
+  - title: Bilibili Inc. Announces First Quarter 2026 Financial Results
+    url: https://ir.bilibili.com/media/ntpl1py1/bilibili-inc-announces-first-quarter-2026-financial-results.pdf
+    locator: 第 7 页 Total net revenues 7,472,035 千元；第 9 页 Accounts receivable, net
+      1,321,452 千元
+  notes: 未经审计
+- period: 2026Q2
+  report_type: formal
+  updated_at: '2026-08-27'
+  revenue: 79.39923
+  adjusted_profit: null
+  operating_cash_flow: null
+  inventory: 2.34906
+  accounts_receivable: 16.81119
+  missing_reasons:
+    adjusted_profit: 美国会计准则无扣非口径；GAAP 归母 3.43729 亿、公司 non-GAAP 归母 7.08280 亿，均非扣非，不填
+    operating_cash_flow: 中期报告仅有上半年累计 29.52457 亿，一季度累计数未披露，无法差分单季
+  sources:
+  - title: Bilibili Inc. Announces Second Quarter 2026 Financial Results
+    url: https://ir.bilibili.com/media/ywxkb3pf/bilibili-inc-announces-second-quarter-2026-financial-results.pdf
+    locator: 第 7 页单季 Total net revenues 7,939,923 千元；第 9 页 Accounts receivable, net
+      1,681,119 千元
+  - title: Bilibili Inc. 2026 Interim Report
+    url: https://ir.bilibili.com/media/4dal55hd/bilibili-inc-2026-interim-report.pdf
+    locator: PDF 第 52 页附注 5 Inventories, net 234,906 千元（2026-06-30）；PDF 第 40 页上半年经营现金流
+      2,952,457 千元
+  notes: 未经审计，中期报告经普华永道审阅
+- period: 2026Q3
+  report_type: formal
+  updated_at: '2026-11-24'
+  revenue: 83.17463
+  adjusted_profit: null
+  operating_cash_flow: null
+  inventory: null
+  accounts_receivable: 17.33248
+  missing_reasons:
+    adjusted_profit: 美国会计准则无扣非口径；GAAP 归母 5.08525 亿、公司 non-GAAP 归母 8.32628 亿（加回股权激励且未剔除政府补助），均非扣非，不填
+    operating_cash_flow: 三季度业绩稿及港交所公告均未披露经营现金流，前三季度累计数也未披露
+    inventory: 季度业绩稿不单列存货，合并在预付款项及其他流动资产内
+  sources:
+  - title: Bilibili Inc. Announces Third Quarter 2026 Financial Results
+    url: https://ir.bilibili.com/media/445pgdje/bilibili-inc-announces-third-quarter-2026-financial-results.pdf
+    locator: 第 7 页单季 Total net revenues 8,317,463 千元；第 9 页 Accounts receivable, net
+      1,733,248 千元
+  notes: 未经审计

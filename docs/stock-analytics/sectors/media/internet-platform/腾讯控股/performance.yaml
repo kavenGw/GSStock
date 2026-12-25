@@ -1,0 +1,93 @@
+schema_version: 1
+stock_code: '0700'
+stock_name: 腾讯控股
+unit: CNY_100M
+periods:
+- period: 2025Q3
+  report_type: formal
+  updated_at: '2025-11-13'
+  revenue: 1928.69
+  adjusted_profit: null
+  operating_cash_flow: 853.12
+  inventory: 5.5
+  accounts_receivable: 523.57
+  missing_reasons:
+    adjusted_profit: 国际财务报告准则无扣非归母科目；IFRS 归母 631.33 亿、公司 Non-IFRS 归母 705.51 亿（加回股权激励），均非扣非，不填
+  sources:
+  - title: 腾讯控股2025年第三季度业绩公告
+    url: https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1113/2025111300286.pdf
+    locator: 第 18 页营收 192,869；第 20 页存货 550、应收账款 52,357；第 24 页前九个月经营现金流 236,577（单位百万元）
+  - title: 腾讯控股2025年第二季度及上半年业绩公告
+    url: https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0813/2025081300261.pdf
+    locator: 第 24 页上半年经营现金流 151,265；单季 = 236,577 − 151,265 = 85,312（单位百万元）
+  notes: 经审阅、未经审计
+- period: 2025Q4
+  report_type: formal
+  updated_at: '2026-03-18'
+  revenue: 1943.71
+  adjusted_profit: null
+  operating_cash_flow: 664.75
+  inventory: 5.3
+  accounts_receivable: 499.3
+  missing_reasons:
+    adjusted_profit: 国际财务报告准则无扣非归母科目；IFRS 归母 582.60 亿、公司 Non-IFRS 归母 646.94 亿（加回股权激励），均非扣非，不填
+  sources:
+  - title: 腾讯控股2025年年度业绩公告
+    url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0318/2026031800388.pdf
+    locator: 第四季度比较表营收 194,371（全年 751,766 − 前三季 557,395）；第 27 页存货 530、应收账款 49,930；第
+      31 页全年经营现金流 303,052（单位百万元）
+  - title: 腾讯控股2025年第三季度及前九个月业绩公告
+    url: https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1113/2025111300286.pdf
+    locator: 第 24 页前九个月经营现金流 236,577；单季 = 303,052 − 236,577 = 66,475（单位百万元）
+  notes: 全年数经审计，单季未经审计
+- period: 2026Q1
+  report_type: formal
+  updated_at: '2026-05-13'
+  revenue: 1964.58
+  adjusted_profit: null
+  operating_cash_flow: 1013.51
+  inventory: 5.82
+  accounts_receivable: 581.16
+  missing_reasons:
+    adjusted_profit: 国际财务报告准则无扣非归母科目；IFRS 归母 580.93 亿、公司 Non-IFRS 归母 679.05 亿（加回股权激励），均非扣非，不填
+  sources:
+  - title: 腾讯控股2026年第一季度业绩公告
+    url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0513/2026051300334.pdf
+    locator: 第 16 页营收 196,458；第 18 页存货 582、应收账款 58,116；第 22 页经营现金流 101,351（单位百万元）
+  notes: 经审阅、未经审计
+- period: 2026Q2
+  report_type: formal
+  updated_at: '2026-08-12'
+  revenue: 2047.85
+  adjusted_profit: null
+  operating_cash_flow: 527.1
+  inventory: 6.85
+  accounts_receivable: 556.06
+  missing_reasons:
+    adjusted_profit: 国际财务报告准则无扣非归母科目；IFRS 归母 560.22 亿、公司 Non-IFRS 归母 684.15 亿（加回股权激励），均非扣非，不填
+  sources:
+  - title: 腾讯控股2026年第二季度及上半年业绩公告
+    url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0812/2026081200296.pdf
+    locator: 第 5 页营收 204,785；第 20 页存货 685、应收账款 55,606；第 24 页上半年经营现金流 154,061（单位百万元）
+  - title: 腾讯控股2026年第一季度业绩公告
+    url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0513/2026051300334.pdf
+    locator: 第 22 页一季度经营现金流 101,351；单季 = 154,061 − 101,351 = 52,710（单位百万元）
+  notes: 经审阅、未经审计
+- period: 2026Q3
+  report_type: formal
+  updated_at: '2026-11-18'
+  revenue: 2073.36
+  adjusted_profit: null
+  operating_cash_flow: 26.52
+  inventory: 7.27
+  accounts_receivable: 500.62
+  missing_reasons:
+    adjusted_profit: 国际财务报告准则无扣非归母科目；IFRS 归母 636.12 亿、公司 Non-IFRS 归母 665.19 亿（加回股权激励），均非扣非，不填
+  sources:
+  - title: 腾讯控股2026年第三季度及前九个月业绩公告
+    url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1118/2026111800448.pdf
+    locator: 第 5 页营收 207,336；第 20 页存货 727、应收账款 50,062；第 24 页前九个月经营现金流 156,713（单位百万元）
+  - title: 腾讯控股2026年第二季度及上半年业绩公告
+    url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0812/2026081200296.pdf
+    locator: 第 24 页上半年经营现金流 154,061；单季 = 156,713 − 154,061 = 2,652（单位百万元）
+  notes: 经审阅、未经审计

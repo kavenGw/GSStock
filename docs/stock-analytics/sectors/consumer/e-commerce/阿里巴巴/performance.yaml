@@ -1,0 +1,103 @@
+schema_version: 1
+stock_code: BABA
+stock_name: 阿里巴巴
+unit: CNY_100M
+periods:
+- period: 2025Q3
+  report_type: formal
+  updated_at: '2025-11-25'
+  revenue: 2477.95
+  adjusted_profit: null
+  operating_cash_flow: 100.99
+  inventory: null
+  accounts_receivable: 316.46
+  missing_reasons:
+    adjusted_profit: 美国会计准则无扣非口径；GAAP 归母 209.90 亿、公司 Non-GAAP 净利润 103.52 亿，均非扣非，不填
+    inventory: 季度业绩公告不单列存货，合并在预付款项、应收款项及其他资产内
+  sources:
+  - title: Alibaba Group Announces September Quarter 2025 Results（6-K EX-99.1）
+    url: https://www.sec.gov/Archives/edgar/data/1577552/000110465925115949/tm2532163d1_ex99-1.htm
+    locator: 未经审计合并利润表 Revenue 247,795 百万元（三个月）；现金流量表 Net cash provided by operating
+      activities 10,099 百万元（三个月）；附注 Aging analysis 的 Accounts receivable, net of allowance
+      31,646 百万元（2025-09-30）
+  notes: 未经审计，FY2026 第二财季
+- period: 2025Q4
+  report_type: formal
+  updated_at: '2026-03-19'
+  revenue: 2848.43
+  adjusted_profit: null
+  operating_cash_flow: 360.32
+  inventory: null
+  accounts_receivable: null
+  missing_reasons:
+    adjusted_profit: 美国会计准则无扣非口径；GAAP 归母 163.22 亿、公司 Non-GAAP 净利润 167.10 亿，均非扣非，不填
+    inventory: 季度业绩公告不单列存货，合并在预付款项、应收款项及其他资产内
+    accounts_receivable: 该季公告无应收账款账龄附注，合并在预付款项、应收款项及其他资产内
+  sources:
+  - title: Alibaba Group Announces December Quarter 2025 Results（6-K EX-99.1）
+    url: https://www.sec.gov/Archives/edgar/data/1577552/000110465926032060/tm269353d1_ex99-1.htm
+    locator: 未经审计合并利润表 Revenue 284,843 百万元（三个月）；现金流量表 Net cash provided by operating
+      activities 36,032 百万元（三个月）
+  notes: 未经审计，FY2026 第三财季
+- period: 2026Q1
+  report_type: formal
+  updated_at: '2026-05-20'
+  revenue: 2433.8
+  adjusted_profit: null
+  operating_cash_flow: 94.1
+  inventory: 189.09
+  accounts_receivable: 355.54
+  missing_reasons:
+    adjusted_profit: 美国会计准则无扣非口径；GAAP 归母 254.76 亿、公司 Non-GAAP 净利润 0.86 亿，均非扣非，不填
+  sources:
+  - title: Alibaba Group Announces March Quarter 2026 and Fiscal Year 2026 Results（6-K
+      EX-99.1）
+    url: https://www.sec.gov/Archives/edgar/data/1577552/000110465926060224/tm2614494d1_ex99-1.htm
+    locator: 未经审计合并利润表 Revenue 243,380 百万元（三个月）；现金流量表 Net cash provided by operating
+      activities 9,410 百万元（三个月）；附注 Aging analysis 的 Accounts receivable, net of allowance
+      35,554 百万元（2026-03-31）
+  - title: Alibaba Group Annual Report on Form 20-F（FY2026）
+    url: https://www.sec.gov/Archives/edgar/data/1577552/000119312526231755/baba-20260331.htm
+    locator: 财务报表附注“预付款项、应收款项及其他资产”表内 Inventories 18,909 百万元（2026-03-31）
+  notes: 单季数未经审计，年末存货取自经审计 20-F 附注，FY2026 第四财季
+- period: 2026Q2
+  report_type: formal
+  updated_at: '2026-08-20'
+  revenue: 2689.53
+  adjusted_profit: null
+  operating_cash_flow: 229.45
+  inventory: null
+  accounts_receivable: null
+  missing_reasons:
+    adjusted_profit: 美国会计准则无扣非口径；GAAP 归母 105.37 亿、公司 Non-GAAP 净利润 207.15 亿，均非扣非，不填
+    inventory: 季度业绩公告不单列存货，合并在预付款项、应收款项及其他资产内
+    accounts_receivable: 该季公告无应收账款账龄附注，合并在预付款项、应收款项及其他资产内
+  sources:
+  - title: Alibaba Group Announces June Quarter 2026 Results（6-K EX-99.1）
+    url: https://www.sec.gov/Archives/edgar/data/1577552/000110465926099220/tm2623667d1_ex99-1.htm
+    locator: 未经审计合并利润表 Revenue 268,953 百万元（三个月）；现金流量表 Net cash provided by operating
+      activities 22,945 百万元（三个月）
+  notes: 未经审计，FY2027 第一财季
+- period: 2026Q3
+  report_type: formal
+  updated_at: '2026-12-01'
+  revenue: 2715.19
+  adjusted_profit: null
+  operating_cash_flow: 156.9
+  inventory: null
+  accounts_receivable: 435.56
+  missing_reasons:
+    adjusted_profit: 美国会计准则无扣非口径；GAAP 归母 645.35 亿（含大额投资重估收益）、公司 Non-GAAP 净利润 199.09
+      亿，均非扣非，不填
+    inventory: 业绩公告与中期报告均不单列存货，合并在预付款项、应收款项及其他资产内
+  sources:
+  - title: Alibaba Group Announcement of the September Quarter 2026 Results and Interim
+      Results（6-K EX-99.1）
+    url: https://www.sec.gov/Archives/edgar/data/1577552/000110465926130115/tm2630263d1_ex99-1.htm
+    locator: 第 30 页 Revenue 271,519 百万元（三个月）；第 34 页 Net cash provided by operating
+      activities 15,690 百万元（三个月）；第 41 页 Accounts receivable, net of allowance 43,556
+      百万元（2026-09-30）
+  - title: Alibaba Group Hong Kong Interim Report for Fiscal Year 2027
+    url: https://www.sec.gov/Archives/edgar/data/1577552/000110465926133074/tm2630976d1_ex99-1.pdf
+    locator: 附注应收账款账龄表 43,556 百万元（2026-09-30），与业绩公告一致；全文未单列存货
+  notes: 未经审计，FY2027 第二财季；金额为原表百万元除以 100

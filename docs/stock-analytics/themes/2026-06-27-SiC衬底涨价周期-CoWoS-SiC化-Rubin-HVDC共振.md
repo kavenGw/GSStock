@@ -21,8 +21,8 @@ related_codes:
 - '02577'
 - '002617'
 related_docs:
-- path: ../sectors/semiconductor/sic-substrate/2026-08-20-天岳先进-buffett分析.md
-  note: 天岳为本新闻直接主角；2026 半年报重做后该涨价叙事被大幅证伪——公司官方口径仅到"企稳"、从未称涨价缺货，"回升15%+/跳涨170%"经核查无一手来源且与 Yole（天岳自己援引）2027 年 8 英寸再跌 22.4% 的预测冲突，合同负债 213 万 + 存货 +54.9% + 仍计提跌价三重证伪"供不应求"；本档由"动摇旧硬伤"降级为"局部紧缺非全面反转"
+- path: ../sectors/semiconductor/sic-substrate/天岳先进/index.md
+  note: 天岳为本新闻直接主角。涨价没有得到公司确认，口径只到「基本企稳」；2026Q3 毛利率升到 27.46%，来自工艺、结构和规模而非提价。首个 12 英寸千片级订单用途未披露，不能当作 CoWoS 订单。正文「全链唯一安全边际为正」已失效，现为 -52.0%
   symmetric: true
 - path: ../sectors/semiconductor/compound-semiconductor/2026-06-25-三安光电-buffett分析.md
   note: 三安光电（含SiC衬底的全产业链IDM）——SiC涨价+缺货利好其SiC分部减亏
@@ -54,12 +54,15 @@ related_docs:
 - path: ../sectors/semiconductor/power/2026-08-04-安森美-buffett分析.md
   note: onsemi 官方口径核销本主题在美股 IDM 端的兑现节奏——800V HVDC 要 late 2027/early 2028 才 ramp，涨价/共振叙事尚未反映到其财报
   symmetric: true
+- path: ../sectors/semiconductor/sic-power/Wolfspeed/index.md
+  note: 用 Wolfspeed 财报核销本主题。衬底价格止跌，但涨价没有进入其报表（Materials 收入 50.1 → 43.3 → 38.2 百万美元）；未找到 CoWoS 采用其 SiC 的公开证据
+  symmetric: true
 ---
 # SiC 衬底涨价周期 + CoWoS SiC 化 + Rubin HVDC 三重共振：一条吹票贴背后的真假分层
 
 <!-- BEGIN related_docs (auto-generated from frontmatter, do not edit) -->
 > **关联文档**
-> - [2026-08-20-天岳先进-buffett分析](../sectors/semiconductor/sic-substrate/2026-08-20-天岳先进-buffett分析.md) — 天岳为本新闻直接主角；2026 半年报重做后该涨价叙事被大幅证伪——公司官方口径仅到"企稳"、从未称涨价缺货，"回升15%+/跳涨170%"经核查无一手来源且与 Yole（天岳自己援引）2027 年 8 英寸再跌 22.4% 的预测冲突，合同负债 213 万 + 存货 +54.9% + 仍计提跌价三重证伪"供不应求"；本档由"动摇旧硬伤"降级为"局部紧缺非全面反转"
+> - [index](../sectors/semiconductor/sic-substrate/天岳先进/index.md) — 天岳为本新闻直接主角。涨价没有得到公司确认，口径只到「基本企稳」；2026Q3 毛利率升到 27.46%，来自工艺、结构和规模而非提价。首个 12 英寸千片级订单用途未披露，不能当作 CoWoS 订单。正文「全链唯一安全边际为正」已失效，现为 -52.0%
 > - [2026-06-25-三安光电-buffett分析](../sectors/semiconductor/compound-semiconductor/2026-06-25-三安光电-buffett分析.md) — 三安光电（含SiC衬底的全产业链IDM）——SiC涨价+缺货利好其SiC分部减亏
 > - [2026-06-19-晶盛机电-buffett分析](../sectors/semiconductor/equipment/2026-06-19-晶盛机电-buffett分析.md) — 晶盛机电（SiC长晶设备+12英寸SiC中介层晶体设备）——卖铲人，不直接受价格战伤害
 > - [index](../sectors/semiconductor/power/华润微/index.md) — 华润微（功率IDM）——SiC器件涨价受益但估值已透支
@@ -70,6 +73,7 @@ related_docs:
 > - [2026-06-19-碳化硅-氮化镓-第三代半导体板块专题](2026-06-19-碳化硅-氮化镓-第三代半导体板块专题.md) — SiC+GaN 板块格局专题，本档为其涨价周期事件驱动切片
 > - [2026-06-26-三安光电-天岳先进-SiC价值链对比-comps](../comps/2026-06-26-三安光电-天岳先进-SiC价值链对比-comps.md) — 三安(IDM) vs 天岳(纯衬底) SiC 价值链对比 comps，本档涨价传导的价值链背景
 > - [2026-08-04-安森美-buffett分析](../sectors/semiconductor/power/2026-08-04-安森美-buffett分析.md) — onsemi 官方口径核销本主题在美股 IDM 端的兑现节奏——800V HVDC 要 late 2027/early 2028 才 ramp，涨价/共振叙事尚未反映到其财报
+> - [index](../sectors/semiconductor/sic-power/Wolfspeed/index.md) — 用 Wolfspeed 财报核销本主题。衬底价格止跌，但涨价没有进入其报表（Materials 收入 50.1 → 43.3 → 38.2 百万美元）；未找到 CoWoS 采用其 SiC 的公开证据
 <!-- END related_docs -->
 
 ## §0 一句话结论

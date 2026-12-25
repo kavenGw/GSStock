@@ -32,8 +32,8 @@ related_docs:
 - path: ../sectors/semiconductor/compound-semiconductor/2026-06-25-三安光电-buffett分析.md
   note: 三安光电（SiC+GaN全产业链IDM）——双轨同时受益SiC翻倍与GaN爆发，但盈利未兑现
   symmetric: true
-- path: ../sectors/semiconductor/sic-substrate/2026-08-20-天岳先进-buffett分析.md
-  note: 天岳先进（8英寸SiC衬底）——SiC单瓦$30→$60翻倍放大衬底需求底盘，验证而非翻案
+- path: ../sectors/semiconductor/sic-substrate/天岳先进/index.md
+  note: 天岳三季报把 AI 服务器高压电源列为增长原因，但金额未披露：有归因、未量化，估值按零计
   symmetric: true
 - path: ../sectors/semiconductor/power/士兰微/events.md
   note: 士兰微（功率IDM+SiC主驱）——AI电源+SiC双引擎获TAM背书但估值已透支
@@ -75,7 +75,7 @@ related_docs:
 > **关联文档**
 > - [index](../sectors/semiconductor/power/英诺赛科/index.md) — 英诺赛科（8英寸GaN纯玩龙头）——GaN单瓦价值$3→$46(15x)是本框架最锐利数字，弹性最大映射
 > - [2026-06-25-三安光电-buffett分析](../sectors/semiconductor/compound-semiconductor/2026-06-25-三安光电-buffett分析.md) — 三安光电（SiC+GaN全产业链IDM）——双轨同时受益SiC翻倍与GaN爆发，但盈利未兑现
-> - [2026-08-20-天岳先进-buffett分析](../sectors/semiconductor/sic-substrate/2026-08-20-天岳先进-buffett分析.md) — 天岳先进（8英寸SiC衬底）——SiC单瓦$30→$60翻倍放大衬底需求底盘，验证而非翻案
+> - [index](../sectors/semiconductor/sic-substrate/天岳先进/index.md) — 天岳三季报把 AI 服务器高压电源列为增长原因，但金额未披露：有归因、未量化，估值按零计
 > - [events](../sectors/semiconductor/power/士兰微/events.md) — 士兰微（功率IDM+SiC主驱）——AI电源+SiC双引擎获TAM背书但估值已透支
 > - [index](../sectors/semiconductor/power/华润微/index.md) — 华润微（功率全平台IDM）——AI电源卡位获需求验证但用周期顶定价
 > - [2026-06-25-斯达半导-buffett分析](../sectors/semiconductor/power/2026-06-25-斯达半导-buffett分析.md) — 斯达半导（车规IGBT+SiC模块）——SiC增长引擎获TAM背书，衬底涨价双面性
