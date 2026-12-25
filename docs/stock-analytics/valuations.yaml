@@ -4962,3 +4962,20 @@
   - AI算力
   - 美股
   note: 期望内在价值 $46.8，安全边际 −69.4%（对 2026-12-23 收盘 $152.91，完全稀释 183.13 亿股）；严格窄护城河框架（三档全 12x）为 $28.0；Claude 自评，须由人或非 Claude 模型复核
+- stock_code: NET
+  stock_name: Cloudflare
+  market: US
+  currency: USD
+  sector: ai-application
+  rating: watch
+  watch_reason: 增长真实且在加速（26Q3 收入同比 +39.2%，净留存 122%），但期望内在价值 $61.9 对现价 $396.92 的安全边际为 −84.4%，bull 单档 $116.6 也远低于现价。TTM 自由现金流 $322.0M 扣除股权激励 $565.4M 后为 −$243.4M；$8.6B 大合同的利润率与回报未披露，本档 base 估算净现值约 $0.9B，折合每股约 $2
+  bear: 15.0
+  base: 58.0
+  bull: 116.6
+  conviction_date: '2026-12-25'
+  source_doc: sectors/ai-application/cloud/Cloudflare/index.md
+  themes:
+  - AI算力
+  - cloud
+  - 网络安全
+  - 美股

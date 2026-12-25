@@ -27,6 +27,9 @@ related_docs:
 - path: ../../../semiconductor/design/2026-08-05-AMD-buffett分析.md
   note: AMD 是股东兼供应商。该档记录的「至多 $5B 股权投资 + 至多 2GW」已部分落地：IPO 同步私募认购 $2.5B，余下 $2.5B 额度挂钩 GPU 部署里程碑；首批算力预计超 $20B，2027 年交付、附条件，未计入 $900.9B 承诺总额。对 AMD 是数据中心 GPU 放量的外部验证点，对本档是又一条供应商出资、客户采购的循环结构
   symmetric: true
+- path: ../../cloud/Cloudflare/index.md
+  note: AI 实验室外购 CPU 算力的供给侧参照。Anthropic 是 Cloudflare 的具名客户，另于 2026-09 与 Akamai 签 $11.6B 同类合同【软】，本档未提及该笔；Cloudflare 12-14 大合同的客户未具名，不得等同
+  symmetric: true
 ---
 
 # Anthropic（ANT）关联文档
@@ -41,6 +44,7 @@ related_docs:
 > - [index](../../../semiconductor/design/博通/index.md) — 传导最直接的供应商。Anthropic 向博通租赁 TPU 设备约 $161.2B（五年期、不含利息、承租期内不可撤销），博通提供 $42B 可转债额度且只能用于付这笔租金。Anthropic 的付款能力就是该档 R3 客户信用风险；反过来，若收入条件不达标，利率升至 13%、转股价降到 85%，稀释由本股股东承担
 > - [index](../../../semiconductor/design/英伟达/index.md) — 英伟达在 IPO 同步私募认购 $10B，公司据报洽谈约 $17B 债务购买其芯片【软，早期】，属投资方兼供应商。Anthropic 收入是该档监控项 M-8（OpenAI 与 Anthropic 合计年化收入增速）的直接输入，10-31 run-rate 已约 $81B，该档 8 月合计 $105B 的基线须更新
 > - [2026-08-05-AMD-buffett分析](../../../semiconductor/design/2026-08-05-AMD-buffett分析.md) — AMD 是股东兼供应商。该档记录的「至多 $5B 股权投资 + 至多 2GW」已部分落地：IPO 同步私募认购 $2.5B，余下 $2.5B 额度挂钩 GPU 部署里程碑；首批算力预计超 $20B，2027 年交付、附条件，未计入 $900.9B 承诺总额。对 AMD 是数据中心 GPU 放量的外部验证点，对本档是又一条供应商出资、客户采购的循环结构
+> - [index](../../cloud/Cloudflare/index.md) — AI 实验室外购 CPU 算力的供给侧参照。Anthropic 是 Cloudflare 的具名客户，另于 2026-09 与 Akamai 签 $11.6B 同类合同【软】，本档未提及该笔；Cloudflare 12-14 大合同的客户未具名，不得等同
 <!-- END related_docs -->
 
 ## 口径说明

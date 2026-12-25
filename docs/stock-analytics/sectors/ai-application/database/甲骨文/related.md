@@ -24,6 +24,9 @@ related_docs:
 - path: ../../../semiconductor/materials/生益科技/index.md
   note: CCL 上游材料壁垒视角，AI 资本开支链更上游环节
   symmetric: true
+- path: ../../cloud/Cloudflare/index.md
+  note: 大额 AI 合同对照。Cloudflare 2026-12-14 签 $8.6B、7 年合同，单一未具名客户约占合同后已签约未确认收入的 75%（推算），$2.3B 投入可用账上现金覆盖；该档把合同单列为现金流净现值，不把已签约金额直接当收入
+  symmetric: true
 ---
 # 甲骨文（ORCL）关联文档
 
@@ -36,4 +39,5 @@ related_docs:
 > - [2026-06-21-工业富联-buffett分析](../../../electronics/ems/2026-06-21-工业富联-buffett分析.md) — 同属 AI 资本开支链但生意性质相反——ODM 代工 commodity vs 数据库 franchise + 杠杆云赌注；旧档的对照档，本轮保留
 > - [index](../../../electronics/pcb/沪电股份/index.md) — AI 服务器 PCB 环节，CSP capex 上行的同向受益方；与本档共享"四家 CSP 2026 capex 全部上调"这一事实基础
 > - [index](../../../semiconductor/materials/生益科技/index.md) — CCL 上游材料壁垒视角，AI 资本开支链更上游环节
+> - [index](../../cloud/Cloudflare/index.md) — 大额 AI 合同对照。Cloudflare 2026-12-14 签 $8.6B、7 年合同，单一未具名客户约占合同后已签约未确认收入的 75%（推算），$2.3B 投入可用账上现金覆盖；该档把合同单列为现金流净现值，不把已签约金额直接当收入
 <!-- END related_docs -->
