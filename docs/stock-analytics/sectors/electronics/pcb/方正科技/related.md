@@ -29,7 +29,7 @@ related_docs:
 
 > 本档只承载**结构性引用**（comps / 兄弟 buffett 档 / quarterly / cross-sector）。事件与主题类关联见 [events.md](events.md)；结论见 [index.md](index.md)。
 >
-> **旧平铺档 related_docs 六条的承接说明**：其中五条（中富电路 / 世运电路 / 沪电股份 / 胜宏科技 / 沪电-胜宏-生益 comps）已按新路径落入本档；第六条 `themes/2026-06-24-英伟达PCB降价传闻-算力PCB链情绪杀跌.md` 属**事件主题**，按 `buffett-doc-spec` §1「事件 theme 一律在 events.md」落入 [events.md](events.md)，未遗漏。本档另新增生益电子、兴森科技两条兄弟档（本轮估值的倍数上界与折价先例来源）。
+> **旧平铺档 related_docs 六条的承接说明**：其中五条（中富电路 / 世运电路 / 沪电股份 / 胜宏科技 / 沪电-胜宏-生益 comps）已按新路径落入本档；第六条 `2026-06-24-英伟达PCB降价传闻-算力PCB链情绪杀跌` 属**事件主题**，按 `buffett-doc-spec` §1「事件 theme 一律在 events.md」落入 [events.md](events.md)，未遗漏。本档另新增生益电子、兴森科技两条兄弟档（本轮估值的倍数上界与折价先例来源）。
 
 <!-- BEGIN related_docs (auto-generated from frontmatter, do not edit) -->
 > **关联文档**

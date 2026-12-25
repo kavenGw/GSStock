@@ -50,7 +50,7 @@ section: sources
 | 主题 | 链接 |
 |---|---|
 | 2024、2025 年衬底份额（TrendForce） | https://www.trendforce.com/presscenter/news/20250512-12574.html ；https://www.trendforce.com/news/2026/06/08/news-onsemi-reportedly-plans-up-to-300-job-cuts-in-czech-plant-as-low-cost-chinese-sic-competition-intensifies/ |
-| 2024 年导电型衬底约 10.4 亿美元、同比 −9%（TrendForce） | 本轮三份底稿没有此数，沿用旧档与本仓 `themes/2026-06-19-碳化硅-氮化镓-第三代半导体板块专题.md` |
+| 2024 年导电型衬底约 10.4 亿美元、同比 −9%（TrendForce） | 本轮三份底稿没有此数，沿用旧档与本仓 `2026-06-19-碳化硅-氮化镓-第三代半导体板块专题` |
 | SiC 市场约 34 亿美元、GaN 约 3.55 亿美元（Yole，公司演示稿引用） | https://s29.q4cdn.com/278875087/files/doc_earnings/2026/q2/presentation/Wolfspeed_Q2_2026_Earnings_Presentation.pdf |
 | AI 用 SiC 全行业不超过约 3 亿美元（二手转述） | https://finance.biggo.com/news/BzxEh54BrX5PFN7BhCOs |
 | 天科合达均价（招股书，媒体转引）、Yole 8 英寸 2027 年 −22.4% | 转引自本仓天岳先进 2026-08-20 档 |

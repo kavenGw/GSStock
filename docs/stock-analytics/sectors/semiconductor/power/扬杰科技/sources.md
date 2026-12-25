@@ -45,7 +45,7 @@ section: sources
 - **hyperscaler 2026 capex ≈$725B（+77%）**：https://caifuhao.eastmoney.com/news/20260728233803988733050
 - **国内 AI 电源受益盘点九家（不含扬杰）**：东方财富 2026-07-22 https://caifuhao.eastmoney.com/news/20260722221711744517810
 - **7–8 月板块级下跌归因**（AI-capex 叙事逆转、7/10 半导体 192 亿抛售、融资余额 5 日 −4.68 亿 / −21.57%）：https://finance.sina.com.cn/jjxw/2026-08-03/doc-inikzeav2894977.shtml ；https://www.cls.cn/detail/2430481 ；https://www.epochtimes.com/gb/26/7/2/n14801523.htm/amp
-- **JPM AI 功率半导体 TAM 框架**：见本仓 theme 档 [2026-06-27-摩根大通AI功率半导体TAM框架](../../../../themes/2026-06-27-摩根大通AI功率半导体TAM框架-SiC-GaN单瓦价值量化.md)（已核实）
+- **JPM AI 功率半导体 TAM 框架**：见本仓 theme 档 2026-06-27-摩根大通AI功率半导体TAM框架（已核实）
 - **国际龙头份额 / SiC CR5**：https://www.eetop.cn/semi/6961895.html
 
 ## 12.4 本仓内部基线

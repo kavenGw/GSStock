@@ -12,9 +12,6 @@ related_docs:
   - path: ../sectors/semiconductor/power/英诺赛科/index.md
     note: 英诺 GaN 器件 buffett 档，本 comps 工艺对比的 GaN 侧标的（估值见该档）
     symmetric: true
-  - path: ../themes/2026-06-19-碳化硅-氮化镓-第三代半导体板块专题.md
-    note: SiC+GaN 板块格局专题（投资格局/价值链），本 comps 为其工艺层细化切片
-    symmetric: true
   - path: ../sectors/semiconductor/compound-semiconductor/2026-06-25-三安光电-buffett分析.md
     note: 三安横跨 SiC+GaN 两条材料，本工艺对比 comps 的全产业链 IDM 背景标的
     symmetric: true
@@ -28,7 +25,6 @@ related_docs:
 > **关联文档**
 > - [index](../sectors/semiconductor/sic-substrate/天岳先进/index.md) — 天岳 SiC 衬底 buffett 档，本 comps 工艺对比的 SiC 侧标的（估值见该档）
 > - [index](../sectors/semiconductor/power/英诺赛科/index.md) — 英诺 GaN 器件 buffett 档，本 comps 工艺对比的 GaN 侧标的（估值见该档）
-> - [2026-06-19-碳化硅-氮化镓-第三代半导体板块专题](../themes/2026-06-19-碳化硅-氮化镓-第三代半导体板块专题.md) — SiC+GaN 板块格局专题（投资格局/价值链），本 comps 为其工艺层细化切片
 > - [2026-06-25-三安光电-buffett分析](../sectors/semiconductor/compound-semiconductor/2026-06-25-三安光电-buffett分析.md) — 三安横跨 SiC+GaN 两条材料，本工艺对比 comps 的全产业链 IDM 背景标的
 > - [2026-06-26-三安光电-天岳先进-SiC价值链对比-comps](2026-06-26-三安光电-天岳先进-SiC价值链对比-comps.md) — 三安(IDM) vs 天岳(纯衬底) SiC 价值链对比 comps，本工艺对比 comps 的价值链层姊妹切片
 <!-- END related_docs -->

@@ -38,12 +38,6 @@ related_docs:
   - path: ../sectors/electronics/components/2026-08-07-昀冢科技-buffett分析.md
     note: 昀冢科技个股 buffett 深度（本篇第五家，MLCC 反面极端样本：连亏四年、MLCC 单品毛利率 −55.14%、PB 76.2 为同业中位 8 倍以上）
     symmetric: true
-  - path: ../themes/2026-05-30-被动元件四强-全球竞争力与AI弹性深度.md
-    note: 四强全球竞争力×AI/Rubin弹性深度（市场规模/全球市占/AI BOM 弹性）
-    symmetric: true
-  - path: ../themes/2026-07-05-天山铝业中报预增-电解铝盈利验证.md
-    note: 高纯铝因电解电容器需求量价齐升——对江海股份是需求侧确认+原料成本逆风的双面读数
-    symmetric: true
   - path: ../sectors/materials/aluminum-foil/2026-07-12-东阳光-buffett分析.md
     note: 江海股份同为铝电解+超级电容的 AI 电源主题标的，与东阳光 PB 11.26 构成同板块估值泡沫的横向读数
     symmetric: true
@@ -56,8 +50,6 @@ related_docs:
 > - [2026-05-30-顺络电子-buffett分析](../sectors/electronics/components/2026-05-30-顺络电子-buffett分析.md) — 顺络电子个股 buffett 深度（五家性价比相对最优）
 > - [index](../sectors/electronics/components/风华高科/index.md) — 风华高科个股 buffett 深度（2026-08-27 中报后重做为文件夹档）——横评「商业质量垫底+涨价利润弹性冠军」两条定性同时被证实，弹性由「示意」升级为「已实测」：营收 +26.28% → 归母 +74.01%，弹性倍数 2.82x，四家最高（三环 1.02x/江海 0.41x/顺络 −0.41x）；弹性来源是最薄毛利率（主营 17.31%，四家最低）而非定价权，涨价基本被上游贵金属成本吃掉
 > - [2026-08-07-昀冢科技-buffett分析](../sectors/electronics/components/2026-08-07-昀冢科技-buffett分析.md) — 昀冢科技个股 buffett 深度（本篇第五家，MLCC 反面极端样本：连亏四年、MLCC 单品毛利率 −55.14%、PB 76.2 为同业中位 8 倍以上）
-> - [2026-05-30-被动元件四强-全球竞争力与AI弹性深度](../themes/2026-05-30-被动元件四强-全球竞争力与AI弹性深度.md) — 四强全球竞争力×AI/Rubin弹性深度（市场规模/全球市占/AI BOM 弹性）
-> - [2026-07-05-天山铝业中报预增-电解铝盈利验证](../themes/2026-07-05-天山铝业中报预增-电解铝盈利验证.md) — 高纯铝因电解电容器需求量价齐升——对江海股份是需求侧确认+原料成本逆风的双面读数
 > - [2026-07-12-东阳光-buffett分析](../sectors/materials/aluminum-foil/2026-07-12-东阳光-buffett分析.md) — 江海股份同为铝电解+超级电容的 AI 电源主题标的，与东阳光 PB 11.26 构成同板块估值泡沫的横向读数
 <!-- END related_docs -->
 
@@ -236,4 +228,4 @@ related_docs:
 4. 【硬】三星电机/太阳诱电涨价函 —— [新浪科技：日韩两大 MLCC 龙头太阳诱电、三星电机宣布涨价](https://finance.sina.com.cn/tech/digi/2026-07-30/doc-inikqcsr1947963.shtml)（2026-07-30）
 5. 【软】渠道报价/现货价/交期 —— [每日经济新闻：涨幅 30%！MLCC 原厂又要涨价了](https://www.mrjjxw.com/articles/2026-07-30/4526416.html)（2026-07-30）
 6. 【软】AI 服务器 MLCC 需求颗数（中金测算）、单台用量 8–13 倍 —— 转引自媒体汇总，未取到一手报告
-7. 【软】本仓同期档：`2026-05-30-被动元件四强-全球竞争力与AI弹性深度.md`、各标的个股 buffett 档
+7. 【软】本仓同期档：`2026-05-30-被动元件四强-全球竞争力与AI弹性深度`、各标的个股 buffett 档

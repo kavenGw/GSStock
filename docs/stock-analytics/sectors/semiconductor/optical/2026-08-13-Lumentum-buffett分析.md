@@ -19,7 +19,6 @@ valuation:
   currency: USD
   dividend_yield: null
 related_docs:
-
 - path: 光库科技/index.md
 
   note: 国际对标与 FCC 反向路径参照——FCC 禁令推动国内模块厂压降美系元器件占比，是国产上游器件替代需求的来源，对光库（2026-09-07 重做，watch / −96.4%）构成对冲性利好；光库收购的 Lumentum 铌酸锂产线亦是其 IDM 能力来源
@@ -36,15 +35,6 @@ related_docs:
   symmetric: true
 - path: ../optical-chip/2026-06-28-仕佳光子-buffett分析.md
   note: 中国光芯片追赶者（无源强、有源 EML 早期）；中国 25G 以上光芯片国产化率仅约 4%，芯片层替代仍靠后，但去美化已成中国模块厂的明确目标
-  symmetric: true
-- path: ../../../themes/2026-05-13-磷化铟-板块分析.md
-  note: InP 是本案的物理约束层；Lumentum 日本两座 InP fab CY2026 产出 +50%、与 AXT 签衬底供应协议，而 6 英寸 InP 代差要等 Greensboro（2028 初首笔营收）才补上
-  symmetric: true
-- path: ../../../themes/2026-06-11-SemiAnalysis-CPO-800VDC延后影响.md
-  note: 该报告曾触发 LITE 当日 −8%、并被放大成 6 周内 −35.6% 的峰谷杀跌；8 月财报证伪其短期版本（lead CPO 客户计划 on track 且需求信号上修），但 CPO 对单位 EML 用量的中期稀释（一套 NPO≈四个 1.6T 模块带宽）未被证伪
-  symmetric: true
-- path: ../../../themes/2026-08-05-FCC拟禁中国新型号光模块-北美准入风险.md
-  note: 相对旧档改判为双面偏净负——仍是草案（Cignal AI 明确不予采信），且 Lumentum 卖上游芯片、中美模块厂都是其客户，禁令使需求搬家而非净增；反噬是中际旭创已公开推动美系元器件占比 70%→40% 以下且切换不可逆
   symmetric: true
 - path: 光迅科技/index.md
   note: 光迅科技2026Q3重估维持watch：期望151.80亿元/每股18.34元，安全边际−82.13%（10月30日收盘102.60元）；盈利弹性改善，现金回收与库存风险仍待验证。旧期间比较保留历史时点。
@@ -68,9 +58,6 @@ related_docs:
 > - [index](源杰科技/index.md) — 源杰科技2026Q3重估：CW及100G EML批量兑现，watch；期望128.74元，旧期间比较保留历史时点。
 > - [2026-07-02-Coherent-buffett分析](2026-07-02-Coherent-buffett分析.md) — 最直接西方对手；同日获 NVIDIA 完全对称的 $20 亿入股（明确 non-exclusive），6 英寸 InP 已量产 EML-CW-PD 且良率超其 3 英寸线，是 Lumentum EML 护城河被挤压的主要向量
 > - [2026-06-28-仕佳光子-buffett分析](../optical-chip/2026-06-28-仕佳光子-buffett分析.md) — 中国光芯片追赶者（无源强、有源 EML 早期）；中国 25G 以上光芯片国产化率仅约 4%，芯片层替代仍靠后，但去美化已成中国模块厂的明确目标
-> - [2026-05-13-磷化铟-板块分析](../../../themes/2026-05-13-磷化铟-板块分析.md) — InP 是本案的物理约束层；Lumentum 日本两座 InP fab CY2026 产出 +50%、与 AXT 签衬底供应协议，而 6 英寸 InP 代差要等 Greensboro（2028 初首笔营收）才补上
-> - [2026-06-11-SemiAnalysis-CPO-800VDC延后影响](../../../themes/2026-06-11-SemiAnalysis-CPO-800VDC延后影响.md) — 该报告曾触发 LITE 当日 −8%、并被放大成 6 周内 −35.6% 的峰谷杀跌；8 月财报证伪其短期版本（lead CPO 客户计划 on track 且需求信号上修），但 CPO 对单位 EML 用量的中期稀释（一套 NPO≈四个 1.6T 模块带宽）未被证伪
-> - [2026-08-05-FCC拟禁中国新型号光模块-北美准入风险](../../../themes/2026-08-05-FCC拟禁中国新型号光模块-北美准入风险.md) — 相对旧档改判为双面偏净负——仍是草案（Cignal AI 明确不予采信），且 Lumentum 卖上游芯片、中美模块厂都是其客户，禁令使需求搬家而非净增；反噬是中际旭创已公开推动美系元器件占比 70%→40% 以下且切换不可逆
 > - [index](光迅科技/index.md) — 光迅科技2026Q3重估维持watch：期望151.80亿元/每股18.34元，安全边际−82.13%（10月30日收盘102.60元）；盈利弹性改善，现金回收与库存风险仍待验证。旧期间比较保留历史时点。
 > - [index](../optical-chip/曦智科技/index.md) — 曦智直接参照本档的 bull 门控写法（(b) 实质变硬 → 封顶 25% 放宽到 30%）；曦智 (a)(b) 均未变硬，故无放宽依据
 > - [index](中际旭创/index.md) — 本档倍数自律的主要外部锚——旭创阶梯 16×/26×/29× 全部低于本档 Lumentum Forward PE 43.12，判其「不是 franchise，是有真实 know-how 壁垒的高级周期性制造业」；旭创 base 取 26× 与本档持平（ROE 43% vs 个位数的优势，被客户集中度/政策风险/现金流质量三项劣势抵消），未越 30× 框架

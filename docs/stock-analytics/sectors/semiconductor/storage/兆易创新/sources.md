@@ -38,7 +38,7 @@ section: sources
 
 | 授出 H 股奖励公告 2026-09-28（东财编号 AN202609281829963956） | 148.79 万股，占 0.21% |
 | [美光 2026-05-22 公告](https://investors.micron.com/news/press-release/2026/Micron-Advances-Made-in-America-Memory-With-Manufacturing-Expansion-in-Virginia/default.aspx) | 弗吉尼亚工厂长周期 DDR4/LPDDR4 供应提高到约四倍 |
-| 中芯国际 8-21 业绩说明会，见[专题档](../../../../themes/2026-08-21-中芯国际26Q2业绩说明会-成熟制程涨价的结构性分化.md) | 显示驱动产能转做 NOR |
+| 中芯国际 8-21 业绩说明会，见专题档 | 显示驱动产能转做 NOR |
 
 **行情与同业**
 

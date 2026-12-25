@@ -51,7 +51,7 @@ section: sources
 | [Yole 衬底市场预测转载](https://www.semiconductor-today.com/news_items/2026/feb/yole-240226.shtml) | 2026-02 | 2031 年导电型衬底超 20 亿美元【软，检索摘要】 |
 | [Coherent 300mm 送样](https://www.stocktitan.net/news/COHR/coherent-begins-customer-sampling-of-300mm-high-thermal-conductivity-gp6dwzhsfntn.html) | 2026-08-17 | AI 散热方向竞争【软，检索摘要】 |
 | 英伟达 800V 与 TrendForce 部署节奏 | TrendForce 2026-06-25；英伟达日期【缺】 | 只有检索摘要，没有保存原文链接【软】 |
-| [摩根大通估计转述](https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-05-28/doc-inhzmayw8744907.shtml)与五矿的 AI 需求估计 | 摩根大通 2026-05-28；五矿日期【缺】 | 沿用旧档，本轮未核原文【软】。摩根大通框架见[本仓专题](../../../../themes/2026-06-27-摩根大通AI功率半导体TAM框架-SiC-GaN单瓦价值量化.md) |
+| [摩根大通估计转述](https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-05-28/doc-inhzmayw8744907.shtml)与五矿的 AI 需求估计 | 摩根大通 2026-05-28；五矿日期【缺】 | 沿用旧档，本轮未核原文【软】。摩根大通框架见本仓专题 |
 
 天岳和 A 股、港股同业的行情为 2026-12-24 收盘；美股同业（Wolfspeed、Coherent）为当日美东 10:39 盘中价。行情经腾讯、Yahoo、东财和 stockanalysis 交叉核对，天域半导体和瀚天天成只有腾讯一个来源。汇率取当日央行中间价。富士经济份额为公司中期报告引用，数据年份 2025。Yole 的 8 英寸价格预测由公司问询函回复引用。
 
