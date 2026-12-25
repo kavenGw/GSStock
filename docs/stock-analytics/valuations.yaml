@@ -2704,20 +2704,23 @@
   market: HK
   currency: HKD
   sector: media
-  rating: core
-  bear: 360
-  base: 545
-  bull: 720
-  dividend_yield: 1.05
-  conviction_date: '2026-06-24'
-  source_doc: sectors/media/internet-platform/2026-06-24-腾讯控股-buffett分析.md
+  rating: watch
+  watch_reason: 期望内在价值 339.1 HKD，现价 359.00 HKD，安全边际 −5.5%；若利润不再增长只值 308.3 HKD，安全边际 −14.1%。微信和国内游戏的护城河还在，但三季度自由现金流 −691 亿元，净现金变成净负债 137 亿元，广告毛利率从 57% 降到 52%，10 月 15 日后没有再回购。现在的价格条件是 271 HKD 以下，2027 年 3 月 17 日年报后按现金流重算。买入和升评级都须同时满足两条：价格进入当时的八折区间，单季剔除预付款的自由现金流不低于 300 亿元；只满足一条不买
+  bear: 192.8
+  base: 353.0
+  bull: 524.0
+  dividend_yield: 1.48
+  conviction_date: '2026-12-25'
+  source_doc: sectors/media/internet-platform/腾讯控股/index.md
+  quality: 4
   themes:
   - 互联网平台
   - 游戏
   - AI广告
   - 微信生态
-  - SOTP折价
+  - AI资本开支
   - 中概股
+  - 港股
 - stock_code: '300373'
   stock_name: 扬杰科技
   market: A
