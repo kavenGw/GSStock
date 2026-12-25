@@ -4983,3 +4983,23 @@
   - ai_compute
   - commodity-cyclical
   note: 期望内在价值 17.63 美元，安全边际 −51.8%（锚 2026-12-23 收盘 36.60 美元）
+- stock_code: 09626
+  stock_name: 哔哩哔哩
+  market: HK
+  currency: HKD
+  sector: media
+  rating: watch
+  watch_reason: 期望内在价值 80.3 HKD，现价 101.60 HKD，安全边际 −21.0%；若利润不再增长只值 66.2 HKD，安全边际 −34.9%。盈利是真的，但广告同比从 +30% 降到 +20%，2026 上半年自由现金流从 25.2 亿降到 9.9 亿元，全年指引隐含四季度经调整经营利润同比约 −8%。等 2027 年 3 月的四季报和 4 月的年报核对利润率、现金流和约 13.7 亿元长期债务的性质
+  bear: 46.1
+  base: 80.0
+  bull: 132.4
+  conviction_date: '2026-12-25'
+  source_doc: sectors/media/internet-platform/哔哩哔哩/index.md
+  themes:
+  - 互联网平台
+  - 视频社区
+  - 广告
+  - 游戏
+  - AI广告
+  - 中概股
+  - 港股
