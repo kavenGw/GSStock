@@ -4678,11 +4678,11 @@
   currency: CNY
   sector: materials
   rating: exclude
-  bear: 5.08
-  base: 6.79
-  bull: 11.75
-  dividend_yield: 0.34
-  conviction_date: '2026-09-05'
+  bear: 5.39
+  base: 8.46
+  bull: 13.85
+  dividend_yield: 0.36
+  conviction_date: '2026-12-25'
   source_doc: sectors/materials/minor-metals/北方稀土/index.md
   themes:
   - 稀土

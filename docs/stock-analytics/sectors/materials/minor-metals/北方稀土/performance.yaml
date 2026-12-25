@@ -1,0 +1,84 @@
+schema_version: 1
+stock_code: '600111'
+stock_name: 北方稀土
+unit: CNY_100M
+periods:
+- period: 2025Q3
+  report_type: formal
+  updated_at: '2025-10-28'
+  revenue: 114.2544750521
+  adjusted_profit: 4.6560507758
+  operating_cash_flow: 17.9973924277
+  inventory: 140.5370407458
+  accounts_receivable: 45.044354481
+  missing_reasons: {}
+  sources:
+  - title: 北方稀土2025年第三季度报告
+    url: https://static.cninfo.com.cn/finalpage/2025-10-28/1224745168.PDF
+    locator: P9 存货14,053,704,074.58元、应收账款4,504,435,448.10元；P14 前三季度经营现金流2,725,124,766.47元
+  - title: 北方稀土2025年度报告全文
+    url: https://static.cninfo.com.cn/finalpage/2026-04-18/1225118607.PDF
+    locator: P9 分季度数据第三季度营收11,425,447,505.21元、扣非465,605,077.58元、经营现金流1,799,739,242.77元
+- period: 2025Q4
+  report_type: formal
+  updated_at: '2026-04-18'
+  revenue: 122.7154138386
+  adjusted_profit: 6.9366431938
+  operating_cash_flow: -16.1025444423
+  inventory: 170.6900817511
+  accounts_receivable: 39.09584048
+  missing_reasons: {}
+  sources:
+  - title: 北方稀土2025年度报告全文
+    url: https://static.cninfo.com.cn/finalpage/2026-04-18/1225118607.PDF
+    locator: P9 分季度数据第四季度营收12,271,541,383.86元、扣非693,664,319.38元、经营现金流−1,610,254,444.23元；P104
+      存货17,069,008,175.11元、应收账款3,909,584,048.00元
+- period: 2026Q1
+  report_type: formal
+  updated_at: '2026-04-29'
+  revenue: 118.5891634503
+  adjusted_profit: 8.8339636747
+  operating_cash_flow: -2.7177903732
+  inventory: 160.6855424147
+  accounts_receivable: 53.2096611571
+  missing_reasons: {}
+  sources:
+  - title: 北方稀土2026年第一季度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-04-29/1225229166.PDF
+    locator: P1 营收、扣非；P8 存货16,068,554,241.47元、应收账款5,320,966,115.71元；P12 经营现金流
+  notes: 未经审计
+- period: 2026Q2
+  report_type: formal
+  updated_at: '2026-08-20'
+  revenue: 139.3997663708
+  adjusted_profit: 11.6806762958
+  operating_cash_flow: 14.8007024585
+  inventory: 179.1591409973
+  accounts_receivable: 54.3062726721
+  missing_reasons: {}
+  sources:
+  - title: 北方稀土2026年半年度报告全文
+    url: https://static.cninfo.com.cn/finalpage/2026-08-20/1225483017.PDF
+    locator: P8 上半年营收25,798,892,982.11元、扣非2,051,463,997.05元；P62 经营现金流1,208,291,208.53元；P54
+      存货17,915,914,099.73元、应收账款5,430,627,267.21元
+  - title: 北方稀土2026年第一季度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-04-29/1225229166.PDF
+    locator: P1 营收11,858,916,345.03元、扣非883,396,367.47元；P12 经营现金流−271,779,037.32元；Q2=上半年−第一季度
+- period: 2026Q3
+  report_type: formal
+  updated_at: '2026-10-24'
+  revenue: 155.3360834607
+  adjusted_profit: 16.0404466422
+  operating_cash_flow: 32.4624467356
+  inventory: 168.7375729055
+  accounts_receivable: 49.5632070582
+  missing_reasons: {}
+  sources:
+  - title: 北方稀土2026年第三季度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-10-24/1225617892.PDF
+    locator: P1 本报告期营收15,533,608,346.07元、扣非1,604,044,664.22元；P9 存货16,873,757,290.55元、应收账款4,956,320,705.82元；P14
+      前三季度经营现金流4,454,535,882.09元
+  - title: 北方稀土2026年半年度报告全文
+    url: https://static.cninfo.com.cn/finalpage/2026-08-20/1225483017.PDF
+    locator: P62 上半年经营现金流1,208,291,208.53元；Q3=4,454,535,882.09−1,208,291,208.53=3,246,244,673.56元
+  notes: 未经审计
