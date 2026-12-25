@@ -47,6 +47,8 @@ description: >-
 - 避坑门：`docs/stock-analytics/avoidance-list.yaml` 对模式 1/2 生效，命中按 `.claude/rules/docs-conventions.md` 重验。
 - 收尾闸门：`python scripts/lint_docs_frontmatter.py && python scripts/lint_docs_refs.py` 双 exit 0；
   写档规格见 `buffett-doc-spec`，删旧档/反向链/valuations 同步/提交协议见 `references/finalize.md`。
+- 主题档时效：`themes/` 超过 30 天冻结、超过 90 天删除。写档收尾 commit 后跑 `python scripts/prune_themes.py --apply`，
+  清理单独提交；细则见 `references/theme-lifecycle.md`。
 - 一次性脚本与 `.omc/artifacts/` 产物不入库。
 
 ## references 索引
@@ -62,6 +64,7 @@ description: >-
 | `lenses/` | 板块视角，按精确粒度拆分；命中映射表在 `sr-a3-lens` 定义里 | sr-a3-lens / sr-writer / sr-reviewer **自读** |
 | `impact-rubric.md` | 模式 3 传导 rubric + theme 档模板 | 控制者 |
 | `finalize.md` | Phase C 收尾动作清单：删旧档 → 反向链 → 双 lint → valuations 同步 → 安全提交 → 亲验 | 模式 3/4 与 buffett 写档收尾（模式 1/2 已内置进 `sr-finalize`） |
+| `theme-lifecycle.md` | 主题档冻结/删除规则 + 收尾清理步骤 | 控制者，收尾或碰到旧主题档时 |
 | `scripts/pool_index.py` | 模式 2 溢出 / 模式 3 候选召回 | 脚本 |
 
 ## 维护规则

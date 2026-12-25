@@ -334,7 +334,7 @@ def test_refs_non_folder_dirs_stay_strict(tmp_path):
     doc_type: theme
     theme_name: A
     themes: [t]
-    date: 2026-08-01
+    date: 2099-08-01
     related_docs:
       - path: b.md
         note: 同目录兄弟
@@ -346,7 +346,7 @@ def test_refs_non_folder_dirs_stay_strict(tmp_path):
     doc_type: theme
     theme_name: B
     themes: [t]
-    date: 2026-08-02
+    date: 2099-08-02
     related_docs: []
     ---
     # B

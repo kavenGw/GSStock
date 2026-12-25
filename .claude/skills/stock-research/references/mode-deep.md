@@ -18,7 +18,7 @@
 
 | 维度 | 默认 |
 |------|------|
-| 产出形态 | 写 `sectors/<sector>/<subsector>/<股票名>/` 七文件（规格见 `buffett-doc-spec`，`conviction_date`=今天）。只有平铺历史档 → 新建文件夹 + Phase C `git rm` 全部平铺 buffett 档（旧档事件 theme 迁进 `events.md` 而非新建空档 [L17]）；已是文件夹 → 原地覆盖 6 文件（含 `related.md`）、`events.md` 不动；存量 index.md 的 `related_docs` 迁进 `related.md`。comps、机理/结构性专题、他股主体的行业 theme 一律保留；该股「期间数据本体」档按步骤 4b 判 |
+| 产出形态 | 写 `sectors/<sector>/<subsector>/<股票名>/` 七文件（规格见 `buffett-doc-spec`，`conviction_date`=今天）。只有平铺历史档 → 新建文件夹 + Phase C `git rm` 全部平铺 buffett 档（旧档事件 theme 迁进 `events.md` 而非新建空档 [L17]）；已是文件夹 → 原地覆盖 6 文件（含 `related.md`）、`events.md` 不动；存量 index.md 的 `related_docs` 迁进 `related.md`。comps、机理/结构性专题一律保留，`themes/` 按 `theme-lifecycle.md` 到期清理；该股「期间数据本体」档按步骤 4b 判 |
 | 证据深度 | 全量联网验证 + 实时行情锚 |
 | 估值框架 | 场景加权 bull/base/bear，概率由证据强度定 |
 | A+H 口径 | 取估值更低一侧作跟踪主体（H 通常折价更优）；`stock_code`/`currency`/每股价值随选定口径；市值自洽校验见 `.claude/rules/data-fetch-conventions.md` 港股节 |
@@ -30,12 +30,12 @@
 
 ### 先做（控制者本人）
 
-1. Glob `docs/stock-analytics/**/*<股票名>*` 找底稿，挑最新 buffett 档 + 最相关 comps 作基线。已有 `<股票名>/events.md` → 读其 related_docs，theme `date` > 旧 index `conviction_date` 的条目即「未消化事件」，摘 note/impact/magnitude 备内联给 A2（dispatch.md §1）。
+1. Glob `docs/stock-analytics/**/*<股票名>*` 找底稿，挑最新 buffett 档 + 最相关 comps 作基线。已有 `<股票名>/events.md` → 读其 related_docs，theme `date` > 旧 index `conviction_date` 的条目即「未消化事件」，摘 note/impact/magnitude 备内联给 A2（dispatch.md §1）；`<股票名>/events.md`（平铺旧档则为自身末尾）若有「未消化事件（原主题档已清理）」小节，各行同样计入，重估后删该小节（`theme-lifecycle.md`）。
 2. 确认代码、市场（A/US/HK）、sector/subsector。前置观察取行情：验时戳与成交量非集合竞价时段 [L24]；`quote_guard` 代码带市场前缀（`sh603618`）[L36]，字段身份用兄弟股同接口交叉验、别按位置猜 [L49]；收盘后用当日收盘价作锚走 `--allow-preopen`，此时**必然**附带「竞价参考价」警告，属窗口边界，看成交量与价×股本偏差判真伪、别退回盘中价 [L43]。
 3. **避坑门**：查 `docs/stock-analytics/avoidance-list.yaml`，命中则按 `.claude/rules/docs-conventions.md`「建档前避坑列表验证」重验；理由仍成立即中断；被推翻才放行，建档后从列表移除并 commit。
 4. **列待删旧档清单**（合并成一份传给 Phase C）：
    - **4a 平铺 buffett 旧档**：只筛平铺 `*buffett*.md`（文件夹档不删），**逐个 Read 确认**股票名与 `stock_code` 一致；不符即停下 surface。
-   - **4b 期间数据本体档**（跨 `quarterly/` `themes/` `cross-sector/` 全扫，**不限 doc_type**）：判据一句——**信息本体是不是某一期数据、或基于该期数据的直接推演** [L48]。命中形态：季报/中报/年报点评、预告/快报/指引、财报联动专题、行情验证/异动复盘、单期事项落地（定增说明书发行完成后、减持计划实施完毕后）。主体判定 `stock_code` **OR** `stock_name` 并集（A+H 双代码、证券简称变更都会让单键合法失配）；**`related_codes` 挂多只不构成保留理由**（判「谁是分析对象」）；覆盖期 ≤ 新档（`h1`≡`q2`、`a`≡`q4`，无 `period` 按 `date`）。**始终保留**：comps（跨股资产）、机理/结构性专题（核心假设被证伪也不自动删，结论写进新档）、主体非本股的行业/政策 theme。
+   - **4b 期间数据本体档**（跨 `quarterly/` `themes/` `cross-sector/` 全扫，**不限 doc_type**）：判据一句——**信息本体是不是某一期数据、或基于该期数据的直接推演** [L48]。命中形态：季报/中报/年报点评、预告/快报/指引、财报联动专题、行情验证/异动复盘、单期事项落地（定增说明书发行完成后、减持计划实施完毕后）。主体判定 `stock_code` **OR** `stock_name` 并集（A+H 双代码、证券简称变更都会让单键合法失配）；**`related_codes` 挂多只不构成保留理由**（判「谁是分析对象」）；覆盖期 ≤ 新档（`h1`≡`q2`、`a`≡`q4`，无 `period` 按 `date`）。**4b 不删**：comps（跨股资产）、机理/结构性专题（核心假设被证伪也不自动删，结论写进新档）、主体非本股的行业/政策 theme（到期由 `prune_themes.py` 清理，不归 4b）。
    - **删前铁律**：① 承接——未被新档**正文**覆盖的结论先内联进 `events.md` 正文再删（related_docs note 随条目消失）；② 改指——全仓 grep 档名**含正文行内链接**（refs lint 只查 frontmatter）[L48]，改指新档并补对称条目，**不许 `symmetric: false` 省事** [L41]。
    - **确认闸**：4b 清单**surface 给用户、确认后才传 C**（删除不可逆；4a 走自动流程）。边界拿不准时列「性质 / 是否被本期取代 / 被谁引用」表让用户划线。
 5. **lens 命中**：按 subsector 对照 `references/lenses/` 映射表，命中文件名写进写手与审查员派发（横切 `x-*.md` 由 agent 默认全加载）。不摘原文。

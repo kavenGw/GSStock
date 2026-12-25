@@ -12,7 +12,7 @@ paths:
 - `sectors/<sector>/<subsector>/<股票名>/{index,business,thesis,valuation,sources,events,related}.md` — 个股 buffett 文件夹档（新建/重做一律用此；只有 `index.md` 是 `doc_type: buffett`，规格见 `buffett-doc-spec`）
 - `sectors/<sector>/<subsector>/YYYY-MM-DD-<股票名>-buffett分析.md` — 平铺存量档，不再新建
 - `cross-sector/YYYY-MM-DD-<主题>.md` — 多股专题/对比
-- `themes/YYYY-MM-DD-<主题>.md` — 事件驱动主题
+- `themes/YYYY-MM-DD-<主题>.md` — 事件驱动主题；按 `date` 超过 30 天冻结内容、超过 90 天由 `scripts/prune_themes.py` 删除（细则 `stock-research/references/theme-lifecycle.md`），长期底稿放 `comps/` / `cross-sector/`
 - `quarterly/<NNqN>/YYYY-MM-DD-<股票>-<类型>.md` — 季报点评
 - `comps/YYYY-MM-DD-<主题>-comps.md`、`comps/quarterly/<NNqN>/...` — 横向对比
 

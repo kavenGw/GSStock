@@ -32,6 +32,10 @@ COMMODITY_IMPACTS: set[str] = {'positive', 'neutral', 'negative'}
 IMPACTS: set[str] = {'强化', '动摇', '推翻', '无关'}
 MAGNITUDES: set[str] = {'高', '中', '低'}
 
+# themes/ 主题档生命周期（按 frontmatter date 的自然日）：超过前者冻结、超过后者由 prune_themes.py 删除
+THEME_FREEZE_DAYS = 30
+THEME_DELETE_DAYS = 90
+
 REQUIRED_FIELDS_BY_TYPE: dict[str, set[str]] = {
     'buffett':      {'doc_type', 'stock_code', 'stock_name', 'sector', 'subsector',
                      'themes', 'rating', 'conviction_date', 'thesis'},
@@ -64,6 +68,22 @@ def _as_str_date(v: Any) -> str:
     if isinstance(v, date):
         return v.isoformat()
     return str(v) if v is not None else ''
+
+
+def theme_age_days(fm: dict[str, Any], today: date | None = None) -> int | None:
+    """主题档年龄；非 theme 或 date 无效返回 None。"""
+    if fm.get('doc_type') != 'theme':
+        return None
+    try:
+        created = date.fromisoformat(_as_str_date(fm.get('date')))
+    except ValueError:
+        return None
+    return ((today or date.today()) - created).days
+
+
+def is_frozen_theme(fm: dict[str, Any]) -> bool:
+    age = theme_age_days(fm)
+    return age is not None and age > THEME_FREEZE_DAYS
 
 
 def validate_frontmatter(fm: dict[str, Any], path: Path) -> list[str]:

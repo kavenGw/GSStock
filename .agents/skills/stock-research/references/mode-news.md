@@ -74,6 +74,8 @@ PYTHONIOENCODING=utf-8 python .claude/skills/stock-research/scripts/pool_index.p
 
 ### 4. 落 theme 档（带门槛）
 
+**先查同事件旧档**：`themes/` 已有同一事件的档 → ≤30 天更新原档（`date` 不变），超过 30 天新建一份、不链旧档（`theme-lifecycle.md`）。
+
 **建档门槛**（两道，都要过）——档案进了池子会成为后续选股/复查的信噪源，给"全是弱/情绪级利好"或"只关本体一家"的事件建档是污染：
 1. **量级门槛**：至少一只标的传导量级达到"中"或以上。
 2. **read-across 门槛（仅单股事件）**：第 1 步判为 `单股事件` 的，**除本体外**还须 ≥1 只池内标的达中量级。只影响本体的财报/预告/定增/收购承做，**不建 theme 档**——在对话里给总览表 + 结论，并明确一句"本体重估请转模式 1/2"。本体的 thesis 变化归模式 1/2 承做，不在 theme 档里替它重估。
@@ -115,7 +117,7 @@ python scripts/lint_docs_frontmatter.py             # 新 theme 档 frontmatter 
 python scripts/lint_docs_refs.py                    # 路径 + 反向对称，退出码 0 = 过
 ```
 
-非 0 按违例清单补齐再复跑。
+非 0 按违例清单补齐再复跑。提交本任务后按 `theme-lifecycle.md` 跑一次过期清理。
 
 ### 6. 收尾汇报
 

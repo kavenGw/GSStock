@@ -27,7 +27,7 @@
 
 1. Read 七文件。从 `valuation.md` 抽**旧档关键假设清单**（收入增速 / 毛利率 / 资本开支 / 分红 / 三情景概率与每股价值），
    从 `index.md` §11 抽**监控指标与卖出触发器**——这两张清单是 A1 对账的靶子，必内联。
-2. 读 `events.md` 的 related_docs，theme `date` > 旧 `conviction_date` 的条目即「未消化事件」，摘 note/impact/magnitude 备内联。
+2. 读 `events.md` 的 related_docs，theme `date` > 旧 `conviction_date` 的条目即「未消化事件」，摘 note/impact/magnitude 备内联；`<股票名>/events.md`（平铺旧档则为自身末尾）若有「未消化事件（原主题档已清理）」小节，各行同样计入，重估后删该小节（`theme-lifecycle.md`）。
 3. 避坑门（`avoidance-list.yaml`）。
 4. 财报材料：用户给 PDF/URL → 先抓原文；给文本 → 标明"用户粘贴，A1 须核原文存在"。
 5. `mkdir -p .omc/artifacts`。
@@ -73,7 +73,7 @@ A1 交办在模式 1 的 A1 清单之上加三项：
 **但本模式是旧档清理的主触发场景**——新财报落地即意味着该股所有「期间数据本体」档同时过期：控制者按 `mode-deep.md`
 步骤 **4b** 判据跨 `quarterly/` `themes/` `cross-sector/` 全目录扫（季报点评 / 业绩预告 / 财报联动专题 /
 行情验证 / 单期事项落地档），**surface 给用户确认后**并入待删清单传给 Phase C。无命中或用户不确认 → 清单为空。
-comps、机理/结构性专题档、他股主体的行业 theme 始终保留。
+comps、机理/结构性专题档、他股主体的行业 theme 不在 4b 删除范围，后者到期由 `prune_themes.py` 清理。
 4b 的**承接铁律**在本模式下须**先确认差量撰写已把被删档的残值结论写进 `events.md` 正文**再列入清单——
 本模式只改受财报影响的段落，容易出现「note 已更新但正文没承接」，而 note 会随条目一起消失 [L48]。
 

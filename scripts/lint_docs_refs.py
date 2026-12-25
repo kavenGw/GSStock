@@ -1,6 +1,6 @@
 """校验 docs/stock-analytics/**/*.md 的 related_docs：
 1. path 指向的文件存在
-2. symmetric: true 时对端反向引用
+2. symmetric: true 时对端反向引用（任一端是冻结主题档则豁免）
 3. --rewrite-blocks 子命令根据 frontmatter 重生 markdown 块
 4. --check-orphans 列零反向引用文档
 
@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from scripts._docs_schema import parse_frontmatter
+from scripts._docs_schema import is_frozen_theme, parse_frontmatter
 
 BLOCK_BEGIN = '<!-- BEGIN related_docs (auto-generated from frontmatter, do not edit) -->'
 BLOCK_END = '<!-- END related_docs -->'
@@ -94,6 +94,8 @@ def _check(docs: dict[Path, dict]) -> list[str]:
                 violations.append(
                     f"{path}: related_docs[{i}].path '{rel}' 指向同一股票文件夹内部，"
                     f"应改用正文相对链接")
+                continue
+            if is_frozen_theme(fm) or is_frozen_theme(docs[target]):
                 continue
             if ref.get('symmetric', True) and src not in node_refs.get(dst, set()):
                 violations.append(
