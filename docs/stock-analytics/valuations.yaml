@@ -5025,3 +5025,21 @@
   - AI广告
   - 中概股
   - 港股
+- stock_code: '300017'
+  stock_name: 网宿科技
+  market: A
+  currency: CNY
+  sector: ai-application
+  rating: watch
+  watch_reason: 经营改善是真的（26Q3 核心营业利润同比 +45%，约 75 亿元净现金），但期望内在价值 9.15 元对现价 19.25 元的安全边际为 −52.5%，bull 单档 14.13 元也低于现价。应收同比 +32% 而 Q3 销售收现 −13.6%，原因未披露；12-24 至 12-28 有 3,529.6 万股、约折价 10% 的大宗交易，卖方未公告
+  bear: 4.88
+  base: 9.27
+  bull: 14.13
+  dividend_yield: 1.7
+  conviction_date: '2026-12-29'
+  source_doc: sectors/ai-application/cloud/网宿科技/index.md
+  themes:
+  - cloud
+  - 网络安全
+  - CDN
+  - 边缘计算

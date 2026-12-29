@@ -1,0 +1,78 @@
+schema_version: 1
+stock_code: '300017'
+stock_name: 网宿科技
+unit: CNY_100M
+periods:
+- period: 2025Q3
+  report_type: formal
+  updated_at: '2025-10-27'
+  revenue: 11.4126731182
+  adjusted_profit: 0.8696142594
+  operating_cash_flow: 4.1977467493
+  inventory: 0.0304796822
+  accounts_receivable: 11.14816649
+  sources:
+  - title: 网宿科技2025年第三季度报告
+    url: https://pdf.dfcfw.com/pdf/H2_AN202510261769368337_1.pdf
+    locator: P2主要财务数据（单季营收、扣非）；P8资产负债表应收账款、存货；P13经营现金流累计795816997.00元
+  - title: 网宿科技2025年半年度报告
+    url: https://pdf.dfcfw.com/pdf/H2_AN202508141727402517_1.pdf
+    locator: P56经营现金流累计376042322.07元；795816997.00-376042322.07=419774674.93元
+  notes: 三季报未经审计
+- period: 2025Q4
+  report_type: formal
+  updated_at: '2026-04-15'
+  revenue: 11.6895554248
+  adjusted_profit: 1.2098828273
+  operating_cash_flow: 1.8921597776
+  inventory: 0.0102856927
+  accounts_receivable: 11.6928932088
+  sources:
+  - title: 网宿科技2025年年度报告
+    url: https://pdf.dfcfw.com/pdf/H2_AN202604141821191149_1.pdf
+    locator: P7-8分季度主要财务指标（营收、扣非、经营现金流第四季度）；P82资产负债表应收账款、存货
+- period: 2026Q1
+  report_type: formal
+  updated_at: '2026-04-25'
+  revenue: 11.1568037173
+  adjusted_profit: 0.8047571225
+  operating_cash_flow: 1.437721218
+  inventory: 0.015746255
+  accounts_receivable: 12.8243627534
+  sources:
+  - title: 网宿科技2026年第一季度报告
+    url: https://pdf.dfcfw.com/pdf/H2_AN202604241821544615_1.pdf
+    locator: P2主要财务数据；P7资产负债表应收账款、存货；P11现金流量表经营现金流净额
+  notes: 一季报未经审计
+- period: 2026Q2
+  report_type: formal
+  updated_at: '2026-08-15'
+  revenue: 12.0243288665
+  adjusted_profit: 1.6040500569
+  operating_cash_flow: 2.2100955179
+  inventory: 0.0214397359
+  accounts_receivable: 12.586061782
+  sources:
+  - title: 网宿科技2026年半年度报告
+    url: https://pdf.dfcfw.com/pdf/H2_AN202608141827990633_1.pdf
+    locator: P7累计营收2318113258.38、扣非240880717.94、经营现金流364781673.59元；P47应收账款、存货
+  - title: 网宿科技2026年第一季度报告
+    url: https://pdf.dfcfw.com/pdf/H2_AN202604241821544615_1.pdf
+    locator: P2累计营收1115680371.73、扣非80475712.25元，P11经营现金流143772121.80元；Q2=H1-Q1
+  notes: 半年报未经审计
+- period: 2026Q3
+  report_type: formal
+  updated_at: '2026-10-27'
+  revenue: 13.2326615053
+  adjusted_profit: 2.0363018031
+  operating_cash_flow: 2.718995252
+  inventory: 0.0078479302
+  accounts_receivable: 14.7113730192
+  sources:
+  - title: 网宿科技2026年第三季度报告
+    url: https://pdf.dfcfw.com/pdf/H2_AN202610261830930386_1.pdf
+    locator: P2单季营收、扣非；P8应收账款、P9存货；P13经营现金流累计636681198.79元
+  - title: 网宿科技2026年半年度报告
+    url: https://pdf.dfcfw.com/pdf/H2_AN202608141827990633_1.pdf
+    locator: P7经营现金流累计364781673.59元；636681198.79-364781673.59=271899525.20元
+  notes: 三季报未经审计；扣非含负所得税（单季-0.1085亿元）与汇兑损失0.4102亿元
