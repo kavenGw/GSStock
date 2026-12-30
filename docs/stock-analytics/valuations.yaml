@@ -5092,3 +5092,19 @@
   - 信创
   - 数据库
   - 政企IT服务
+- stock_code: '002212'
+  stock_name: 天融信
+  market: A
+  currency: CNY
+  sector: ai-application
+  rating: exclude
+  bear: 0
+  base: 0.81
+  bull: 3.77
+  conviction_date: '2026-12-30'
+  source_doc: sectors/ai-application/cybersecurity/天融信/index.md
+  themes:
+  - 网络安全
+  - 信创
+  - AI安全
+  - 超融合

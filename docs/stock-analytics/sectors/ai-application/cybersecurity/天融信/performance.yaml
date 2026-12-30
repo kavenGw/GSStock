@@ -1,0 +1,86 @@
+schema_version: 1
+stock_code: '002212'
+stock_name: 天融信
+unit: CNY_100M
+periods:
+- period: 2025Q3
+  report_type: formal
+  updated_at: '2025-10-30'
+  revenue: 3.7620249304
+  adjusted_profit: -1.7547615496
+  operating_cash_flow: -1.6764584468
+  inventory: 4.5082790346
+  accounts_receivable: 26.4196593125
+  missing_reasons: {}
+  sources:
+  - title: 天融信2025年第三季度报告
+    url: https://static.cninfo.com.cn/finalpage/2025-10-30/1224759343.PDF
+    locator: 第1页主要会计数据、第7页资产负债表；前三季度营业收入1202454242.48元、扣非归母-252053953.22元、经营现金流-438997729.17元；期末存货450827903.46元、应收账款2641965931.25元
+  - title: 天融信2025年半年度报告
+    url: https://static.cninfo.com.cn/finalpage/2025-08-21/1224524659.PDF
+    locator: 第8页主要会计数据；H1营业收入826251749.44元、扣非归母-76577798.26元、经营现金流-271351884.49元；Q3=前三季度减H1
+  notes: 单季由累计数相减
+- period: 2025Q4
+  report_type: formal
+  updated_at: '2026-04-24'
+  revenue: 13.6951298546
+  adjusted_profit: 2.8401091893
+  operating_cash_flow: 6.0238886243
+  inventory: 3.9023922154
+  accounts_receivable: 26.6903999533
+  missing_reasons: {}
+  sources:
+  - title: 天融信2025年年度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-04-24/1225167886.PDF
+    locator: 第8至9页主要会计数据、第87页资产负债表；全年营业收入2571967227.94元、扣非归母31956965.71元、经营现金流163391133.26元；期末存货390239221.54元、应收账款2669039995.33元
+  - title: 天融信2025年第三季度报告
+    url: https://static.cninfo.com.cn/finalpage/2025-10-30/1224759343.PDF
+    locator: 第1页主要会计数据；前三季度营业收入1202454242.48元、扣非归母-252053953.22元、经营现金流-438997729.17元；Q4=全年减前三季度
+  notes: 单季由累计数相减
+- period: 2026Q1
+  report_type: formal
+  updated_at: '2026-04-30'
+  revenue: 2.2515365394
+  adjusted_profit: -1.0960172008
+  operating_cash_flow: -3.4941576306
+  inventory: 5.928405505
+  accounts_receivable: 25.9368721462
+  missing_reasons: {}
+  sources:
+  - title: 天融信2026年第一季度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-04-30/1225253617.PDF
+    locator: 第1页主要会计数据、第6页资产负债表；营业收入225153653.94元、扣非归母-109601720.08元、经营现金流-349415763.06元、期末存货592840550.50元、应收账款2593687214.62元
+- period: 2026Q2
+  report_type: formal
+  updated_at: '2026-08-29'
+  revenue: 3.2023893966
+  adjusted_profit: -1.7742802035
+  operating_cash_flow: -1.1844547138
+  inventory: 6.0068369883
+  accounts_receivable: 25.9277929205
+  missing_reasons: {}
+  sources:
+  - title: 天融信2026年半年度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-08-29/1225526245.PDF
+    locator: 第8页主要会计数据、第47页资产负债表；H1营业收入545392593.60元、扣非归母-287029740.43元、经营现金流-467861234.44元；期末存货600683698.83元、应收账款2592779292.05元
+  - title: 天融信2026年第一季度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-04-30/1225253617.PDF
+    locator: 第1页主要会计数据；Q1营业收入225153653.94元、扣非归母-109601720.08元、经营现金流-349415763.06元；Q2=H1减Q1
+  notes: 单季由累计数相减
+- period: 2026Q3
+  report_type: formal
+  updated_at: '2026-10-29'
+  revenue: 3.0500189866
+  adjusted_profit: -2.1615946736
+  operating_cash_flow: -1.3940458048
+  inventory: 6.3377870591
+  accounts_receivable: 25.4352680409
+  missing_reasons: {}
+  sources:
+  - title: 天融信2026年第三季度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-10-29/1225634784.PDF
+    locator: 第1页主要会计数据、第6页资产负债表、第13页现金流量表；前三季度营业收入850394492.26元、扣非归母-503189207.79元、经营现金流-607265814.92元；期末存货633778705.91元、应收账款2543526804.09元
+  - title: 天融信2026年半年度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-08-29/1225526245.PDF
+    locator: 第8页主要会计数据；H1营业收入545392593.60元、扣非归母-287029740.43元、经营现金流-467861234.44元；Q3=前三季度减H1
+  notes: 单季由累计数相减
