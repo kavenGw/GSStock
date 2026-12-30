@@ -1,0 +1,87 @@
+schema_version: 1
+stock_code: '300454'
+stock_name: 深信服
+unit: CNY_100M
+periods:
+- period: 2025Q3
+  report_type: formal
+  updated_at: '2025-10-28'
+  revenue: 21.1610057691
+  adjusted_profit: 1.2315232056
+  operating_cash_flow: 2.4813110349
+  inventory: 5.0902686893
+  accounts_receivable: 4.6797197173
+  missing_reasons: {}
+  sources:
+  - title: 深信服2025年第三季度报告
+    url: https://static.cninfo.com.cn/finalpage/2025-10-28/1224738963.PDF
+    locator: P2 单季扣非123,152,320.56元；P7 存货509,026,868.93元、应收账款467,971,971.73元；P11 前三季经营现金流12,998,553.01元；前三季营收5,125,450,007.33元
+  - title: 深信服2025年半年度报告
+    url: https://static.cninfo.com.cn/finalpage/2025-08-22/1224531073.PDF
+    locator: P9 营收3,009,349,430.42元、扣非-258,873,504.88元、经营现金流-235,132,550.48元；单季=前三季-半年
+  notes: 三季报未经审计
+- period: 2025Q4
+  report_type: formal
+  updated_at: '2026-04-01'
+  revenue: 29.1757501617
+  adjusted_profit: 4.4020589093
+  operating_cash_flow: 13.2901342456
+  inventory: 8.6084286848
+  accounts_receivable: 5.8102075031
+  missing_reasons: {}
+  sources:
+  - title: 深信服2025年年度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-04-01/1225066411.PDF
+    locator: P8-9 分季度主要财务指标第四季度；P102 存货860,842,868.48元、应收账款581,020,750.31元；全年营收8,043,025,023.50元、经营现金流1,342,011,977.57元
+  - title: 深信服2025年第三季度报告
+    url: https://static.cninfo.com.cn/finalpage/2025-10-28/1224738963.PDF
+    locator: P2、P11 前三季累计营收5,125,450,007.33元、扣非-135,721,184.32元、经营现金流12,998,553.01元；单季=全年-前三季
+- period: 2026Q1
+  report_type: formal
+  updated_at: '2026-04-28'
+  revenue: 16.2665287273
+  adjusted_profit: -0.8074900726
+  operating_cash_flow: -11.7967489698
+  inventory: 11.5440656368
+  accounts_receivable: 3.4998809812
+  missing_reasons: {}
+  sources:
+  - title: 深信服2026年第一季度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-04-28/1225198481.PDF
+    locator: P2 营收1,626,652,872.73元、扣非-80,749,007.26元、经营现金流-1,179,674,896.98元；P8 存货1,154,406,563.68元、应收账款349,988,098.12元
+  notes: 一季报未经审计
+- period: 2026Q2
+  report_type: formal
+  updated_at: '2026-08-22'
+  revenue: 23.7121419736
+  adjusted_profit: 2.5994208481
+  operating_cash_flow: 7.0386644894
+  inventory: 8.8658668927
+  accounts_receivable: 4.7104387887
+  missing_reasons: {}
+  sources:
+  - title: 深信服2026年半年度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-08-22/1225490793.PDF
+    locator: P8 扣非179,193,077.55元、经营现金流-475,808,448.04元；P25 营收3,997,867,070.09元；P59
+      合并资产负债表存货886,586,689.27元、应收账款471,043,878.87元
+  - title: 深信服2026年第一季度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-04-28/1225198481.PDF
+    locator: P2 一季度累计原数；单季=半年-一季度
+- period: 2026Q3
+  report_type: formal
+  updated_at: '2026-10-29'
+  revenue: 27.8153489262
+  adjusted_profit: 1.8573031427
+  operating_cash_flow: 11.8541464807
+  inventory: 7.3679310667
+  accounts_receivable: 4.4557496033
+  missing_reasons: {}
+  sources:
+  - title: 深信服2026年第三季度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-10-29/1225633052.PDF
+    locator: P2 单季营收2,781,534,892.62元、单季扣非185,730,314.27元；P7 存货736,793,106.67元、应收账款445,574,960.33元；P11
+      前三季经营现金流709,606,200.03元
+  - title: 深信服2026年半年度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-08-22/1225490793.PDF
+    locator: P8 半年经营现金流-475,808,448.04元；单季=前三季-半年
+  notes: 三季报未经审计；归母3.4462亿元含联营基金持有宇树科技的税前浮盈1.7308亿元，扣非已剔除
