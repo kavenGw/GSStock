@@ -1,0 +1,84 @@
+schema_version: 1
+stock_code: '688561'
+stock_name: 奇安信
+unit: CNY_100M
+periods:
+- period: 2025Q3
+  report_type: formal
+  updated_at: '2025-10-31'
+  revenue: 10.9643480114
+  adjusted_profit: -1.6195061194
+  operating_cash_flow: 1.005683348
+  inventory: 10.3722743604
+  accounts_receivable: 58.9056166905
+  missing_reasons: {}
+  sources:
+  - title: 奇安信2025年第三季度报告
+    url: https://static.cninfo.com.cn/finalpage/2025-10-31/1224774466.PDF
+    locator: P1 单季营收1,096,434,801.14元、扣非-161,950,611.94元、经营现金流100,568,334.80元；P6 应收账款5,890,561,669.05元；P7
+      存货1,037,227,436.04元
+  notes: 三季报未经审计
+- period: 2025Q4
+  report_type: formal
+  updated_at: '2026-04-30'
+  revenue: 15.53003864
+  adjusted_profit: -5.9410343033
+  operating_cash_flow: 9.8167797982
+  inventory: 8.1837036053
+  accounts_receivable: 50.5998253511
+  missing_reasons: {}
+  sources:
+  - title: 奇安信2025年年度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-04-30/1225263748.PDF
+    locator: P9 分季度第四季度营收1,553,003,864.00元、扣非-594,103,430.33元、经营现金流981,677,979.82元；P119
+      存货818,370,360.53元、应收账款5,059,982,535.11元；P8 全年营收4,391,609,937.25元、经营现金流-60,702,088.44元
+  - title: 奇安信2025年第三季度报告
+    url: https://static.cninfo.com.cn/finalpage/2025-10-31/1224774466.PDF
+    locator: P1 前三季营收2,838,606,073.25元、扣非-931,703,199.40元、经营现金流-1,042,380,068.26元；单季=全年-前三季
+  notes: 当季计提商誉减值约2.37亿元，计入扣非
+- period: 2026Q1
+  report_type: formal
+  updated_at: '2026-04-30'
+  revenue: 7.1655647214
+  adjusted_profit: -3.6083499365
+  operating_cash_flow: -4.9475651051
+  inventory: 8.6022109483
+  accounts_receivable: 48.9381338136
+  missing_reasons: {}
+  sources:
+  - title: 奇安信2026年第一季度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-04-30/1225263884.PDF
+    locator: P1 营收716,556,472.14元、扣非-360,834,993.65元、经营现金流-494,756,510.51元；P6 存货860,221,094.83元、应收账款4,893,813,381.36元
+  notes: 一季报未经审计
+- period: 2026Q2
+  report_type: formal
+  updated_at: '2026-08-28'
+  revenue: 7.8006154356
+  adjusted_profit: -3.939661891
+  operating_cash_flow: -2.277371006
+  inventory: 8.5240226355
+  accounts_receivable: 47.1866413237
+  missing_reasons: {}
+  sources:
+  - title: 奇安信2026年半年度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-08-28/1225520298.PDF
+    locator: P7 半年营收1,496,618,015.70元、扣非-754,801,182.75元、经营现金流-722,493,611.11元；P74
+      存货852,402,263.55元、应收账款4,718,664,132.37元
+  - title: 奇安信2026年第一季度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-04-30/1225263884.PDF
+    locator: P1 一季度累计原数；单季=半年-一季度
+  notes: 半年报未经审计
+- period: 2026Q3
+  report_type: formal
+  updated_at: '2026-10-31'
+  revenue: 7.6951949341
+  adjusted_profit: -4.0270502245
+  operating_cash_flow: -1.9337174821
+  inventory: 8.8075699676
+  accounts_receivable: 45.3346188857
+  missing_reasons: {}
+  sources:
+  - title: 奇安信2026年第三季度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-10-31/1225646748.PDF
+    locator: P1 单季营收769,519,493.41元、扣非-402,705,022.45元、经营现金流-193,371,748.21元；P6 存货880,756,996.76元、应收账款4,533,461,888.57元
+  notes: 三季报未经审计；归母-7.5747亿元含海光信息公允价值损失4.305亿元，扣非已剔除

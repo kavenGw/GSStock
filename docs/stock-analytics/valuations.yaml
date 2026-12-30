@@ -5062,3 +5062,18 @@
   - 超融合
   - 信创
   - 存储涨价
+- stock_code: '688561'
+  stock_name: 奇安信
+  market: A
+  currency: CNY
+  sector: ai-application
+  rating: exclude
+  bear: 0
+  base: 1.0
+  bull: 9.6
+  conviction_date: '2026-12-30'
+  source_doc: sectors/ai-application/cybersecurity/奇安信/index.md
+  themes:
+  - 网络安全
+  - 信创
+  - AI安全

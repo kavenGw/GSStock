@@ -30,6 +30,7 @@ section: sources
 | 2026-10-28 | [银行授信公告](https://pdf.dfcfw.com/pdf/H2_AN202610281831103102_1.pdf) | 不超过 50 亿元，含并购贷款 |
 | 2026-11-23 | [基金引入新合伙人](https://pdf.dfcfw.com/pdf/H2_AN202611231831950603_1.pdf) | 宇树持股基金的认缴比例 |
 | 2026-03-10 | [股东权益变动](https://pdf.dfcfw.com/pdf/H2_AN202603101820459916_1.pdf) | 创始人持股与被动稀释 |
+| 2026-11-05 | [奇安信投资者关系记录 2026-004](https://pdf.dfcfw.com/pdf/H2_AN202611051831455238_1.pdf) | 同业对照：奇安信 AI 订单 |
 
 **交易数据**：大宗交易取自东方财富，2025-12-30 至 2026-12-29 共 16 笔，席位为交易所公开信息。
 
@@ -50,7 +51,7 @@ section: sources
 | 2026 | [华为防火墙份额](https://e.huawei.com/cn/news/2026/solutions/enterprise-network/ai-firewall-secured-top-position-chinese-2026) | 与深信服自述冲突 |
 | 2026-12-18 | [财政收支](https://finance.people.com.cn/BIG5/n1/2026/1218/c1004-40854061.html) | 1–11 月财政支出（财政部数据，人民网转载） |
 | 2026-01-14 | [彭博](https://www.bloomberg.com/news/articles/2026-01-14/china-bans-cyber-products-from-top-us-israeli-security-firms) | 停用美以安全软件，未获官方确认；[CRN Asia](https://www.crnasia.com/news-network/2026/broadcom-mum-on-reported-vmware-security-software-ban-in-chi) 转述名单含 VMware |
-| 未标明 | [奇安信 AI 订单](https://finance.ifeng.com/c/8xeOPCPNPFz)、[文件存储份额](https://tech.ifeng.com/c/8xGyV1hcUlf) | 同业对照；存储份额只见搜索摘要 |
+| 未标明 | [文件存储份额](https://tech.ifeng.com/c/8xGyV1hcUlf) | 存储份额只见搜索摘要 |
 | 2026-10-03 | [钛媒体一体机](http://www.tmtpost.com/8158443.html)；[智研咨询](https://www.chyxx.com/industry/1277383.html)（搜索摘要） | 一体机出货方向，互相矛盾 |
 | 2026-12-21 | [AI 混合算力治理平台](https://t.cj.sina.com.cn/articles/view/1644983660/620c756c02001zbqf)（「据深信服消息」） | IDC 代表厂商，厂商口径 |
 
