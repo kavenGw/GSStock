@@ -1,0 +1,66 @@
+schema_version: 1
+stock_code: 002368
+stock_name: 太极股份
+unit: CNY_100M
+periods:
+- period: 2025Q4
+  report_type: formal
+  updated_at: '2026-04-30'
+  revenue: 30.9887399715
+  adjusted_profit: -7.7161984081
+  operating_cash_flow: 18.9334250118
+  inventory: 20.5752267524
+  accounts_receivable: 41.8053132853
+  sources:
+  - title: 太极股份2025年年度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-04-30/1225266598.PDF
+    locator: P9 分季度主要财务指标第四季度（收入3,098,873,997.15；扣非-771,619,840.81；经营现金流1,893,342,501.18元）；P81
+      合并资产负债表存货2,057,522,675.24、应收账款4,180,531,328.53元
+  notes: 年报分季表直接披露，2025年前三季为追溯更正后口径；年报为保留意见。
+- period: 2026Q1
+  report_type: formal
+  updated_at: '2026-04-30'
+  revenue: 8.8563906946
+  adjusted_profit: -1.2242791542
+  operating_cash_flow: -15.3322884298
+  inventory: 27.7224677419
+  accounts_receivable: 38.5680357804
+  sources:
+  - title: 太极股份2026年一季度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-04-30/1225266606.PDF
+    locator: P1 主要会计数据（收入885,639,069.46；扣非-122,427,915.42；经营现金流-1,533,228,842.98元）；P5
+      合并资产负债表存货2,772,246,774.19、应收账款3,856,803,578.04元
+  notes: 未经审计。
+- period: 2026Q2
+  report_type: formal
+  updated_at: '2026-08-24'
+  revenue: 8.0322121305
+  adjusted_profit: -2.6018260304
+  operating_cash_flow: -1.9515092743
+  inventory: 29.1828372383
+  accounts_receivable: 40.0812691846
+  sources:
+  - title: 太极股份2026年半年度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-08-24/1225490832.PDF
+    locator: P7 H1累计收入1,688,860,282.51、扣非-382,610,518.46、经营现金流-1,728,379,770.41元；P14及合并资产负债表存货2,918,283,723.83、应收账款4,008,126,918.46元
+  - title: 太极股份2026年一季度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-04-30/1225266606.PDF
+    locator: P1 Q1数。Q2=H1-Q1：收入1,688,860,282.51-885,639,069.46；扣非-382,610,518.46-(-122,427,915.42)；经营现金流-1,728,379,770.41-(-1,533,228,842.98)
+  notes: 未经审计，累计差分。
+- period: 2026Q3
+  report_type: formal
+  updated_at: '2026-10-30'
+  revenue: 6.3519922964
+  adjusted_profit: -1.0851396282
+  operating_cash_flow: 6.2986737439
+  inventory: 32.0564459559
+  accounts_receivable: 34.8914366674
+  sources:
+  - title: 太极股份2026年第三季度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-10-30/1225642194.PDF
+    locator: P1 本报告期收入635,199,229.64、扣非-108,513,962.82元，前三季经营现金流-1,098,512,396.02元；P4-5
+      应收账款3,489,143,666.74、存货3,205,644,595.59元
+  - title: 太极股份2026年半年度报告
+    url: https://static.cninfo.com.cn/finalpage/2026-08-24/1225490832.PDF
+    locator: P7 H1经营现金流-1,728,379,770.41元。Q3=-1,098,512,396.02-(-1,728,379,770.41)=629,867,374.39元
+  notes: 未经审计。扣非含普华软件股权置换收益约1.10亿元，公司未列入非经常性损益；税前全额剔除后约-2.19亿元。

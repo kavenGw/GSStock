@@ -5077,3 +5077,18 @@
   - 网络安全
   - 信创
   - AI安全
+- stock_code: 002368
+  stock_name: 太极股份
+  market: A
+  currency: CNY
+  sector: ai-application
+  rating: exclude
+  bear: 0
+  base: 0
+  bull: 5.07
+  conviction_date: '2026-12-30'
+  source_doc: sectors/ai-application/software/太极股份/index.md
+  themes:
+  - 信创
+  - 数据库
+  - 政企IT服务
