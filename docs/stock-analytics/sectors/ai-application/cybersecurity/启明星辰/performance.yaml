@@ -1,0 +1,80 @@
+schema_version: 1
+stock_code: 002439
+stock_name: 启明星辰
+unit: CNY_100M
+periods:
+- period: 2025Q3
+  report_type: formal
+  updated_at: '2026-04-13'
+  revenue: 4.151068023
+  adjusted_profit: -1.2213155043
+  operating_cash_flow: 0.1481043547
+  inventory: 6.0079918211
+  accounts_receivable: 44.2365536239
+  sources:
+  - title: 启明星辰2025年年度报告
+    url: http://static.cninfo.com.cn/finalpage/2026-04-13/1225094655.PDF
+    locator: 第8页分季度主要财务指标第三季度列；营业收入415,106,802.30，扣非归母-122,131,550.43，经营现金流14,810,435.47
+  - title: 启明星辰2025年三季度报告
+    url: http://static.cninfo.com.cn/finalpage/2025-10-29/1224753208.PDF
+    locator: 第2页主要会计数据，营业收入415,106,802.30；合并资产负债表期末余额，存货600,799,182.11，应收账款4,423,655,362.39
+- period: 2025Q4
+  report_type: formal
+  updated_at: '2026-04-13'
+  revenue: 7.8989033286
+  adjusted_profit: -2.3411129453
+  operating_cash_flow: 4.3385299673
+  inventory: 4.065299814
+  accounts_receivable: 41.7447875503
+  sources:
+  - title: 启明星辰2025年年度报告
+    url: http://static.cninfo.com.cn/finalpage/2026-04-13/1225094655.PDF
+    locator: 第8页分季度主要财务指标第四季度列；营业收入789,890,332.86，扣非归母-234,111,294.53，经营现金流433,852,996.73；第94页存货406,529,981.40，应收账款4,174,478,755.03。全年营业收入2,337,579,161.34，经营现金流286,672,891.01
+  - title: 启明星辰2025年三季度报告
+    url: http://static.cninfo.com.cn/finalpage/2025-10-29/1224753208.PDF
+    locator: 第2页前三季度营业收入1,547,688,828.48，经营现金流-147,180,105.72；差分校验Q4营业收入=2,337,579,161.34-1,547,688,828.48=789,890,332.86
+- period: 2026Q1
+  report_type: formal
+  updated_at: '2026-04-29'
+  revenue: 6.6738151731
+  adjusted_profit: 0.7005607471
+  operating_cash_flow: -0.3495165175
+  inventory: 3.7999447937
+  accounts_receivable: 41.9691811563
+  sources:
+  - title: 启明星辰2026年一季度报告
+    url: http://static.cninfo.com.cn/finalpage/2026-04-29/1225225806.PDF
+    locator: 第2页营业收入667,381,517.31，扣非归母70,056,074.71，经营现金流-34,951,651.75；第5页存货379,994,479.37，应收账款4,196,918,115.63
+  notes: 信用减值为净转回15,630,471.78元
+- period: 2026Q2
+  report_type: formal
+  updated_at: '2026-08-22'
+  revenue: 5.6723663787
+  adjusted_profit: -0.0977160544
+  operating_cash_flow: 1.045306897
+  inventory: 3.8020019171
+  accounts_receivable: 40.9054019862
+  sources:
+  - title: 启明星辰2026年半年度报告
+    url: http://static.cninfo.com.cn/finalpage/2026-08-22/1225491648.PDF
+    locator: 第7页H1营业收入1,234,618,155.18，扣非归母60,284,469.27，经营现金流69,579,037.95；第50页存货380,200,191.71，应收账款4,090,540,198.62。Q2=H1-Q1
+  - title: 启明星辰2026年一季度报告
+    url: http://static.cninfo.com.cn/finalpage/2026-04-29/1225225806.PDF
+    locator: 第2页Q1营业收入667,381,517.31，扣非归母70,056,074.71，经营现金流-34,951,651.75；差分得567,236,637.87、-9,771,605.44、104,530,689.70
+  notes: 半年度报告未经审计
+- period: 2026Q3
+  report_type: formal
+  updated_at: '2026-10-30'
+  revenue: 5.0208641255
+  adjusted_profit: -0.0326050057
+  operating_cash_flow: 1.0499083541
+  inventory: 3.8283213051
+  accounts_receivable: 39.4038414401
+  sources:
+  - title: 启明星辰2026年三季度报告
+    url: http://static.cninfo.com.cn/finalpage/2026-10-30/1225640207.PDF
+    locator: 第2页本报告期营业收入502,086,412.55，扣非归母-3,260,500.57；前三季度营业收入1,736,704,567.73，扣非归母57,023,968.70，经营现金流174,569,873.36；第6页存货382,832,130.51，应收账款3,940,384,144.01
+  - title: 启明星辰2026年半年度报告
+    url: http://static.cninfo.com.cn/finalpage/2026-08-22/1225491648.PDF
+    locator: 第7页H1营业收入1,234,618,155.18，扣非归母60,284,469.27，经营现金流69,579,037.95；Q3=前三季度-H1，经营现金流=174,569,873.36-69,579,037.95=104,990,835.41
+  notes: Q3增值税即征即退约0.641亿元，单季波动大

@@ -5108,3 +5108,19 @@
   - 信创
   - AI安全
   - 超融合
+- stock_code: 002439
+  stock_name: 启明星辰
+  market: A
+  currency: CNY
+  sector: ai-application
+  rating: watch
+  watch_reason: 不买，只跟踪，是观察名单里较弱的一档。期望内在价值 7.22 元对现价 21.30 元，安全边际 −66.1%，bull 单档 11.68 元也低于现价。没有给 exclude，是因为净现金 48.10 亿元（每股 3.97 元）、没有借款，活得下去，且前三季核心利润已回到零附近。这是对「生意可以、价格太贵」标准的有限例外，只到 2026 年报（2027-04-30 前）为止。主业仍未过关：TTM 核心利润 −1.84 亿元，应收中国移动 20.21 亿元（原值）。年报若显示 2026 年全年减值前核心利润为负，改为 exclude
+  bear: 4.66
+  base: 7.39
+  bull: 11.68
+  conviction_date: '2026-12-30'
+  source_doc: sectors/ai-application/cybersecurity/启明星辰/index.md
+  themes:
+  - 网络安全
+  - 信创
+  - AI安全
